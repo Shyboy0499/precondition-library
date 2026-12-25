@@ -29,8 +29,21 @@ def gh(*argv: str) -> subprocess.CompletedProcess[str]:
 def search(lang: str) -> list[dict]:
     items = []
     for page in (1, 2, 3):
-        out = gh("-X", "GET", "search/repositories", "-f", f"q={QUERY.format(lang=lang)}",
-                 "-f", "sort=stars", "-f", "order=desc", "-f", "per_page=100", "-f", f"page={page}")
+        out = gh(
+            "-X",
+            "GET",
+            "search/repositories",
+            "-f",
+            f"q={QUERY.format(lang=lang)}",
+            "-f",
+            "sort=stars",
+            "-f",
+            "order=desc",
+            "-f",
+            "per_page=100",
+            "-f",
+            f"page={page}",
+        )
         if out.returncode:
             raise RuntimeError(out.stderr)
         items += json.loads(out.stdout)["items"]
@@ -40,9 +53,18 @@ def search(lang: str) -> list[dict]:
 def has(repo: str, branch: str, path: str) -> bool:
     """Read from raw.githubusercontent.com, since the API answers only for attached repositories."""
     code = subprocess.run(
-        ["curl", "-s", "-o", "/dev/null", "-I", "-w", "%{http_code}",
-         f"https://raw.githubusercontent.com/{repo}/{branch}/{path}"],
-        capture_output=True, text=True,
+        [
+            "curl",
+            "-s",
+            "-o",
+            "/dev/null",
+            "-I",
+            "-w",
+            "%{http_code}",
+            f"https://raw.githubusercontent.com/{repo}/{branch}/{path}",
+        ],
+        capture_output=True,
+        text=True,
     ).stdout.strip()
     return code == "200"
 
@@ -63,8 +85,14 @@ def main() -> int:
             elif not has(repo, item["default_branch"], lock):
                 dropped.append((repo, f"no root {lock}"))
             else:
-                kept.append({"repo": repo, "stars": item["stargazers_count"],
-                             "default_branch": item["default_branch"], "size_kb": item["size"]})
+                kept.append(
+                    {
+                        "repo": repo,
+                        "stars": item["stargazers_count"],
+                        "default_branch": item["default_branch"],
+                        "size_kb": item["size"],
+                    }
+                )
         out[pool] = {"kept": kept, "dropped": dropped}
         print(pool, len(kept), "kept of", len(pools[pool]), file=sys.stderr)
     json.dump(out, open(sys.argv[2], "w"), indent=1)

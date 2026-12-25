@@ -12,9 +12,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import subprocess
 import sys
-import shutil
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -36,13 +36,19 @@ def kind_of(path: str) -> str | None:
 def _git(cache: Path, *argv: str, check: bool = True) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         ["git", "-c", "core.hooksPath=/dev/null", "-C", str(cache), *argv],
-        capture_output=True, text=True, check=check, encoding="utf-8", errors="surrogateescape",
+        capture_output=True,
+        text=True,
+        check=check,
+        encoding="utf-8",
+        errors="surrogateescape",
     )
 
 
 def merge_tree(cache: Path, first: str, second: str) -> tuple[list[str], bool]:
     """`real_merges.merge_tree`: the conflicted paths, and whether a submodule or binary did."""
-    result = _git(cache, "merge-tree", "--write-tree", "-z", "--messages", first, second, check=False)
+    result = _git(
+        cache, "merge-tree", "--write-tree", "-z", "--messages", first, second, check=False
+    )
     if result.returncode not in (0, 1):
         raise RuntimeError(f"merge-tree {first} {second}: {result.stderr.strip()}")
     head, _, messages = result.stdout.partition("\0\0")
@@ -76,9 +82,21 @@ def mine_repo(entry: dict, pool: str, clones: Path) -> dict:
     record = {"repo": repo, "pool": pool, "cases": [], "excluded": [], "screened": 0}
     if not (cache / "HEAD").exists():
         clone = subprocess.run(
-            ["git", "clone", "-q", "--bare", "--filter=blob:none", "--single-branch",
-             "--branch", branch, f"https://github.com/{repo}.git", str(cache)],
-            capture_output=True, text=True, timeout=3600,
+            [
+                "git",
+                "clone",
+                "-q",
+                "--bare",
+                "--filter=blob:none",
+                "--single-branch",
+                "--branch",
+                branch,
+                f"https://github.com/{repo}.git",
+                str(cache),
+            ],
+            capture_output=True,
+            text=True,
+            timeout=3600,
         )
         if clone.returncode:
             record["error"] = "clone failed: " + clone.stderr.strip()[-200:]
@@ -101,7 +119,9 @@ def mine_repo(entry: dict, pool: str, clones: Path) -> dict:
         try:
             paths, odd = merge_tree(cache, first, second)
         except (RuntimeError, IndexError, ValueError) as error:
-            record["excluded"].append({"merge": merge, "reason": f"merge-tree failed: {error}"[:200]})
+            record["excluded"].append(
+                {"merge": merge, "reason": f"merge-tree failed: {error}"[:200]}
+            )
             continue
         locks = [p for p in paths if kind_of(p) == pool]
         if not locks:
@@ -114,9 +134,17 @@ def mine_repo(entry: dict, pool: str, clones: Path) -> dict:
             continue
         for path in locks:
             if len(record["cases"]) < CAP:
-                record["cases"].append({"repo": repo, "merge": merge, "base": bases[0],
-                                        "ours": first, "theirs": second, "path": path,
-                                        "study": f"heldout-{pool}"})
+                record["cases"].append(
+                    {
+                        "repo": repo,
+                        "merge": merge,
+                        "base": bases[0],
+                        "ours": first,
+                        "theirs": second,
+                        "path": path,
+                        "study": f"heldout-{pool}",
+                    }
+                )
     return record
 
 
@@ -162,7 +190,15 @@ def main() -> int:
                 results[i] = row
                 with args.out.open("a") as fh:
                     fh.write(json.dumps(row) + "\n")
-                print(pool, i, row["repo"], len(row["cases"]), row.get("error", ""), file=sys.stderr, flush=True)
+                print(
+                    pool,
+                    i,
+                    row["repo"],
+                    len(row["cases"]),
+                    row.get("error", ""),
+                    file=sys.stderr,
+                    flush=True,
+                )
 
         with ThreadPoolExecutor(args.jobs) as ex:
             list(ex.map(run, range(len(order))))

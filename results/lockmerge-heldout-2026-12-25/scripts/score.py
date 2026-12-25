@@ -64,8 +64,11 @@ def main() -> int:
 
     extra = ["", "Wilson 95% intervals (added; not in evaluate.py):"]
     graded = [r for r in rows if r["status"] == "graded"]
-    for kind, modes in (("package-lock.json", ("driver",)), ("npm-shrinkwrap.json", ("driver",)),
-                        ("composer.lock", ("driver", "resolve"))):
+    for kind, modes in (
+        ("package-lock.json", ("driver",)),
+        ("npm-shrinkwrap.json", ("driver",)),
+        ("composer.lock", ("driver", "resolve")),
+    ):
         group = [r for r in graded if PurePosixPath(r["path"]).name == kind]
         if not group:
             continue
@@ -75,13 +78,16 @@ def main() -> int:
             ok = sum(1 for r in judged if r[mode]["valid"])
             same = sum(1 for r in merged if r[mode]["same_set"])
             extra.append(
-                f"  {kind} {mode}: merged {len(merged)}/{len(group)} [{wilson(len(merged), len(group))}]; "
+                f"  {kind} {mode}: merged {len(merged)}/{len(group)} "
+                f"[{wilson(len(merged), len(group))}]; "
                 f"valid {ok}/{len(judged)} [{wilson(ok, len(judged))}]; "
                 f"same packages {same}/{len(merged)} [{wilson(same, len(merged))}]"
             )
             for r in judged:
                 if not r[mode]["valid"] and r["maintainer_valid"]:
-                    extra.append(f"    INVALID where maintainer valid: {r['repo']} {r['merge']} {r['path']}")
+                    extra.append(
+                        f"    INVALID where maintainer valid: {r['repo']} {r['merge']} {r['path']}"
+                    )
     extra.append("")
     extra.append("repositories in the cut, cases each:")
     for pool, repos in used.items():
