@@ -246,6 +246,900 @@
     "stars": 4157,
     "default_branch": "main",
     "size_kb": 270914
+   },
+   {
+    "repo": "mevdschee/php-crud-api",
+    "stars": 3735,
+    "default_branch": "main",
+    "size_kb": 4321
+   },
+   {
+    "repo": "astralapp/astral",
+    "stars": 3610,
+    "default_branch": "main",
+    "size_kb": 8626
+   },
+   {
+    "repo": "google/recaptcha",
+    "stars": 3586,
+    "default_branch": "main",
+    "size_kb": 552
+   },
+   {
+    "repo": "orvice/ss-panel",
+    "stars": 3585,
+    "default_branch": "master",
+    "size_kb": 30863
+   },
+   {
+    "repo": "zephir-lang/zephir",
+    "stars": 3377,
+    "default_branch": "development",
+    "size_kb": 34110
+   },
+   {
+    "repo": "austintoddj/canvas",
+    "stars": 3360,
+    "default_branch": "main",
+    "size_kb": 170376
+   },
+   {
+    "repo": "afragen/git-updater",
+    "stars": 3321,
+    "default_branch": "develop",
+    "size_kb": 19515
+   },
+   {
+    "repo": "luolongfei/freenom",
+    "stars": 3318,
+    "default_branch": "main",
+    "size_kb": 13528
+   },
+   {
+    "repo": "composer/satis",
+    "stars": 3307,
+    "default_branch": "main",
+    "size_kb": 4363
+   },
+   {
+    "repo": "vitodeploy/vito",
+    "stars": 3291,
+    "default_branch": "4.x",
+    "size_kb": 52064
+   },
+   {
+    "repo": "laravel/pint",
+    "stars": 3180,
+    "default_branch": "main",
+    "size_kb": 583811
+   },
+   {
+    "repo": "erikdubbelboer/phpRedisAdmin",
+    "stars": 3173,
+    "default_branch": "master",
+    "size_kb": 421
+   },
+   {
+    "repo": "pyrocms/pyrocms",
+    "stars": 3173,
+    "default_branch": "3.10",
+    "size_kb": 59747
+   },
+   {
+    "repo": "Ocramius/PackageVersions",
+    "stars": 3164,
+    "default_branch": "2.13.x",
+    "size_kb": 1478
+   },
+   {
+    "repo": "deptrac/deptrac",
+    "stars": 3065,
+    "default_branch": "4.x",
+    "size_kb": 25004
+   },
+   {
+    "repo": "Tai7sy/card-system",
+    "stars": 3057,
+    "default_branch": "master",
+    "size_kb": 6881
+   },
+   {
+    "repo": "changeweb/Unifiedtransform",
+    "stars": 3015,
+    "default_branch": "master",
+    "size_kb": 11758
+   },
+   {
+    "repo": "Licoy/wordpress-theme-puock",
+    "stars": 2982,
+    "default_branch": "master",
+    "size_kb": 24761
+   },
+   {
+    "repo": "klaussilveira/gitlist",
+    "stars": 2949,
+    "default_branch": "master",
+    "size_kb": 6450
+   },
+   {
+    "repo": "gharlan/alfred-github-workflow",
+    "stars": 2919,
+    "default_branch": "main",
+    "size_kb": 875
+   },
+   {
+    "repo": "kint-php/kint",
+    "stars": 2812,
+    "default_branch": "master",
+    "size_kb": 9087
+   },
+   {
+    "repo": "mike42/escpos-php",
+    "stars": 2803,
+    "default_branch": "development",
+    "size_kb": 1696
+   },
+   {
+    "repo": "Open-Web-Analytics/Open-Web-Analytics",
+    "stars": 2711,
+    "default_branch": "master",
+    "size_kb": 41757
+   },
+   {
+    "repo": "consolidation/robo",
+    "stars": 2701,
+    "default_branch": "5.x",
+    "size_kb": 20883
+   },
+   {
+    "repo": "David-Crty/databasement",
+    "stars": 2666,
+    "default_branch": "main",
+    "size_kb": 93841
+   },
+   {
+    "repo": "symfony/demo",
+    "stars": 2621,
+    "default_branch": "main",
+    "size_kb": 23208
+   },
+   {
+    "repo": "DirectoryLister/DirectoryLister",
+    "stars": 2556,
+    "default_branch": "master",
+    "size_kb": 7659
+   },
+   {
+    "repo": "pelican/panel",
+    "stars": 2524,
+    "default_branch": "main",
+    "size_kb": 42837
+   },
+   {
+    "repo": "thecodingmachine/safe",
+    "stars": 2495,
+    "default_branch": "master",
+    "size_kb": 2575
+   },
+   {
+    "repo": "laravelio/laravel.io",
+    "stars": 2493,
+    "default_branch": "main",
+    "size_kb": 31673
+   },
+   {
+    "repo": "munafio/chatify",
+    "stars": 2466,
+    "default_branch": "main",
+    "size_kb": 6247
+   },
+   {
+    "repo": "HDInnovations/UNIT3D",
+    "stars": 2450,
+    "default_branch": "master",
+    "size_kb": 87570
+   },
+   {
+    "repo": "infection/infection",
+    "stars": 2291,
+    "default_branch": "master",
+    "size_kb": 61847
+   },
+   {
+    "repo": "dreeveapp/dreeve",
+    "stars": 2264,
+    "default_branch": "master",
+    "size_kb": 268301
+   },
+   {
+    "repo": "EasyEngine/easyengine",
+    "stars": 2182,
+    "default_branch": "develop",
+    "size_kb": 6619
+   },
+   {
+    "repo": "humanmade/S3-Uploads",
+    "stars": 2165,
+    "default_branch": "master",
+    "size_kb": 10495
+   },
+   {
+    "repo": "php/pie",
+    "stars": 2143,
+    "default_branch": "1.7.x",
+    "size_kb": 3212
+   },
+   {
+    "repo": "apioo/fusio",
+    "stars": 2135,
+    "default_branch": "master",
+    "size_kb": 31349
+   },
+   {
+    "repo": "WWBN/AVideo",
+    "stars": 2113,
+    "default_branch": "master",
+    "size_kb": 692304
+   },
+   {
+    "repo": "zorlan/skycaiji",
+    "stars": 2099,
+    "default_branch": "master",
+    "size_kb": 27049
+   },
+   {
+    "repo": "projectsend/projectsend",
+    "stars": 2091,
+    "default_branch": "main",
+    "size_kb": 15875
+   },
+   {
+    "repo": "movim/movim",
+    "stars": 2087,
+    "default_branch": "master",
+    "size_kb": 74640
+   },
+   {
+    "repo": "beikeshop/beikeshop",
+    "stars": 2011,
+    "default_branch": "master",
+    "size_kb": 41957
+   },
+   {
+    "repo": "crazywhalecc/static-php-cli",
+    "stars": 1989,
+    "default_branch": "v3",
+    "size_kb": 38756
+   },
+   {
+    "repo": "relaticle/relaticle",
+    "stars": 1986,
+    "default_branch": "main",
+    "size_kb": 226717
+   },
+   {
+    "repo": "WordPress/mcp-adapter",
+    "stars": 1985,
+    "default_branch": "trunk",
+    "size_kb": 2969
+   },
+   {
+    "repo": "spatie/dashboard.spatie.be",
+    "stars": 1956,
+    "default_branch": "main",
+    "size_kb": 12645
+   },
+   {
+    "repo": "phpactor/phpactor",
+    "stars": 1940,
+    "default_branch": "master",
+    "size_kb": 16059
+   },
+   {
+    "repo": "FGRibreau/mailchecker",
+    "stars": 1929,
+    "default_branch": "master",
+    "size_kb": 10346
+   },
+   {
+    "repo": "nilsteampassnet/TeamPass",
+    "stars": 1920,
+    "default_branch": "master",
+    "size_kb": 660665
+   },
+   {
+    "repo": "Cacti/cacti",
+    "stars": 1909,
+    "default_branch": "develop",
+    "size_kb": 473291
+   },
+   {
+    "repo": "laminas/laminas-code",
+    "stars": 1905,
+    "default_branch": "4.21.x",
+    "size_kb": 5079
+   },
+   {
+    "repo": "edusoho/edusoho",
+    "stars": 1869,
+    "default_branch": "master",
+    "size_kb": 761951
+   },
+   {
+    "repo": "Automattic/jetpack",
+    "stars": 1865,
+    "default_branch": "trunk",
+    "size_kb": 931437
+   },
+   {
+    "repo": "jez500/pricebuddy",
+    "stars": 1857,
+    "default_branch": "main",
+    "size_kb": 8276
+   },
+   {
+    "repo": "MiczFlor/RPi-Jukebox-RFID",
+    "stars": 1853,
+    "default_branch": "develop",
+    "size_kb": 28223
+   },
+   {
+    "repo": "hashtopolis/server",
+    "stars": 1853,
+    "default_branch": "master",
+    "size_kb": 88373
+   },
+   {
+    "repo": "cypht-org/cypht",
+    "stars": 1852,
+    "default_branch": "master",
+    "size_kb": 16265
+   },
+   {
+    "repo": "gordalina/cachetool",
+    "stars": 1829,
+    "default_branch": "main",
+    "size_kb": 18682
+   },
+   {
+    "repo": "composer/packagist",
+    "stars": 1829,
+    "default_branch": "main",
+    "size_kb": 16943
+   },
+   {
+    "repo": "mantisbt/mantisbt",
+    "stars": 1814,
+    "default_branch": "master",
+    "size_kb": 90729
+   },
+   {
+    "repo": "ampproject/amp-wp",
+    "stars": 1812,
+    "default_branch": "develop",
+    "size_kb": 227046
+   },
+   {
+    "repo": "guillaumebriday/laravel-blog",
+    "stars": 1788,
+    "default_branch": "main",
+    "size_kb": 4019
+   },
+   {
+    "repo": "trypostit/trypost",
+    "stars": 1744,
+    "default_branch": "main",
+    "size_kb": 48834
+   },
+   {
+    "repo": "cweagans/composer-patches",
+    "stars": 1742,
+    "default_branch": "main",
+    "size_kb": 2136
+   },
+   {
+    "repo": "Kunena/Kunena-Forum",
+    "stars": 1730,
+    "default_branch": "K7.1",
+    "size_kb": 251109
+   },
+   {
+    "repo": "mckenziearts/laravel-notify",
+    "stars": 1721,
+    "default_branch": "3.x",
+    "size_kb": 3224
+   },
+   {
+    "repo": "danielbrendel/hortusfox-web",
+    "stars": 1712,
+    "default_branch": "main",
+    "size_kb": 106843
+   },
+   {
+    "repo": "jpatokal/openflights",
+    "stars": 1693,
+    "default_branch": "master",
+    "size_kb": 66474
+   },
+   {
+    "repo": "Elgg/Elgg",
+    "stars": 1683,
+    "default_branch": "7.x",
+    "size_kb": 122616
+   },
+   {
+    "repo": "jadjoubran/laravel5-angular-material-starter",
+    "stars": 1645,
+    "default_branch": "master",
+    "size_kb": 5378
+   },
+   {
+    "repo": "twilio/twilio-php",
+    "stars": 1631,
+    "default_branch": "main",
+    "size_kb": 63399
+   },
+   {
+    "repo": "TestLinkOpenSourceTRMS/testlink-code",
+    "stars": 1630,
+    "default_branch": "testlink_1_9_20_fixed",
+    "size_kb": 306051
+   },
+   {
+    "repo": "arabcoders/watchstate",
+    "stars": 1630,
+    "default_branch": "master",
+    "size_kb": 16964
+   },
+   {
+    "repo": "typicms/typicms",
+    "stars": 1623,
+    "default_branch": "main",
+    "size_kb": 24560
+   },
+   {
+    "repo": "tirrenotechnologies/tirreno",
+    "stars": 1609,
+    "default_branch": "master",
+    "size_kb": 4078
+   },
+   {
+    "repo": "vlucas/valitron",
+    "stars": 1594,
+    "default_branch": "master",
+    "size_kb": 557
+   },
+   {
+    "repo": "php-standard-library/php-standard-library",
+    "stars": 1579,
+    "default_branch": "next",
+    "size_kb": 14706
+   },
+   {
+    "repo": "getkirby/kirby",
+    "stars": 1551,
+    "default_branch": "main",
+    "size_kb": 78770
+   },
+   {
+    "repo": "CuyZ/Valinor",
+    "stars": 1543,
+    "default_branch": "master",
+    "size_kb": 4037
+   },
+   {
+    "repo": "pinkary-project/pinkary.com",
+    "stars": 1538,
+    "default_branch": "main",
+    "size_kb": 11369
+   },
+   {
+    "repo": "revive-adserver/revive-adserver",
+    "stars": 1528,
+    "default_branch": "master",
+    "size_kb": 148414
+   },
+   {
+    "repo": "beyondcode/writeout.ai",
+    "stars": 1527,
+    "default_branch": "main",
+    "size_kb": 23857
+   },
+   {
+    "repo": "robsontenorio/mary",
+    "stars": 1480,
+    "default_branch": "main",
+    "size_kb": 1448
+   },
+   {
+    "repo": "sculpin/sculpin",
+    "stars": 1480,
+    "default_branch": "main",
+    "size_kb": 2862
+   },
+   {
+    "repo": "netcccyun/dnsmgr",
+    "stars": 1474,
+    "default_branch": "main",
+    "size_kb": 3177
+   },
+   {
+    "repo": "serveroshq/panel",
+    "stars": 1463,
+    "default_branch": "main",
+    "size_kb": 22386
+   },
+   {
+    "repo": "tailpress/tailpress",
+    "stars": 1457,
+    "default_branch": "5.x",
+    "size_kb": 2739
+   },
+   {
+    "repo": "bovigo/vfsStream",
+    "stars": 1439,
+    "default_branch": "master",
+    "size_kb": 1391
+   },
+   {
+    "repo": "banago/PHPloy",
+    "stars": 1428,
+    "default_branch": "master",
+    "size_kb": 59824
+   },
+   {
+    "repo": "nasirkhan/laravel-starter",
+    "stars": 1402,
+    "default_branch": "main",
+    "size_kb": 60106
+   },
+   {
+    "repo": "JetBrains/phpstorm-stubs",
+    "stars": 1398,
+    "default_branch": "master",
+    "size_kb": 26093
+   },
+   {
+    "repo": "yii-starter-kit/yii2-starter-kit",
+    "stars": 1395,
+    "default_branch": "main",
+    "size_kb": 19487
+   },
+   {
+    "repo": "claviska/SimpleImage",
+    "stars": 1389,
+    "default_branch": "master",
+    "size_kb": 2515
+   },
+   {
+    "repo": "Luracast/Restler",
+    "stars": 1387,
+    "default_branch": "master",
+    "size_kb": 10558
+   },
+   {
+    "repo": "benjaminjonard/koillection",
+    "stars": 1372,
+    "default_branch": "1.9",
+    "size_kb": 59696
+   },
+   {
+    "repo": "danpros/htmly",
+    "stars": 1371,
+    "default_branch": "develop",
+    "size_kb": 11770
+   },
+   {
+    "repo": "box-project/box",
+    "stars": 1332,
+    "default_branch": "main",
+    "size_kb": 13471
+   },
+   {
+    "repo": "emoncms/emoncms",
+    "stars": 1326,
+    "default_branch": "master",
+    "size_kb": 33304
+   },
+   {
+    "repo": "Blair2004/NexoPOS",
+    "stars": 1324,
+    "default_branch": "master",
+    "size_kb": 211783
+   },
+   {
+    "repo": "shopware5/shopware",
+    "stars": 1305,
+    "default_branch": "5.7",
+    "size_kb": 227623
+   },
+   {
+    "repo": "10up/ElasticPress",
+    "stars": 1299,
+    "default_branch": "develop",
+    "size_kb": 94886
+   },
+   {
+    "repo": "shopperlabs/shopper",
+    "stars": 1285,
+    "default_branch": "2.x",
+    "size_kb": 149894
+   },
+   {
+    "repo": "Art-of-WiFi/UniFi-API-browser",
+    "stars": 1273,
+    "default_branch": "master",
+    "size_kb": 2921
+   },
+   {
+    "repo": "madong-code/madong-admin-saas",
+    "stars": 1270,
+    "default_branch": "main",
+    "size_kb": 53015
+   },
+   {
+    "repo": "faveosuite/faveo-helpdesk",
+    "stars": 1259,
+    "default_branch": "development",
+    "size_kb": 276221
+   },
+   {
+    "repo": "Setasign/FPDI",
+    "stars": 1251,
+    "default_branch": "master",
+    "size_kb": 6008
+   },
+   {
+    "repo": "mybb/mybb",
+    "stars": 1251,
+    "default_branch": "dev-1.9",
+    "size_kb": 44485
+   },
+   {
+    "repo": "wpmetabox/meta-box",
+    "stars": 1249,
+    "default_branch": "master",
+    "size_kb": 12616
+   },
+   {
+    "repo": "Combodo/iTop",
+    "stars": 1245,
+    "default_branch": "develop",
+    "size_kb": 237578
+   },
+   {
+    "repo": "Roave/BetterReflection",
+    "stars": 1244,
+    "default_branch": "6.76.x",
+    "size_kb": 9967
+   },
+   {
+    "repo": "OpenSID/OpenSID",
+    "stars": 1244,
+    "default_branch": "umum",
+    "size_kb": 286664
+   },
+   {
+    "repo": "manualdousuario/marreta",
+    "stars": 1236,
+    "default_branch": "main",
+    "size_kb": 5973
+   },
+   {
+    "repo": "flyimg/flyimg",
+    "stars": 1233,
+    "default_branch": "main",
+    "size_kb": 8679
+   },
+   {
+    "repo": "madong-code/madong-admin",
+    "stars": 1228,
+    "default_branch": "main",
+    "size_kb": 65653
+   },
+   {
+    "repo": "ErugoOSS/Erugo",
+    "stars": 1228,
+    "default_branch": "main",
+    "size_kb": 47967
+   },
+   {
+    "repo": "TYPO3/typo3",
+    "stars": 1226,
+    "default_branch": "main",
+    "size_kb": 694835
+   },
+   {
+    "repo": "mineadmin/MineAdmin",
+    "stars": 1225,
+    "default_branch": "3.2",
+    "size_kb": 53802
+   },
+   {
+    "repo": "filamentphp/demo",
+    "stars": 1213,
+    "default_branch": "5.x",
+    "size_kb": 12725
+   },
+   {
+    "repo": "xiaomlove/nexusphp",
+    "stars": 1210,
+    "default_branch": "php8",
+    "size_kb": 21417
+   },
+   {
+    "repo": "LasseRafn/ui-avatars",
+    "stars": 1206,
+    "default_branch": "master",
+    "size_kb": 605
+   },
+   {
+    "repo": "laminas/laminas-zendframework-bridge",
+    "stars": 1186,
+    "default_branch": "1.9.x",
+    "size_kb": 611
+   },
+   {
+    "repo": "ppy/osu-web",
+    "stars": 1182,
+    "default_branch": "master",
+    "size_kb": 164335
+   },
+   {
+    "repo": "xiaochong0302/course-tencent-cloud",
+    "stars": 1178,
+    "default_branch": "v2",
+    "size_kb": 18034
+   },
+   {
+    "repo": "run-as-root/awesome-magento2",
+    "stars": 1178,
+    "default_branch": "master",
+    "size_kb": 1139
+   },
+   {
+    "repo": "digitoimistodude/air-light",
+    "stars": 1173,
+    "default_branch": "master",
+    "size_kb": 55298
+   },
+   {
+    "repo": "forkcms/forkcms",
+    "stars": 1173,
+    "default_branch": "master",
+    "size_kb": 107305
+   },
+   {
+    "repo": "markuspoerschke/iCal",
+    "stars": 1172,
+    "default_branch": "2.x",
+    "size_kb": 3158
+   },
+   {
+    "repo": "phingofficial/phing",
+    "stars": 1165,
+    "default_branch": "main",
+    "size_kb": 80156
+   },
+   {
+    "repo": "whisper-money/whisper-money",
+    "stars": 1163,
+    "default_branch": "main",
+    "size_kb": 128487
+   },
+   {
+    "repo": "simplesamlphp/simplesamlphp",
+    "stars": 1147,
+    "default_branch": "master",
+    "size_kb": 62403
+   },
+   {
+    "repo": "deliciousbrains/wp-background-processing",
+    "stars": 1142,
+    "default_branch": "master",
+    "size_kb": 183
+   },
+   {
+    "repo": "RamonSilva20/mapos",
+    "stars": 1141,
+    "default_branch": "master",
+    "size_kb": 121554
+   },
+   {
+    "repo": "karlomikus/bar-assistant",
+    "stars": 1131,
+    "default_branch": "develop",
+    "size_kb": 123054
+   },
+   {
+    "repo": "ergebnis/composer-normalize",
+    "stars": 1128,
+    "default_branch": "main",
+    "size_kb": 17141
+   },
+   {
+    "repo": "php/web-php",
+    "stars": 1118,
+    "default_branch": "master",
+    "size_kb": 172378
+   },
+   {
+    "repo": "brufdev/many-notes",
+    "stars": 1106,
+    "default_branch": "main",
+    "size_kb": 8850
+   },
+   {
+    "repo": "laravel-enso/enso",
+    "stars": 1093,
+    "default_branch": "master",
+    "size_kb": 463778
+   },
+   {
+    "repo": "jorge07/symfony-7-es-cqrs-boilerplate",
+    "stars": 1083,
+    "default_branch": "symfony-7",
+    "size_kb": 6574
+   },
+   {
+    "repo": "lkeme/BiliHelper-personal",
+    "stars": 1083,
+    "default_branch": "master",
+    "size_kb": 2729
+   },
+   {
+    "repo": "benbalter/wordpress-static-site-exporter",
+    "stars": 1081,
+    "default_branch": "main",
+    "size_kb": 8547
+   },
+   {
+    "repo": "pH7Software/pH7-Social-Dating-CMS",
+    "stars": 1079,
+    "default_branch": "20.x",
+    "size_kb": 990639
+   },
+   {
+    "repo": "RefactoringGuru/design-patterns-php",
+    "stars": 1071,
+    "default_branch": "main",
+    "size_kb": 1167
+   },
+   {
+    "repo": "bs-community/blessing-skin-server",
+    "stars": 1067,
+    "default_branch": "dev",
+    "size_kb": 21537
+   },
+   {
+    "repo": "gantry/gantry5",
+    "stars": 1067,
+    "default_branch": "develop",
+    "size_kb": 76027
+   },
+   {
+    "repo": "Prajwal100/Complete-Ecommerce-in-laravel-10",
+    "stars": 1025,
+    "default_branch": "master",
+    "size_kb": 62120
+   },
+   {
+    "repo": "woocommerce/storefront",
+    "stars": 1020,
+    "default_branch": "trunk",
+    "size_kb": 20354
+   },
+   {
+    "repo": "maglnet/ComposerRequireChecker",
+    "stars": 1015,
+    "default_branch": "4.26.x",
+    "size_kb": 1929
+   },
+   {
+    "repo": "laminas/laminas-eventmanager",
+    "stars": 1013,
+    "default_branch": "3.17.x",
+    "size_kb": 3293
    }
   ],
   "dropped": [
@@ -1284,8 +2178,2218 @@
    [
     "lunarphp/lunar",
     "no root composer.lock"
+   ],
+   [
+    "symfony/dotenv",
+    "no root composer.lock"
+   ],
+   [
+    "openai-php/laravel",
+    "no root composer.lock"
+   ],
+   [
+    "espocrm/espocrm",
+    "named by an earlier study"
+   ],
+   [
+    "laravel/boost",
+    "no root composer.lock"
+   ],
+   [
+    "craftcms/cms",
+    "over size limit"
+   ],
+   [
+    "jsonrainbow/json-schema",
+    "no root composer.lock"
+   ],
+   [
+    "danog/MadelineProto",
+    "no root composer.lock"
+   ],
+   [
+    "matomo-org/device-detector",
+    "no root composer.lock"
+   ],
+   [
+    "WordPress/Requests",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/framework-bundle",
+    "no root composer.lock"
+   ],
+   [
+    "mcamara/laravel-localization",
+    "no root composer.lock"
+   ],
+   [
+    "WordPress/wordpress-develop",
+    "no root composer.lock"
+   ],
+   [
+    "shopware/shopware",
+    "named by an earlier study"
+   ],
+   [
+    "nuwave/lighthouse",
+    "no root composer.lock"
+   ],
+   [
+    "thephpleague/csv",
+    "no root composer.lock"
+   ],
+   [
+    "owen-it/laravel-auditing",
+    "no root composer.lock"
+   ],
+   [
+    "owner888/phpspider",
+    "no root composer.lock"
+   ],
+   [
+    "laravel/passport",
+    "no root composer.lock"
+   ],
+   [
+    "xdebug/xdebug",
+    "no root composer.lock"
+   ],
+   [
+    "brefphp/bref",
+    "no root composer.lock"
+   ],
+   [
+    "sabre-io/Baikal",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/event-dispatcher-contracts",
+    "no root composer.lock"
+   ],
+   [
+    "paragonie/paseto",
+    "no root composer.lock"
+   ],
+   [
+    "kalcaddle/kodbox",
+    "no root composer.lock"
+   ],
+   [
+    "hybridauth/hybridauth",
+    "no root composer.lock"
+   ],
+   [
+    "Laravel-Backpack/CRUD",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/maker-bundle",
+    "no root composer.lock"
+   ],
+   [
+    "guanguans/favorite-link",
+    "no root composer.lock"
+   ],
+   [
+    "ezyang/htmlpurifier",
+    "no root composer.lock"
+   ],
+   [
+    "Kovah/LinkAce",
+    "named by an earlier study"
+   ],
+   [
+    "symfony/polyfill-intl-idn",
+    "no root composer.lock"
+   ],
+   [
+    "overtrue/easy-sms",
+    "no root composer.lock"
+   ],
+   [
+    "InvoicePlane/InvoicePlane",
+    "named by an earlier study"
+   ],
+   [
+    "seatonjiang/kratos",
+    "no root composer.lock"
+   ],
+   [
+    "composer/semver",
+    "no root composer.lock"
+   ],
+   [
+    "php-curl-class/php-curl-class",
+    "no root composer.lock"
+   ],
+   [
+    "irazasyed/telegram-bot-sdk",
+    "no root composer.lock"
+   ],
+   [
+    "bobthecow/mustache.php",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-analytics",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/options-resolver",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/doctrine-bridge",
+    "no root composer.lock"
+   ],
+   [
+    "teamtnt/tntsearch",
+    "no root composer.lock"
+   ],
+   [
+    "phoronix-test-suite/phoronix-test-suite",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/asset",
+    "no root composer.lock"
+   ],
+   [
+    "laravel-shift/blueprint",
+    "no root composer.lock"
+   ],
+   [
+    "outroll/vesta",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/panther",
+    "no root composer.lock"
+   ],
+   [
+    "laravel/breeze",
+    "no root composer.lock"
+   ],
+   [
+    "Propaganistas/Laravel-Phone",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/browser-kit",
+    "no root composer.lock"
+   ],
+   [
+    "CMB2/CMB2",
+    "no root composer.lock"
+   ],
+   [
+    "laravel/sanctum",
+    "no root composer.lock"
+   ],
+   [
+    "thephpleague/commonmark",
+    "no root composer.lock"
+   ],
+   [
+    "composer/ca-bundle",
+    "no root composer.lock"
+   ],
+   [
+    "magicblack/maccms10",
+    "no root composer.lock"
+   ],
+   [
+    "DarkaOnLine/L5-Swagger",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/monolog-bundle",
+    "no root composer.lock"
+   ],
+   [
+    "Paymenter/Paymenter",
+    "named by an earlier study"
+   ],
+   [
+    "flightphp/core",
+    "no root composer.lock"
+   ],
+   [
+    "overtrue/laravel-wechat",
+    "no root composer.lock"
+   ],
+   [
+    "orangehill/iseed",
+    "no root composer.lock"
+   ],
+   [
+    "cocur/slugify",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/image-optimizer",
+    "no root composer.lock"
+   ],
+   [
+    "lorisleiva/laravel-actions",
+    "no root composer.lock"
+   ],
+   [
+    "WordPress/WordPress-Coding-Standards",
+    "no root composer.lock"
+   ],
+   [
+    "phpipam/phpipam",
+    "named by an earlier study"
+   ],
+   [
+    "doctrine/data-fixtures",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/expression-language",
+    "no root composer.lock"
+   ],
+   [
+    "bezhanSalleh/filament-shield",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-responsecache",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/mime",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/crawler",
+    "no root composer.lock"
+   ],
+   [
+    "top-think/framework",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/polyfill",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/property-access",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/stopwatch",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/async",
+    "no root composer.lock"
+   ],
+   [
+    "illuminate/database",
+    "no root composer.lock"
+   ],
+   [
+    "PHP-DI/PHP-DI",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/form",
+    "no root composer.lock"
+   ],
+   [
+    "barryvdh/laravel-snappy",
+    "no root composer.lock"
+   ],
+   [
+    "PGYER/codefever",
+    "no root composer.lock"
+   ],
+   [
+    "smalot/pdfparser",
+    "no root composer.lock"
+   ],
+   [
+    "aimeos/upscheme",
+    "no root composer.lock"
+   ],
+   [
+    "walkor/webman",
+    "no root composer.lock"
+   ],
+   [
+    "laravel/ui",
+    "no root composer.lock"
+   ],
+   [
+    "jae-jae/QueryList",
+    "no root composer.lock"
+   ],
+   [
+    "chrome-php/chrome",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/validator",
+    "no root composer.lock"
+   ],
+   [
+    "TheAlgorithms/PHP",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/error-handler",
+    "no root composer.lock"
+   ],
+   [
+    "schmittjoh/php-option",
+    "no root composer.lock"
+   ],
+   [
+    "thephpleague/glide",
+    "no root composer.lock"
+   ],
+   [
+    "phpmetrics/PhpMetrics",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/intl",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-sitemap",
+    "no root composer.lock"
+   ],
+   [
+    "gptlink/gptlink",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/service-contracts",
+    "no root composer.lock"
+   ],
+   [
+    "laravel/valet",
+    "no root composer.lock"
+   ],
+   [
+    "lexik/LexikJWTAuthenticationBundle",
+    "no root composer.lock"
+   ],
+   [
+    "YahnisElsts/plugin-update-checker",
+    "no root composer.lock"
+   ],
+   [
+    "mewebstudio/captcha",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/polyfill-intl-icu",
+    "no root composer.lock"
+   ],
+   [
+    "php-http/httplug",
+    "no root composer.lock"
+   ],
+   [
+    "api-platform/core",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/translation-contracts",
+    "no root composer.lock"
+   ],
+   [
+    "HenryQW/Awesome-TTRSS",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/monolog-bridge",
+    "no root composer.lock"
+   ],
+   [
+    "composer/xdebug-handler",
+    "no root composer.lock"
+   ],
+   [
+    "laravel/cashier-stripe",
+    "no root composer.lock"
+   ],
+   [
+    "nelmio/alice",
+    "no root composer.lock"
+   ],
+   [
+    "paratestphp/paratest",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/serializer",
+    "no root composer.lock"
+   ],
+   [
+    "saleem-hadad/larecipe",
+    "no root composer.lock"
+   ],
+   [
+    "doctrine/DoctrineFixturesBundle",
+    "no root composer.lock"
+   ],
+   [
+    "nunomaduro/termwind",
+    "no root composer.lock"
+   ],
+   [
+    "vinkius-labs/laravel-page-speed",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/twig-bridge",
+    "no root composer.lock"
+   ],
+   [
+    "inertiajs/inertia-laravel",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/twig-bundle",
+    "no root composer.lock"
+   ],
+   [
+    "maxmind/GeoIP2-php",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/security-bundle",
+    "no root composer.lock"
+   ],
+   [
+    "driesvints/blade-icons",
+    "no root composer.lock"
+   ],
+   [
+    "phpmd/phpmd",
+    "no root composer.lock"
+   ],
+   [
+    "reactphp/promise",
+    "no root composer.lock"
+   ],
+   [
+    "KnpLabs/Gaufrette",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/phpunit-bridge",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-translatable",
+    "no root composer.lock"
+   ],
+   [
+    "saloonphp/saloon",
+    "no root composer.lock"
+   ],
+   [
+    "beste/firebase-php",
+    "no root composer.lock"
+   ],
+   [
+    "prism-php/prism",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/package-skeleton-laravel",
+    "no root composer.lock"
+   ],
+   [
+    "beberlei/assert",
+    "no root composer.lock"
+   ],
+   [
+    "JayBizzle/Crawler-Detect",
+    "no root composer.lock"
+   ],
+   [
+    "TruCopilot/phpfastcache",
+    "no root composer.lock"
+   ],
+   [
+    "chillerlan/php-qrcode",
+    "no root composer.lock"
+   ],
+   [
+    "rap2hpoutre/fast-excel",
+    "no root composer.lock"
+   ],
+   [
+    "nelmio/NelmioApiDocBundle",
+    "no root composer.lock"
+   ],
+   [
+    "ssl/ezXSS",
+    "no root composer.lock"
+   ],
+   [
+    "mike-bronner/laravel-model-caching",
+    "no root composer.lock"
+   ],
+   [
+    "drush-ops/drush",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/cache-contracts",
+    "no root composer.lock"
+   ],
+   [
+    "freedns-my/freedns",
+    "no root composer.lock"
+   ],
+   [
+    "smarty-php/smarty",
+    "no root composer.lock"
+   ],
+   [
+    "hwi/HWIOAuthBundle",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/debug-bundle",
+    "no root composer.lock"
+   ],
+   [
+    "orhanerday/open-ai",
+    "no root composer.lock"
+   ],
+   [
+    "knuckleswtf/scribe",
+    "no root composer.lock"
+   ],
+   [
+    "schmittjoh/serializer",
+    "no root composer.lock"
+   ],
+   [
+    "walkor/phpsocket.io",
+    "no root composer.lock"
+   ],
+   [
+    "PHPCompatibility/PHPCompatibility",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/symfony-docs",
+    "no root composer.lock"
+   ],
+   [
+    "gabordemooij/redbean",
+    "no root composer.lock"
+   ],
+   [
+    "nadrad/h-m-m",
+    "no root composer.lock"
+   ],
+   [
+    "tempestphp/tempest-framework",
+    "no root composer.lock"
+   ],
+   [
+    "santigarcor/laratrust",
+    "no root composer.lock"
+   ],
+   [
+    "ruflin/Elastica",
+    "no root composer.lock"
+   ],
+   [
+    "zoujingli/ThinkAdmin",
+    "no root composer.lock"
+   ],
+   [
+    "LiveHelperChat/livehelperchat",
+    "no root composer.lock"
+   ],
+   [
+    "nette/php-generator",
+    "no root composer.lock"
+   ],
+   [
+    "dedoc/scramble",
+    "no root composer.lock"
+   ],
+   [
+    "orchestral/testbench",
+    "no root composer.lock"
+   ],
+   [
+    "Torann/laravel-geoip",
+    "no root composer.lock"
+   ],
+   [
+    "php-enqueue/enqueue-dev",
+    "no root composer.lock"
+   ],
+   [
+    "rebing/graphql-laravel",
+    "no root composer.lock"
+   ],
+   [
+    "RubixML/ML",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/property-info",
+    "no root composer.lock"
+   ],
+   [
+    "neuron-core/neuron-ai",
+    "no root composer.lock"
+   ],
+   [
+    "aimeos/aimeos-base",
+    "no root composer.lock"
+   ],
+   [
+    "KnpLabs/php-github-api",
+    "no root composer.lock"
+   ],
+   [
+    "Novik/ruTorrent",
+    "no root composer.lock"
+   ],
+   [
+    "mettle/sendportal",
+    "no root composer.lock"
+   ],
+   [
+    "brick/math",
+    "no root composer.lock"
+   ],
+   [
+    "vinkla/wordplate",
+    "no root composer.lock"
+   ],
+   [
+    "FriendsOfPHP/security-advisories",
+    "no root composer.lock"
+   ],
+   [
+    "panique/huge",
+    "no root composer.lock"
+   ],
+   [
+    "php-ds/ext-ds",
+    "no root composer.lock"
+   ],
+   [
+    "InvoiceShelf/InvoiceShelf",
+    "named by an earlier study"
+   ],
+   [
+    "UniSharp/laravel-filemanager",
+    "no root composer.lock"
+   ],
+   [
+    "nette/utils",
+    "no root composer.lock"
+   ],
+   [
+    "php-embed/Embed",
+    "no root composer.lock"
+   ],
+   [
+    "vyuldashev/laravel-queue-rabbitmq",
+    "no root composer.lock"
+   ],
+   [
+    "Bacon/BaconQrCode",
+    "no root composer.lock"
+   ],
+   [
+    "sonata-project/SonataAdminBundle",
+    "no root composer.lock"
+   ],
+   [
+    "phpbb/phpbb",
+    "named by an earlier study"
+   ],
+   [
+    "symfony/deprecation-contracts",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/var-exporter",
+    "no root composer.lock"
+   ],
+   [
+    "ine-labs/AWSGoat",
+    "no root composer.lock"
+   ],
+   [
+    "spiral/framework",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/polyfill-intl-normalizer",
+    "no root composer.lock"
+   ],
+   [
+    "vinkla/laravel-hashids",
+    "no root composer.lock"
+   ],
+   [
+    "matthiasmullie/minify",
+    "no root composer.lock"
+   ],
+   [
+    "jsdecena/laracom",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/http-client",
+    "no root composer.lock"
+   ],
+   [
+    "phpbench/phpbench",
+    "no root composer.lock"
+   ],
+   [
+    "BenSampo/laravel-enum",
+    "no root composer.lock"
+   ],
+   [
+    "antonioribeiro/google2fa",
+    "no root composer.lock"
+   ],
+   [
+    "jmespath/jmespath.php",
+    "no root composer.lock"
+   ],
+   [
+    "laravolt/avatar",
+    "no root composer.lock"
+   ],
+   [
+    "MoeNetwork/Tieba-Cloud-Sign",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/http-client-contracts",
+    "no root composer.lock"
+   ],
+   [
+    "mewebstudio/Purifier",
+    "no root composer.lock"
+   ],
+   [
+    "rappasoft/laravel-livewire-tables",
+    "no root composer.lock"
+   ],
+   [
+    "tecnickcom/tc-lib-pdf",
+    "no root composer.lock"
+   ],
+   [
+    "laravel/dusk",
+    "no root composer.lock"
+   ],
+   [
+    "brick/money",
+    "no root composer.lock"
+   ],
+   [
+    "php-school/cli-menu",
+    "no root composer.lock"
+   ],
+   [
+    "Stichoza/google-translate-php",
+    "no root composer.lock"
+   ],
+   [
+    "antonioribeiro/countries",
+    "no root composer.lock"
+   ],
+   [
+    "Payum/Payum",
+    "no root composer.lock"
+   ],
+   [
+    "stof/StofDoctrineExtensionsBundle",
+    "no root composer.lock"
+   ],
+   [
+    "getsentry/sentry-php",
+    "no root composer.lock"
+   ],
+   [
+    "pheanstalk/pheanstalk",
+    "no root composer.lock"
+   ],
+   [
+    "maennchen/ZipStream-PHP",
+    "no root composer.lock"
+   ],
+   [
+    "thephpleague/html-to-markdown",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-collection-macros",
+    "no root composer.lock"
+   ],
+   [
+    "web-push-libs/web-push-php",
+    "no root composer.lock"
+   ],
+   [
+    "phpspec/phpspec",
+    "no root composer.lock"
+   ],
+   [
+    "typecho-fans/plugins",
+    "no root composer.lock"
+   ],
+   [
+    "dustin10/VichUploaderBundle",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-fractal",
+    "no root composer.lock"
+   ],
+   [
+    "thephpleague/climate",
+    "no root composer.lock"
+   ],
+   [
+    "Part-DB/Part-DB-server",
+    "named by an earlier study"
+   ],
+   [
+    "microsoft/msphpsql",
+    "no root composer.lock"
+   ],
+   [
+    "laravel/wayfinder",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/security-core",
+    "no root composer.lock"
+   ],
+   [
+    "zengzhan/qqzeng-ip",
+    "no root composer.lock"
+   ],
+   [
+    "doctrine/deprecations",
+    "no root composer.lock"
+   ],
+   [
+    "markjaquith/WordPress-Skeleton",
+    "no root composer.lock"
+   ],
+   [
+    "prettier/plugin-php",
+    "no root composer.lock"
+   ],
+   [
+    "78778443/QingScan",
+    "no root composer.lock"
+   ],
+   [
+    "WhichBrowser/Parser-PHP",
+    "no root composer.lock"
+   ],
+   [
+    "nette/tracy",
+    "no root composer.lock"
+   ],
+   [
+    "protonemedia/laravel-ffmpeg",
+    "no root composer.lock"
+   ],
+   [
+    "shuchkin/simplexlsx",
+    "no root composer.lock"
+   ],
+   [
+    "diskoverdata/diskover-community",
+    "no root composer.lock"
+   ],
+   [
+    "Gregwar/Captcha",
+    "no root composer.lock"
+   ],
+   [
+    "proelements/proelements",
+    "no root composer.lock"
+   ],
+   [
+    "MyIntervals/PHP-CSS-Parser",
+    "no root composer.lock"
+   ],
+   [
+    "KnpLabs/KnpPaginatorBundle",
+    "no root composer.lock"
+   ],
+   [
+    "picqer/php-barcode-generator",
+    "no root composer.lock"
+   ],
+   [
+    "always-open/laravel-totem",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-data",
+    "no root composer.lock"
+   ],
+   [
+    "schmittjoh/JMSSerializerBundle",
+    "no root composer.lock"
+   ],
+   [
+    "php-http/promise",
+    "no root composer.lock"
+   ],
+   [
+    "webpatser/laravel-uuid",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/string",
+    "no root composer.lock"
+   ],
+   [
+    "FOSSBilling/FOSSBilling",
+    "named by an earlier study"
+   ],
+   [
+    "johnbillion/query-monitor",
+    "no root composer.lock"
+   ],
+   [
+    "spipu/html2pdf",
+    "no root composer.lock"
+   ],
+   [
+    "reduxframework/redux-framework",
+    "no root composer.lock"
+   ],
+   [
+    "laravel/fortify",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/security-csrf",
+    "no root composer.lock"
+   ],
+   [
+    "Tucker-Eric/EloquentFilter",
+    "no root composer.lock"
+   ],
+   [
+    "froxlor/froxlor",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/polyfill-iconv",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-tags",
+    "no root composer.lock"
+   ],
+   [
+    "easysoft/zentaopms",
+    "no root composer.lock"
+   ],
+   [
+    "stefanzweifel/laravel-stats",
+    "no root composer.lock"
+   ],
+   [
+    "laravel/pulse",
+    "no root composer.lock"
+   ],
+   [
+    "sabre-io/dav",
+    "no root composer.lock"
+   ],
+   [
+    "ReactiveX/RxPHP",
+    "no root composer.lock"
+   ],
+   [
+    "FOGProject/fogproject",
+    "over size limit"
+   ],
+   [
+    "symfony/polyfill-intl-grapheme",
+    "no root composer.lock"
+   ],
+   [
+    "LLPhant/LLPhant",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/polyfill-php80",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/opening-hours",
+    "no root composer.lock"
+   ],
+   [
+    "kristijanhusak/laravel-form-builder",
+    "no root composer.lock"
+   ],
+   [
+    "liip/LiipImagineBundle",
+    "no root composer.lock"
+   ],
+   [
+    "backup-manager/backup-manager",
+    "no root composer.lock"
+   ],
+   [
+    "Power-Components/livewire-powergrid",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/period",
+    "no root composer.lock"
+   ],
+   [
+    "modelcontextprotocol/php-sdk",
+    "no root composer.lock"
+   ],
+   [
+    "barryvdh/laravel-translation-manager",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/security-http",
+    "no root composer.lock"
+   ],
+   [
+    "clue/stream-filter",
+    "no root composer.lock"
+   ],
+   [
+    "nfephp-org/sped-nfe",
+    "no root composer.lock"
+   ],
+   [
+    "zoujingli/WeChatDeveloper",
+    "no root composer.lock"
+   ],
+   [
+    "composer-unused/composer-unused",
+    "no root composer.lock"
+   ],
+   [
+    "Tencent/Biny",
+    "no root composer.lock"
+   ],
+   [
+    "laravel/scout",
+    "no root composer.lock"
+   ],
+   [
+    "goaop/framework",
+    "no root composer.lock"
+   ],
+   [
+    "hightman/scws",
+    "no root composer.lock"
+   ],
+   [
+    "q2a/question2answer",
+    "no root composer.lock"
+   ],
+   [
+    "userfrosting/UserFrosting",
+    "no root composer.lock"
+   ],
+   [
+    "jacklul/pihole-updatelists",
+    "no root composer.lock"
+   ],
+   [
+    "yiisoft/yii2-app-advanced",
+    "no root composer.lock"
+   ],
+   [
+    "thephpleague/flysystem-aws-s3-v3",
+    "no root composer.lock"
+   ],
+   [
+    "coduo/php-humanizer",
+    "no root composer.lock"
+   ],
+   [
+    "laravel/reverb",
+    "no root composer.lock"
+   ],
+   [
+    "andrii-kryvoviaz/slink",
+    "no root composer.lock"
+   ],
+   [
+    "ecsphp/ecs",
+    "over size limit"
+   ],
+   [
+    "spatie/laravel-newsletter",
+    "no root composer.lock"
+   ],
+   [
+    "likeadmin-likeshop/likeshop",
+    "no root composer.lock"
+   ],
+   [
+    "mongodb/mongo-php-library",
+    "no root composer.lock"
+   ],
+   [
+    "laravel/envoy",
+    "no root composer.lock"
+   ],
+   [
+    "mjaschen/phpgeo",
+    "no root composer.lock"
+   ],
+   [
+    "minkphp/Mink",
+    "no root composer.lock"
+   ],
+   [
+    "mikehaertl/phpwkhtmltopdf",
+    "no root composer.lock"
+   ],
+   [
+    "phalapi/phalapi",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/mailer",
+    "no root composer.lock"
+   ],
+   [
+    "pk-fr/yakpro-po",
+    "no root composer.lock"
+   ],
+   [
+    "stefangabos/world_countries",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-honeypot",
+    "no root composer.lock"
+   ],
+   [
+    "aimeos/aimeos-typo3",
+    "no root composer.lock"
+   ],
+   [
+    "tailflow/laravel-orion",
+    "no root composer.lock"
+   ],
+   [
+    "PHPCSStandards/PHP_CodeSniffer",
+    "no root composer.lock"
+   ],
+   [
+    "simplepie/simplepie",
+    "no root composer.lock"
+   ],
+   [
+    "staudenmeir/laravel-adjacency-list",
+    "no root composer.lock"
+   ],
+   [
+    "cweiske/jsonmapper",
+    "no root composer.lock"
+   ],
+   [
+    "metadist/synaplan",
+    "no root composer.lock"
+   ],
+   [
+    "kirschbaum-development/eloquent-power-joins",
+    "no root composer.lock"
+   ],
+   [
+    "Ptero-ai/Ptero",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-sluggable",
+    "no root composer.lock"
+   ],
+   [
+    "nette/nette",
+    "no root composer.lock"
+   ],
+   [
+    "phpstan/phpdoc-parser",
+    "no root composer.lock"
+   ],
+   [
+    "htmlburger/carbon-fields",
+    "no root composer.lock"
+   ],
+   [
+    "tighten/parental",
+    "no root composer.lock"
+   ],
+   [
+    "webpwnized/mutillidae",
+    "no root composer.lock"
+   ],
+   [
+    "cartalyst/sentinel",
+    "no root composer.lock"
+   ],
+   [
+    "wintercms/winter",
+    "no root composer.lock"
+   ],
+   [
+    "elabftw/elabftw",
+    "named by an earlier study"
+   ],
+   [
+    "spatie/laravel-settings",
+    "no root composer.lock"
+   ],
+   [
+    "sendgrid/sendgrid-php",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/schema-org",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/eloquent-sortable",
+    "no root composer.lock"
+   ],
+   [
+    "swoole/typephp",
+    "no root composer.lock"
+   ],
+   [
+    "Spomky-Labs/otphp",
+    "no root composer.lock"
+   ],
+   [
+    "sebastianbergmann/type",
+    "no root composer.lock"
+   ],
+   [
+    "fuel/fuel",
+    "no root composer.lock"
+   ],
+   [
+    "FriendsOfSymfony/FOSJsRoutingBundle",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-cookie-consent",
+    "no root composer.lock"
+   ],
+   [
+    "imanghafoori1/laravel-microscope",
+    "no root composer.lock"
+   ],
+   [
+    "bludit/bludit",
+    "no root composer.lock"
+   ],
+   [
+    "milon/barcode",
+    "no root composer.lock"
+   ],
+   [
+    "jiuhunwl/short_videos",
+    "no root composer.lock"
+   ],
+   [
+    "slevomat/coding-standard",
+    "no root composer.lock"
+   ],
+   [
+    "moode-player/moode",
+    "no root composer.lock"
+   ],
+   [
+    "pusher/pusher-http-php",
+    "no root composer.lock"
+   ],
+   [
+    "ankitpokhrel/tus-php",
+    "no root composer.lock"
+   ],
+   [
+    "ludoguenet/laravel-zap",
+    "no root composer.lock"
+   ],
+   [
+    "iamcal/oembed",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/pdf-to-image",
+    "no root composer.lock"
+   ],
+   [
+    "lucascudo/laravel-pt-BR-localization",
+    "no root composer.lock"
+   ],
+   [
+    "zoujingli/ip2region",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/once",
+    "no root composer.lock"
+   ],
+   [
+    "composer/installers",
+    "no root composer.lock"
+   ],
+   [
+    "jolicode/JoliNotif",
+    "no root composer.lock"
+   ],
+   [
+    "kirilkirkov/Ecommerce-CodeIgniter-Bootstrap",
+    "no root composer.lock"
+   ],
+   [
+    "Astrotomic/laravel-translatable",
+    "no root composer.lock"
+   ],
+   [
+    "modxcms/revolution",
+    "no root composer.lock"
+   ],
+   [
+    "phpsysinfo/phpsysinfo",
+    "no root composer.lock"
+   ],
+   [
+    "zelon88/HRConvert2",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/web-link",
+    "no root composer.lock"
+   ],
+   [
+    "farmOS/farmOS",
+    "no root composer.lock"
+   ],
+   [
+    "thephpleague/geotools",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/security-guard",
+    "no root composer.lock"
+   ],
+   [
+    "KnpLabs/KnpMenuBundle",
+    "no root composer.lock"
+   ],
+   [
+    "googleapis/google-auth-library-php",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-google-calendar",
+    "no root composer.lock"
+   ],
+   [
+    "KnpLabs/KnpMenu",
+    "no root composer.lock"
+   ],
+   [
+    "leiweibau/Pi.Alert",
+    "over size limit"
+   ],
+   [
+    "composer/spdx-licenses",
+    "no root composer.lock"
+   ],
+   [
+    "ash-jc-allen/short-url",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/simple-excel",
+    "no root composer.lock"
+   ],
+   [
+    "m9rco/algorithm-php",
+    "no root composer.lock"
+   ],
+   [
+    "overtrue/socialite",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-multitenancy",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-searchable",
+    "no root composer.lock"
+   ],
+   [
+    "Jeroen-G/laravel-packager",
+    "no root composer.lock"
+   ],
+   [
+    "amnuts/opcache-gui",
+    "no root composer.lock"
+   ],
+   [
+    "PHPOffice/PHPPresentation",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/image",
+    "no root composer.lock"
+   ],
+   [
+    "cakephp/chronos",
+    "no root composer.lock"
+   ],
+   [
+    "sulu/sulu",
+    "no root composer.lock"
+   ],
+   [
+    "pronamic/advanced-custom-fields-pro",
+    "no root composer.lock"
+   ],
+   [
+    "panique/mini",
+    "no root composer.lock"
+   ],
+   [
+    "sebastianbergmann/php-invoker",
+    "no root composer.lock"
+   ],
+   [
+    "Art-of-WiFi/UniFi-API-client",
+    "no root composer.lock"
+   ],
+   [
+    "getsentry/sentry-laravel",
+    "no root composer.lock"
+   ],
+   [
+    "yohang/Finite",
+    "no root composer.lock"
+   ],
+   [
+    "ltb-project/self-service-password",
+    "no root composer.lock"
+   ],
+   [
+    "leafsphp/leaf",
+    "no root composer.lock"
+   ],
+   [
+    "GrahamCampbell/Laravel-Markdown",
+    "no root composer.lock"
+   ],
+   [
+    "thephpleague/mime-type-detection",
+    "no root composer.lock"
+   ],
+   [
+    "tenancy/tenancy",
+    "no root composer.lock"
+   ],
+   [
+    "reactphp/event-loop",
+    "no root composer.lock"
+   ],
+   [
+    "php-casbin/php-casbin",
+    "no root composer.lock"
+   ],
+   [
+    "florianv/swap",
+    "no root composer.lock"
+   ],
+   [
+    "RumenDamyanov/php-sitemap",
+    "no root composer.lock"
+   ],
+   [
+    "mvdbos/php-spider",
+    "no root composer.lock"
+   ],
+   [
+    "bavix/laravel-wallet",
+    "no root composer.lock"
+   ],
+   [
+    "halaxa/json-machine",
+    "no root composer.lock"
+   ],
+   [
+    "SAML-Toolkits/php-saml",
+    "no root composer.lock"
+   ],
+   [
+    "cycle/orm",
+    "no root composer.lock"
+   ],
+   [
+    "amphp/http-server",
+    "no root composer.lock"
+   ],
+   [
+    "php-http/discovery",
+    "no root composer.lock"
+   ],
+   [
+    "Seldaek/jsonlint",
+    "no root composer.lock"
+   ],
+   [
+    "aimeos/aimeos-typo3-dist",
+    "no root composer.lock"
+   ],
+   [
+    "thephpleague/color-extractor",
+    "no root composer.lock"
+   ],
+   [
+    "stevebauman/location",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/polyfill-util",
+    "no root composer.lock"
+   ],
+   [
+    "durable-workflow/workflow",
+    "no root composer.lock"
+   ],
+   [
+    "laravel/ai",
+    "no root composer.lock"
+   ],
+   [
+    "moonshine-software/moonshine",
+    "no root composer.lock"
+   ],
+   [
+    "php-http/message",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-model-states",
+    "no root composer.lock"
+   ],
+   [
+    "Jean85/pretty-package-versions",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-image-optimizer",
+    "no root composer.lock"
+   ],
+   [
+    "openspout/openspout",
+    "no root composer.lock"
+   ],
+   [
+    "beste/laravel-firebase",
+    "no root composer.lock"
+   ],
+   [
+    "driftingly/rector-laravel",
+    "no root composer.lock"
+   ],
+   [
+    "sebastianfeldmann/phpbu",
+    "no root composer.lock"
+   ],
+   [
+    "carlosas/phpat",
+    "no root composer.lock"
+   ],
+   [
+    "reactphp/socket",
+    "no root composer.lock"
+   ],
+   [
+    "nette/latte",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-mail-preview",
+    "no root composer.lock"
+   ],
+   [
+    "ifsnop/mysqldump-php",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/psr-http-message-bridge",
+    "no root composer.lock"
+   ],
+   [
+    "laravel/vat-calculator",
+    "no root composer.lock"
+   ],
+   [
+    "Nyholm/psr7",
+    "no root composer.lock"
+   ],
+   [
+    "postfixadmin/postfixadmin",
+    "no root composer.lock"
+   ],
+   [
+    "googleapis/google-api-php-client-services",
+    "no root composer.lock"
+   ],
+   [
+    "nokonoko/Uguu",
+    "no root composer.lock"
+   ],
+   [
+    "elementary/website",
+    "no root composer.lock"
+   ],
+   [
+    "ptrofimov/beanstalk_console",
+    "no root composer.lock"
+   ],
+   [
+    "propelorm/Propel2",
+    "no root composer.lock"
+   ],
+   [
+    "laradumps/laradumps",
+    "no root composer.lock"
+   ],
+   [
+    "FriendsOfSymfony/FOSElasticaBundle",
+    "no root composer.lock"
+   ],
+   [
+    "sebastianbergmann/complexity",
+    "no root composer.lock"
+   ],
+   [
+    "opensource-socialnetwork/opensource-socialnetwork",
+    "no root composer.lock"
+   ],
+   [
+    "JosephSilber/page-cache",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/ai",
+    "no root composer.lock"
+   ],
+   [
+    "uasoft-indonesia/badaso",
+    "no root composer.lock"
+   ],
+   [
+    "jeremykendall/php-domain-parser",
+    "no root composer.lock"
+   ],
+   [
+    "JamesHeinrich/getID3",
+    "no root composer.lock"
+   ],
+   [
+    "KnpLabs/KnpSnappyBundle",
+    "no root composer.lock"
+   ],
+   [
+    "nunomaduro/essentials",
+    "no root composer.lock"
+   ],
+   [
+    "musonza/chat",
+    "no root composer.lock"
+   ],
+   [
+    "opnsense/plugins",
+    "no root composer.lock"
+   ],
+   [
+    "topclaudy/compoships",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-db-snapshots",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-web-tinker",
+    "no root composer.lock"
+   ],
+   [
+    "php-vcr/php-vcr",
+    "no root composer.lock"
+   ],
+   [
+    "overtrue/laravel-follow",
+    "no root composer.lock"
+   ],
+   [
+    "sebastianbergmann/cli-parser",
+    "no root composer.lock"
+   ],
+   [
+    "wire-elements/modal",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-webhook-client",
+    "no root composer.lock"
+   ],
+   [
+    "ramsey/collection",
+    "no root composer.lock"
+   ],
+   [
+    "dmaicher/doctrine-test-bundle",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/array-to-xml",
+    "no root composer.lock"
+   ],
+   [
+    "gumlet/php-image-resize",
+    "no root composer.lock"
+   ],
+   [
+    "sebastianbergmann/lines-of-code",
+    "no root composer.lock"
+   ],
+   [
+    "taksssss/iptv-tool",
+    "no root composer.lock"
+   ],
+   [
+    "googleapis/google-cloud-php",
+    "no root composer.lock"
+   ],
+   [
+    "imiphp/imi",
+    "no root composer.lock"
+   ],
+   [
+    "michaeldyrynda/laravel-cascade-soft-deletes",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/db-dumper",
+    "no root composer.lock"
+   ],
+   [
+    "sergix44/xbackbone",
+    "no root composer.lock"
+   ],
+   [
+    "xianyunyh/PHP-Interview",
+    "no root composer.lock"
+   ],
+   [
+    "orangehrm/orangehrm",
+    "no root composer.lock"
+   ],
+   [
+    "processwire/processwire",
+    "no root composer.lock"
+   ],
+   [
+    "phpvirtualbox/phpvirtualbox",
+    "no root composer.lock"
+   ],
+   [
+    "blendbyte/laravel-paypal",
+    "no root composer.lock"
+   ],
+   [
+    "trongate/trongate-framework",
+    "no root composer.lock"
+   ],
+   [
+    "realrashid/sweet-alert",
+    "no root composer.lock"
+   ],
+   [
+    "paragonie/halite",
+    "no root composer.lock"
+   ],
+   [
+    "kahlan/kahlan",
+    "no root composer.lock"
+   ],
+   [
+    "nikic/iter",
+    "no root composer.lock"
+   ],
+   [
+    "nikic/scalar_objects",
+    "no root composer.lock"
+   ],
+   [
+    "hisorange/browser-detect",
+    "no root composer.lock"
+   ],
+   [
+    "idno/idno",
+    "no root composer.lock"
+   ],
+   [
+    "teamtnt/laravel-scout-tntsearch-driver",
+    "no root composer.lock"
+   ],
+   [
+    "thephpleague/uri",
+    "no root composer.lock"
+   ],
+   [
+    "beyondcode/laravel-mailbox",
+    "no root composer.lock"
+   ],
+   [
+    "protonemedia/laravel-cross-eloquent-search",
+    "no root composer.lock"
+   ],
+   [
+    "mailgun/mailgun-php",
+    "no root composer.lock"
+   ],
+   [
+    "captainhook-git/captainhook",
+    "no root composer.lock"
+   ],
+   [
+    "zyx0814/FilePress",
+    "no root composer.lock"
+   ],
+   [
+    "laravel-notification-channels/telegram",
+    "no root composer.lock"
+   ],
+   [
+    "gecche/laravel-multidomain",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/regex",
+    "no root composer.lock"
+   ],
+   [
+    "pods-framework/pods",
+    "no root composer.lock"
+   ],
+   [
+    "vdesabou/alfred-spotify-mini-player",
+    "no root composer.lock"
+   ],
+   [
+    "fusionpbx/fusionpbx",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/messenger",
+    "no root composer.lock"
+   ],
+   [
+    "aimeos/ai-admin-jqadm",
+    "no root composer.lock"
+   ],
+   [
+    "azuyalabs/yasumi",
+    "no root composer.lock"
+   ],
+   [
+    "Tzwcard/ChinaTelecom-GuangdongIPTV-RTP-List",
+    "no root composer.lock"
+   ],
+   [
+    "itflow-org/itflow",
+    "no root composer.lock"
+   ],
+   [
+    "mpociot/teamwork",
+    "no root composer.lock"
+   ],
+   [
+    "aimeos/ai-client-html",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-view-models",
+    "no root composer.lock"
+   ],
+   [
+    "jikan-me/jikan",
+    "no root composer.lock"
+   ],
+   [
+    "doctrine/mongodb-odm",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/ux",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-schemaless-attributes",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-webhook-server",
+    "no root composer.lock"
+   ],
+   [
+    "discord-php/DiscordPHP",
+    "no root composer.lock"
+   ],
+   [
+    "staudenmeir/eloquent-json-relations",
+    "no root composer.lock"
+   ],
+   [
+    "pkp/ojs",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-uptime-monitor",
+    "no root composer.lock"
+   ],
+   [
+    "aimeos/ai-laravel",
+    "no root composer.lock"
+   ],
+   [
+    "aimeos/ai-cms-grapesjs",
+    "no root composer.lock"
+   ],
+   [
+    "chamilo/chamilo-lms",
+    "named by an earlier study"
+   ],
+   [
+    "aimeos/ai-controller-jobs",
+    "no root composer.lock"
+   ],
+   [
+    "aimeos/ai-client-jsonapi",
+    "no root composer.lock"
+   ],
+   [
+    "Behat/Gherkin",
+    "no root composer.lock"
+   ],
+   [
+    "aimeos/ai-controller-frontend",
+    "no root composer.lock"
+   ],
+   [
+    "yiisoft/yii2-queue",
+    "no root composer.lock"
+   ],
+   [
+    "antonioribeiro/google2fa-laravel",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-pdf",
+    "no root composer.lock"
+   ],
+   [
+    "akeneo/pim-community-dev",
+    "named by an earlier study"
+   ],
+   [
+    "backdrop/backdrop",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-failed-job-monitor",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-model-status",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/fork",
+    "no root composer.lock"
+   ],
+   [
+    "squirephp/squire",
+    "no root composer.lock"
+   ],
+   [
+    "walkor/GatewayWorker",
+    "no root composer.lock"
+   ],
+   [
+    "andreaselia/laravel-api-to-postman",
+    "no root composer.lock"
+   ],
+   [
+    "snc/SncRedisBundle",
+    "no root composer.lock"
+   ],
+   [
+    "clarkeash/doorman",
+    "no root composer.lock"
+   ],
+   [
+    "aimeos/ai-typo3",
+    "no root composer.lock"
+   ],
+   [
+    "Jacobtims/filament-breezy",
+    "no root composer.lock"
+   ],
+   [
+    "GoogleCloudPlatform/php-docs-samples",
+    "no root composer.lock"
+   ],
+   [
+    "php-http/client-common",
+    "no root composer.lock"
+   ],
+   [
+    "laruence/yaconf",
+    "no root composer.lock"
+   ],
+   [
+    "tpetry/laravel-postgresql-enhanced",
+    "no root composer.lock"
+   ],
+   [
+    "chevereto/chevereto",
+    "no root composer.lock"
+   ],
+   [
+    "aimeos/ai-woocommerce",
+    "no root composer.lock"
+   ],
+   [
+    "aimeos/ai-admin-graphql",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/pdf-to-text",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/recipes",
+    "no root composer.lock"
+   ],
+   [
+    "ChurchCRM/CRM",
+    "over size limit"
+   ],
+   [
+    "overtrue/phplint",
+    "no root composer.lock"
+   ],
+   [
+    "johnbillion/extended-cpts",
+    "no root composer.lock"
+   ],
+   [
+    "nextcloud/news",
+    "named by an earlier study"
+   ],
+   [
+    "aleron75/mageres",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/calendar-links",
+    "no root composer.lock"
+   ],
+   [
+    "akaunting/laravel-firewall",
+    "no root composer.lock"
+   ],
+   [
+    "oroinc/crm-application",
+    "no root composer.lock"
+   ],
+   [
+    "nette/schema",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/templating",
+    "no root composer.lock"
+   ],
+   [
+    "mikehaertl/php-pdftk",
+    "no root composer.lock"
+   ],
+   [
+    "roots/acorn",
+    "no root composer.lock"
+   ],
+   [
+    "aliyun/aliyun-oss-php-sdk",
+    "no root composer.lock"
+   ],
+   [
+    "SolidInvoice/SolidInvoice",
+    "named by an earlier study"
+   ],
+   [
+    "spatie/laravel-schedule-monitor",
+    "no root composer.lock"
+   ],
+   [
+    "nnjeim/world",
+    "no root composer.lock"
+   ],
+   [
+    "nunomaduro/skeleton-php",
+    "no root composer.lock"
+   ],
+   [
+    "rappasoft/laravel-authentication-log",
+    "no root composer.lock"
    ]
-  ]
+  ],
+  "continued": {
+   "query": "language:PHP stars:>50 archived:false pushed:>2026-06-01",
+   "pages": "4-10",
+   "kept": 149,
+   "read": 700
+  }
  },
  "npm": {
   "kept": [
