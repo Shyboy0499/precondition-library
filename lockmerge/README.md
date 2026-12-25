@@ -24,10 +24,16 @@ formats 1–3) and `composer.lock`.
 ## Install
 
 ```bash
+pipx install lockmerge
+```
+
+Or `pip install lockmerge`. For the latest `main` instead of the latest release:
+
+```bash
 pipx install "git+https://github.com/Shyboy0499/precondition-library#subdirectory=lockmerge"
 ```
 
-Or use `pip install` with the same URL. Then, inside a repository:
+Then, inside a repository:
 
 ```bash
 lockmerge install            # this repository: git config + .gitattributes
@@ -106,7 +112,7 @@ are opt-in.
 
 We replayed **895 real lock-file conflicts** from 68 open-source repositories. Each was graded
 against what the project's maintainer actually committed
-([measurements](../results/lockmerge-2026-11-25/README.md)).
+([measurements](https://github.com/Shyboy0499/precondition-library/blob/main/results/lockmerge-2026-11-25/README.md)).
 
 | | merged automatically | valid for the merged manifest | same packages as the maintainer |
 | --- | --- | --- | --- |
@@ -150,7 +156,7 @@ Its registered studies of real lock-file conflicts found the following.
 - The ecosystem's own consistency check catches what remains.
 
 `lockmerge` is that gate made into a tool. The studies, the data and the paper are in this
-repository ([README](../README.md)).
+repository ([README](https://github.com/Shyboy0499/precondition-library/blob/main/README.md)).
 
 ## Uninstall
 
