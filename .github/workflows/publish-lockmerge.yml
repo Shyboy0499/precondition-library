@@ -1,0 +1,122 @@
+name: Publish lockmerge
+
+# lockmerge goes to PyPI from a tag `lockmerge-vX.Y.Z` on main, through PyPI's trusted publishing:
+# no token is stored anywhere; PyPI trusts this workflow, in this repository, in the `pypi`
+# environment. Running the workflow by hand publishes the same build to TestPyPI instead, as a
+# dry run. The tag prefix keeps these releases apart from the project's own `v*` tags
+# (release.yml).
+
+on:
+  push:
+    tags:
+      - "lockmerge-v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: The tag names the package's version, on a commit in main
+        if: github.ref_type == 'tag'
+        run: |
+          version=$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' lockmerge/src/lockmerge/__init__.py)
+          if [ "${GITHUB_REF_NAME}" != "lockmerge-v${version}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match lockmerge's version ${version}."
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "${GITHUB_SHA}" origin/main; then
+            echo "::error::Tag ${GITHUB_REF_NAME} is not on main."
+            exit 1
+          fi
+
+      - name: Build the sdist and the wheel
+        run: uv build lockmerge --out-dir dist
+
+      - name: Check the metadata PyPI will show
+        run: uvx twine check --strict dist/*
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  # The tests run against the built wheel, not the source tree: they are copied out of the
+  # checkout, so nothing but the installed package can be imported. Ubuntu's image has node, npm
+  # and PHP, so the cross-checks against the real tools run too.
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - name: Install the wheel in a clean environment
+        run: |
+          uv venv -p "${{ matrix.python }}" "$RUNNER_TEMP/venv"
+          uv pip install -p "$RUNNER_TEMP/venv/bin/python" dist/*.whl pytest
+
+      - name: Tests, against the installed wheel
+        run: |
+          mkdir -p "$RUNNER_TEMP/t/tests"
+          cp -r tests/lockmerge "$RUNNER_TEMP/t/tests/"
+          cd "$RUNNER_TEMP/t"
+          "$RUNNER_TEMP/venv/bin/python" -I -c "import lockmerge; assert 'site-packages' in lockmerge.__file__, lockmerge.__file__"
+          "$RUNNER_TEMP/venv/bin/lockmerge" --version
+          "$RUNNER_TEMP/venv/bin/python" -m pytest -q -rs -p no:cacheprovider tests/lockmerge
+
+  pypi:
+    if: github.ref_type == 'tag'
+    needs: [build, test]
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/lockmerge/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  testpypi:
+    if: github.event_name == 'workflow_dispatch'
+    needs: [build, test]
+    runs-on: ubuntu-latest
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/project/lockmerge/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/

@@ -19,7 +19,7 @@ merge driver that resolves `package-lock.json` and `composer.lock` conflicts pac
 and refuses, naming the packages, whenever a merge would not be safe.
 
 ```bash
-pipx install "git+https://github.com/Shyboy0499/precondition-library#subdirectory=lockmerge"
+pipx install lockmerge
 lockmerge install        # in your repository; lock-file conflicts now merge themselves when safe
 ```
 
