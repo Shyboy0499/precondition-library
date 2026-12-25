@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "lockmerge"
-version = "0.1.0"
+dynamic = ["version"]
 description = "A git merge driver for package-lock.json and composer.lock that merges by package, and refuses when the merge is not safe"
 readme = "README.md"
 license = { text = "MIT" }
@@ -16,6 +16,11 @@ classifiers = [
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Software Development :: Version Control :: Git",
 ]
 
@@ -23,8 +28,15 @@ classifiers = [
 lockmerge = "lockmerge.cli:main"
 
 [project.urls]
+Homepage = "https://github.com/Shyboy0499/precondition-library/tree/main/lockmerge"
+Issues = "https://github.com/Shyboy0499/precondition-library/issues"
 Source = "https://github.com/Shyboy0499/precondition-library/tree/main/lockmerge"
 Measurements = "https://github.com/Shyboy0499/precondition-library/tree/main/results/lockmerge-2026-11-25"
+
+# One version, in `__init__.py`: `lockmerge --version` and the package's metadata cannot disagree,
+# and the publish workflow checks the release tag against it.
+[tool.hatch.version]
+path = "src/lockmerge/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/lockmerge"]
