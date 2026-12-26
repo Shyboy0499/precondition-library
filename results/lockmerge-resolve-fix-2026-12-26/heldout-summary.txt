@@ -1,0 +1,18 @@
+cases: 307 (299 graded, 5 maintainer committed conflict markers, 3 maintainer deleted the file)
+
+composer.lock: 299 graded conflicts from 54 repositories
+  driver: merged 5/299 = 0.017; of those, package set differs from the maintainer's in 2 (0.400), unreadable 0; identical JSON 2, identical bytes 1
+    valid for the merged manifest: 3/5 judged; invalid 2, of which the maintainer's own file is valid 1
+    declined 294: a package changed differently on both sides 164, would break a requirement 0, other 130
+  resolve: merged 120/299 = 0.401; of those, package set differs from the maintainer's in 14 (0.117), unreadable 0; identical JSON 67, identical bytes 64
+    valid for the merged manifest: 120/120 judged; invalid 0, of which the maintainer's own file is valid 0
+    declined 179: a package changed differently on both sides 163, would break a requirement 3, other 13
+  calibration, the maintainer's own file valid: 202/295
+  baseline, take ours: same package set as the maintainer 96
+  baseline, take theirs: same package set as the maintainer 68
+
+changed against the earlier grades:
+  resolve: merged -> declined: 3
+  resolve: merged -> declined: alextselegidis/easyappointments a3b8228; before valid=False, same set=False; maintainer valid=False
+  resolve: merged -> declined: HDInnovations/UNIT3D c2e66bb; before valid=False, same set=False; maintainer valid=True
+  resolve: merged -> declined: getkirby/kirby 9a6562c; before valid=False, same set=False; maintainer valid=True
