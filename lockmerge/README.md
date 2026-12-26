@@ -24,16 +24,10 @@ formats 1–3) and `composer.lock`.
 ## Install
 
 ```bash
-pipx install lockmerge
-```
-
-Or `pip install lockmerge`. For the latest `main` instead of the latest release:
-
-```bash
 pipx install "git+https://github.com/Shyboy0499/precondition-library#subdirectory=lockmerge"
 ```
 
-Then, inside a repository:
+Or use `pip install` with the same URL. Then, inside a repository:
 
 ```bash
 lockmerge install            # this repository: git config + .gitattributes
