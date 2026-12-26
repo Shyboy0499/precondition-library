@@ -211,11 +211,14 @@ def merge(base: str, ours: str, theirs: str, *, composer_json: str | None = None
     for section in SECTIONS:
         if isinstance(merged.get(section), dict):
             merged[section] = list(merged[section].values())
-    new = (
-        broken_requirements(merged, project)
-        - broken_requirements(o, project)
-        - broken_requirements(t, project)
-    )
+    broken = broken_requirements(merged, project)
+    new = broken - broken_requirements(o, project) - broken_requirements(t, project)
+    if project is not None:
+        # The merged composer.json is the file the lock must satisfy, so its own requirements
+        # are checked outright. A side that already lacks one does not excuse the merge: when
+        # one side drops a package that the merged composer.json still requires, the merge
+        # would drop it too.
+        new |= {item for item in broken if item.startswith("composer.json")}
     if new:
         return Declined(
             [f"the merge would break a requirement: {item}" for item in sorted(new)],

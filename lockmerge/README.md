@@ -75,8 +75,9 @@ lockmerge check base.json ours.json theirs.json --name package-lock.json
 2. **The merged file would break a dependency neither side broke.** For example, one branch
    upgrades a shared package to 2.x while the other adds a package that needs 1.x. Each record
    merges cleanly; the tree they form does not install.
-3. **The project's own requirements would be unmet.** No package in `package.json` may be
-   missing or out of range. This holds even when one side's lock file was already out of date.
+3. **The project's own requirements would be unmet.** No package in `package.json`, or in the
+   merged `composer.json` under `lockmerge resolve`, may be missing or out of range. This holds
+   even when one side's lock file was already out of date.
 4. **The two sides use different lockfile formats.** One branch upgraded npm.
 5. **For `composer.lock`: both branches changed `composer.json`.** Composer's `content-hash` is
    a fingerprint of `composer.json`, so it can only come from the merged one. Merge
@@ -111,11 +112,14 @@ against what the project's maintainer actually committed
 | --- | --- | --- | --- |
 | `package-lock.json`, during `git merge` | 63 of 374 (17%) | 60 of 63 | 45 of 63 |
 | `composer.lock`, during `git merge` | 15 of 521 (3%) | 14 of 15 | 12 of 15 |
-| `composer.lock`, with `lockmerge resolve` | 187 of 521 (36%) | 175 of 187 | 140 of 187 |
+| `composer.lock`, with `lockmerge resolve` | 175 of 521 (34%) | 175 of 175 | 133 of 175 |
 
 - **When it merges, the result is valid.** "Valid" means it passes npm's (`npm ci`'s) or
   Composer's lock-file consistency rules for the merged manifest, checked offline. Every merge
-  that failed came from a conflict whose maintainer had committed an invalid file too.
+  that failed came from a conflict whose maintainer had committed an invalid file too. The
+  `resolve` row is after the fix of 2026-12-26
+  ([measurements](../results/lockmerge-resolve-fix-2026-12-26/README.md)); before it, 187
+  merged and 175 were valid.
 - **When it differs from the maintainer, it's because it kept both sides' changes.** The
   maintainer either dropped one side's change or re-ran the package manager and picked up newer
   versions.
