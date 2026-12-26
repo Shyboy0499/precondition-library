@@ -10,6 +10,14 @@ measured result, at pair level; everything before it is design and apparatus. Se
 
 ## Unreleased
 
+### Fixed
+
+- **`lockmerge resolve` no longer writes a `composer.lock` that misses the merged
+  `composer.json`'s own requirements.** It used to let one through when one side's lock already
+  broke it. On the development set it now merges 175 of 521 Composer conflicts, all valid
+  (before: 187, 175 valid); on the held-out set 120 of 299, all valid (before: 123, 120 valid)
+  ([measurements](results/lockmerge-resolve-fix-2026-12-26/README.md)).
+
 ### Added
 
 - **The report and the dataset are on Zenodo:** the report as
