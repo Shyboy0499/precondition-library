@@ -1,0 +1,27 @@
+cases: 522 (521 graded, 1 maintainer deleted the file)
+
+composer.lock: 521 graded conflicts from 44 repositories
+  driver: merged 15/521 = 0.029; of those, package set differs from the maintainer's in 3 (0.200), unreadable 0; identical JSON 9, identical bytes 8
+    valid for the merged manifest: 14/15 judged; invalid 1, of which the maintainer's own file is valid 0
+    declined 506: a package changed differently on both sides 331, would break a requirement 1, other 174
+  resolve: merged 175/521 = 0.336; of those, package set differs from the maintainer's in 42 (0.240), unreadable 0; identical JSON 84, identical bytes 72
+    valid for the merged manifest: 175/175 judged; invalid 0, of which the maintainer's own file is valid 0
+    declined 346: a package changed differently on both sides 331, would break a requirement 15, other 0
+  calibration, the maintainer's own file valid: 394/521
+  baseline, take ours: same package set as the maintainer 239
+  baseline, take theirs: same package set as the maintainer 71
+
+changed against the earlier grades:
+  resolve: merged -> declined: 12
+  resolve: merged -> declined: Ctrlpanel-gg/panel da19554; before valid=False, same set=True; maintainer valid=False
+  resolve: merged -> declined: akeneo/pim-community-dev db35967; before valid=False, same set=True; maintainer valid=False
+  resolve: merged -> declined: invoiceninja/invoiceninja 7c1f892; before valid=False, same set=True; maintainer valid=False
+  resolve: merged -> declined: invoiceninja/invoiceninja 8b5db98; before valid=False, same set=True; maintainer valid=False
+  resolve: merged -> declined: invoiceninja/invoiceninja ee77bb1; before valid=False, same set=True; maintainer valid=False
+  resolve: merged -> declined: pelican-dev/panel 21ffa08; before valid=False, same set=False; maintainer valid=False
+  resolve: merged -> declined: pelican-dev/panel a66d7a3; before valid=False, same set=False; maintainer valid=False
+  resolve: merged -> declined: pixelfed/pixelfed 79541af; before valid=False, same set=False; maintainer valid=False
+  resolve: merged -> declined: pixelfed/pixelfed c0008d3; before valid=False, same set=True; maintainer valid=False
+  resolve: merged -> declined: pixelfed/pixelfed d1a874f; before valid=False, same set=True; maintainer valid=False
+  resolve: merged -> declined: pterodactyl/panel 21ffa08; before valid=False, same set=False; maintainer valid=False
+  resolve: merged -> declined: pterodactyl/panel a66d7a3; before valid=False, same set=False; maintainer valid=False
