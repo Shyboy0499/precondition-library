@@ -4,7 +4,12 @@
 (registration §4). Only the cases differ: they are the mined set's, cut by the registration's
 stopping rule. Wilson 95% intervals are added after the unchanged summary.
 
-    PYTHONPATH=src:lockmerge/src python score.py REPO_ROOT MINED_JSONL CANDIDATES_JSON CACHE OUT_DIR
+    PYTHONPATH=src:lockmerge/src python score.py \\
+        REPO_ROOT MINED_JSONL CANDIDATES_JSON CACHE OUT_DIR [RENAMED_TXT]
+
+RENAMED_TXT (from `renames.py`) lists candidates that are an earlier study's repository under a
+new name. They are dropped from the pools before the stopping rule is applied, as the name check
+would have dropped them had it seen through the rename.
 """
 
 from __future__ import annotations
@@ -52,7 +57,12 @@ def main() -> int:
     import evaluate  # noqa: E402
 
     mined = [json.loads(line) for line in mined_path.read_text().splitlines()]
-    cases, used = cut(mined, json.loads(cand_path.read_text()))
+    candidates = json.loads(cand_path.read_text())
+    if len(sys.argv) > 6:
+        renamed = {line.split("\t")[0] for line in Path(sys.argv[6]).read_text().splitlines()}
+        for pool in candidates.values():
+            pool["kept"] = [e for e in pool["kept"] if e["repo"] not in renamed]
+    cases, used = cut(mined, candidates)
     print(f"{len(cases)} held-out cases", file=sys.stderr)
     with concurrent.futures.ThreadPoolExecutor(12) as pool:
         rows = list(pool.map(lambda c: evaluate.grade(c, cache), cases))

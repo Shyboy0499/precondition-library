@@ -1,0 +1,4 @@
+benjaminjonard/koillection	koillection/koillection
+freescout-help-desk/freescout	freescout-helpdesk/freescout
+grokability/snipe-it	snipe/snipe-it
+pelican/panel	pelican-dev/panel
