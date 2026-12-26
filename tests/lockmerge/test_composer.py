@@ -117,6 +117,38 @@ def test_a_merge_that_breaks_a_requirement_is_refused() -> None:
     assert isinstance(outcome, Declined) and outcome.inconsistent
 
 
+def _dropped_on_ours() -> tuple[dict[str, Any], tuple[str, str, str]]:
+    """Ours drops a package from composer.json and the lock; theirs changes something else.
+
+    The shape of the held-out case in `results/lockmerge-heldout-2026-12-25/` (HDInnovations/
+    UNIT3D, c2e66bb), where the merged composer.json still required the dropped package."""
+    project = copy.deepcopy(PROJECT)
+    project["require"]["laravel/ui"] = "^4.2.2"
+    base = _lock(project, [*BASE_PACKAGES, _package("laravel/ui", "v4.2.2")])
+    ours = _lock(PROJECT, BASE_PACKAGES)
+    theirs = copy.deepcopy(base)
+    theirs["packages"].append(_package("acme/tools", "1.0.0"))
+    theirs["packages"].sort(key=lambda p: p["name"])
+    return project, (_text(base), _text(ours), _text(theirs))
+
+
+def test_resolve_refuses_to_drop_a_package_the_merged_composer_json_requires() -> None:
+    project, texts = _dropped_on_ours()
+    outcome = lockmerge.merge("composer.lock", *texts, composer_json=json.dumps(project, indent=4))
+    assert isinstance(outcome, Declined) and outcome.inconsistent
+    assert outcome.reasons == [
+        "the merge would break a requirement: composer.json -> laravel/ui ^4.2.2 (missing)"
+    ]
+
+
+def test_resolve_merges_the_drop_when_the_merged_composer_json_drops_it_too() -> None:
+    _, texts = _dropped_on_ours()
+    outcome = lockmerge.merge("composer.lock", *texts, composer_json=json.dumps(PROJECT))
+    assert isinstance(outcome, Merged)
+    names = [p["name"] for p in json.loads(outcome.text)["packages"]]
+    assert names == ["acme/tools", "monolog/monolog", "psr/log"]
+
+
 @pytest.mark.parametrize(
     ("version", "constraint", "expected"),
     [
