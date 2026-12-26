@@ -118,7 +118,7 @@ against what the project's maintainer actually committed
   Composer's lock-file consistency rules for the merged manifest, checked offline. Every merge
   that failed came from a conflict whose maintainer had committed an invalid file too. The
   `resolve` row is after the fix of 2026-12-26
-  ([measurements](../results/lockmerge-resolve-fix-2026-12-26/README.md)); before it, 187
+  ([measurements](https://github.com/Shyboy0499/precondition-library/blob/main/results/lockmerge-resolve-fix-2026-12-26/README.md)); before it, 187
   merged and 175 were valid.
 - **When it differs from the maintainer, it's because it kept both sides' changes.** The
   maintainer either dropped one side's change or re-ran the package manager and picked up newer

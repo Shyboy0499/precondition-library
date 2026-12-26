@@ -21,10 +21,11 @@ measured result, at pair level; everything before it is design and apparatus. Se
 ### Added
 
 - **lockmerge can be released to PyPI** (#385). Nothing is published yet: the READMEs keep the
-  git-URL install until the first release is on PyPI. A tag `lockmerge-vX.Y.Z` on main runs `.github/workflows/publish-lockmerge.yml`: it checks
-  the tag against the package's version, builds the sdist and wheel, runs lockmerge's tests
-  against the installed wheel on Python 3.10 and 3.13, and publishes through PyPI's trusted
-  publishing, so no token is stored. Running the workflow by hand publishes to TestPyPI instead.
+  git-URL install until the first release is on PyPI. A tag `lockmerge-vX.Y.Z` on main runs
+  `.github/workflows/publish-lockmerge.yml`: it checks the tag against the package's version,
+  builds the sdist and wheel, runs lockmerge's tests against the installed wheel on Python 3.10
+  and 3.13, and publishes through PyPI's trusted publishing, so no token is stored. Running the
+  workflow by hand publishes to TestPyPI instead.
   The version now lives only in `lockmerge/src/lockmerge/__init__.py`, and lockmerge's README links
   to GitHub by full URL so they work on PyPI.
 - **The report and the dataset are on Zenodo:** the report as
