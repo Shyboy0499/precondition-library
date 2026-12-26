@@ -1,0 +1,4098 @@
+{
+ "composer": {
+  "kept": [
+   {
+    "repo": "sebastianbergmann/phpunit",
+    "stars": 20071,
+    "default_branch": "main",
+    "size_kb": 579189
+   },
+   {
+    "repo": "grokability/snipe-it",
+    "stars": 15426,
+    "default_branch": "master",
+    "size_kb": 376728
+   },
+   {
+    "repo": "yiisoft/yii2",
+    "stars": 14270,
+    "default_branch": "master",
+    "size_kb": 93720
+   },
+   {
+    "repo": "PHPOffice/PhpSpreadsheet",
+    "stars": 14016,
+    "default_branch": "master",
+    "size_kb": 114624
+   },
+   {
+    "repo": "star7th/showdoc",
+    "stars": 12881,
+    "default_branch": "master",
+    "size_kb": 48802
+   },
+   {
+    "repo": "SpartnerNL/Laravel-Excel",
+    "stars": 12703,
+    "default_branch": "4.x",
+    "size_kb": 4430
+   },
+   {
+    "repo": "ramsey/uuid",
+    "stars": 12630,
+    "default_branch": "4.x",
+    "size_kb": 3485
+   },
+   {
+    "repo": "aureuserp/aureuserp",
+    "stars": 12536,
+    "default_branch": "master",
+    "size_kb": 33331
+   },
+   {
+    "repo": "phalcon/cphalcon",
+    "stars": 10820,
+    "default_branch": "master",
+    "size_kb": 298647
+   },
+   {
+    "repo": "mockery/mockery",
+    "stars": 10722,
+    "default_branch": "1.6.x",
+    "size_kb": 124191
+   },
+   {
+    "repo": "Anankke/SSPanel-UIM",
+    "stars": 10449,
+    "default_branch": "master",
+    "size_kb": 143808
+   },
+   {
+    "repo": "DenverCoder1/readme-typing-svg",
+    "stars": 9598,
+    "default_branch": "main",
+    "size_kb": 784
+   },
+   {
+    "repo": "RSS-Bridge/rss-bridge",
+    "stars": 9424,
+    "default_branch": "master",
+    "size_kb": 24986
+   },
+   {
+    "repo": "phpDocumentor/ReflectionDocBlock",
+    "stars": 9345,
+    "default_branch": "6.x",
+    "size_kb": 1446
+   },
+   {
+    "repo": "phpDocumentor/TypeResolver",
+    "stars": 9142,
+    "default_branch": "2.x",
+    "size_kb": 965
+   },
+   {
+    "repo": "phpDocumentor/ReflectionCommon",
+    "stars": 9018,
+    "default_branch": "2.x",
+    "size_kb": 179
+   },
+   {
+    "repo": "lcobucci/jwt",
+    "stars": 7478,
+    "default_branch": "6.0.x",
+    "size_kb": 4060
+   },
+   {
+    "repo": "DenverCoder1/github-readme-streak-stats",
+    "stars": 7230,
+    "default_branch": "main",
+    "size_kb": 1394
+   },
+   {
+    "repo": "webhooksite/webhook.site",
+    "stars": 6839,
+    "default_branch": "master",
+    "size_kb": 5243
+   },
+   {
+    "repo": "passbolt/passbolt_api",
+    "stars": 6291,
+    "default_branch": "master",
+    "size_kb": 187872
+   },
+   {
+    "repo": "mledoze/countries",
+    "stars": 6288,
+    "default_branch": "master",
+    "size_kb": 21792
+   },
+   {
+    "repo": "lizhipay/acg-faka",
+    "stars": 6192,
+    "default_branch": "main",
+    "size_kb": 23756
+   },
+   {
+    "repo": "Respect/Validation",
+    "stars": 6031,
+    "default_branch": "main",
+    "size_kb": 19632
+   },
+   {
+    "repo": "kuaifan/dootask",
+    "stars": 5653,
+    "default_branch": "pro",
+    "size_kb": 444801
+   },
+   {
+    "repo": "phan/phan",
+    "stars": 5620,
+    "default_branch": "v6",
+    "size_kb": 77490
+   },
+   {
+    "repo": "nikic/FastRoute",
+    "stars": 5272,
+    "default_branch": "master",
+    "size_kb": 332
+   },
+   {
+    "repo": "antonkomarev/github-profile-views-counter",
+    "stars": 5092,
+    "default_branch": "master",
+    "size_kb": 187
+   },
+   {
+    "repo": "cedar2025/Xboard",
+    "stars": 5013,
+    "default_branch": "master",
+    "size_kb": 76208
+   },
+   {
+    "repo": "anonaddy/anonaddy",
+    "stars": 4986,
+    "default_branch": "master",
+    "size_kb": 5700
+   },
+   {
+    "repo": "Ocramius/ProxyManager",
+    "stars": 4931,
+    "default_branch": "2.15.x",
+    "size_kb": 4715
+   },
+   {
+    "repo": "dokuwiki/dokuwiki",
+    "stars": 4775,
+    "default_branch": "master",
+    "size_kb": 46145
+   },
+   {
+    "repo": "freescout-help-desk/freescout",
+    "stars": 4745,
+    "default_branch": "dist",
+    "size_kb": 31298
+   },
+   {
+    "repo": "alextselegidis/easyappointments",
+    "stars": 4566,
+    "default_branch": "main",
+    "size_kb": 51506
+   },
+   {
+    "repo": "Bubka/2FAuth",
+    "stars": 4478,
+    "default_branch": "master",
+    "size_kb": 26296
+   },
+   {
+    "repo": "yaojingang/GEOFlow",
+    "stars": 4373,
+    "default_branch": "main",
+    "size_kb": 37304
+   },
+   {
+    "repo": "phpDocumentor/phpDocumentor",
+    "stars": 4347,
+    "default_branch": "master",
+    "size_kb": 47123
+   },
+   {
+    "repo": "phpro/grumphp",
+    "stars": 4321,
+    "default_branch": "v2.x",
+    "size_kb": 31525
+   },
+   {
+    "repo": "drupal/drupal",
+    "stars": 4305,
+    "default_branch": "main",
+    "size_kb": 465604
+   },
+   {
+    "repo": "abraham/twitteroauth",
+    "stars": 4293,
+    "default_branch": "main",
+    "size_kb": 3476
+   },
+   {
+    "repo": "Volmarg/personal-management-system",
+    "stars": 4220,
+    "default_branch": "main",
+    "size_kb": 150373
+   },
+   {
+    "repo": "AzuraCast/AzuraCast",
+    "stars": 4157,
+    "default_branch": "main",
+    "size_kb": 270914
+   }
+  ],
+  "dropped": [
+   [
+    "danielmiessler/SecLists",
+    "over size limit"
+   ],
+   [
+    "coollabsio/coolify",
+    "named by an earlier study"
+   ],
+   [
+    "nextcloud/server",
+    "named by an earlier study"
+   ],
+   [
+    "laravel/framework",
+    "no root composer.lock"
+   ],
+   [
+    "filamentphp/filament",
+    "named by an earlier study"
+   ],
+   [
+    "symfony/symfony",
+    "no root composer.lock"
+   ],
+   [
+    "composer/composer",
+    "named by an earlier study"
+   ],
+   [
+    "bagisto/bagisto",
+    "named by an earlier study"
+   ],
+   [
+    "monicahq/monica",
+    "named by an earlier study"
+   ],
+   [
+    "firefly-iii/firefly-iii",
+    "named by an earlier study"
+   ],
+   [
+    "krayin/laravel-crm",
+    "named by an earlier study"
+   ],
+   [
+    "livewire/livewire",
+    "no root composer.lock"
+   ],
+   [
+    "guzzle/guzzle",
+    "no root composer.lock"
+   ],
+   [
+    "PHPMailer/PHPMailer",
+    "no root composer.lock"
+   ],
+   [
+    "matomo-org/matomo",
+    "named by an earlier study"
+   ],
+   [
+    "WordPress/WordPress",
+    "no root composer.lock"
+   ],
+   [
+    "Seldaek/monolog",
+    "no root composer.lock"
+   ],
+   [
+    "fruitcake/laravel-debugbar",
+    "no root composer.lock"
+   ],
+   [
+    "BookStackApp/BookStack",
+    "named by an earlier study"
+   ],
+   [
+    "nikic/PHP-Parser",
+    "no root composer.lock"
+   ],
+   [
+    "koel/koel",
+    "named by an earlier study"
+   ],
+   [
+    "FreshRSS/FreshRSS",
+    "named by an earlier study"
+   ],
+   [
+    "briannesbitt/Carbon",
+    "no root composer.lock"
+   ],
+   [
+    "flarum/flarum",
+    "no root composer.lock"
+   ],
+   [
+    "getgrav/grav",
+    "named by an earlier study"
+   ],
+   [
+    "cachethq/cachet",
+    "named by an earlier study"
+   ],
+   [
+    "barryvdh/laravel-ide-helper",
+    "no root composer.lock"
+   ],
+   [
+    "Qloapps/QloApps",
+    "no root composer.lock"
+   ],
+   [
+    "Intervention/image",
+    "no root composer.lock"
+   ],
+   [
+    "digininja/DVWA",
+    "no root composer.lock"
+   ],
+   [
+    "phpstan/phpstan",
+    "named by an earlier study"
+   ],
+   [
+    "mailcow/mailcow-dockerized",
+    "no root composer.lock"
+   ],
+   [
+    "thephpleague/flysystem",
+    "no root composer.lock"
+   ],
+   [
+    "PHP-CS-Fixer/PHP-CS-Fixer",
+    "no root composer.lock"
+   ],
+   [
+    "phpdotenv/phpdotenv",
+    "no root composer.lock"
+   ],
+   [
+    "roots/sage",
+    "no root composer.lock"
+   ],
+   [
+    "filp/whoops",
+    "no root composer.lock"
+   ],
+   [
+    "wallabag/wallabag",
+    "named by an earlier study"
+   ],
+   [
+    "spatie/laravel-permission",
+    "no root composer.lock"
+   ],
+   [
+    "typecho/typecho",
+    "no root composer.lock"
+   ],
+   [
+    "YOURLS/YOURLS",
+    "named by an earlier study"
+   ],
+   [
+    "phacility/phabricator",
+    "no root composer.lock"
+   ],
+   [
+    "slimphp/Slim",
+    "no root composer.lock"
+   ],
+   [
+    "Leantime/leantime",
+    "named by an earlier study"
+   ],
+   [
+    "magento/magento2",
+    "named by an earlier study"
+   ],
+   [
+    "pestphp/pest",
+    "no root composer.lock"
+   ],
+   [
+    "egulias/EmailValidator",
+    "no root composer.lock"
+   ],
+   [
+    "walkor/workerman",
+    "no root composer.lock"
+   ],
+   [
+    "tymondesigns/jwt-auth",
+    "no root composer.lock"
+   ],
+   [
+    "doctrine/inflector",
+    "no root composer.lock"
+   ],
+   [
+    "unopim/unopim",
+    "named by an earlier study"
+   ],
+   [
+    "mautic/mautic",
+    "named by an earlier study"
+   ],
+   [
+    "dompdf/dompdf",
+    "no root composer.lock"
+   ],
+   [
+    "octobercms/october",
+    "no root composer.lock"
+   ],
+   [
+    "deployphp/deployer",
+    "no root composer.lock"
+   ],
+   [
+    "doctrine/lexer",
+    "no root composer.lock"
+   ],
+   [
+    "nextcloud/all-in-one",
+    "no root composer.lock"
+   ],
+   [
+    "doctrine/instantiator",
+    "named by an earlier study"
+   ],
+   [
+    "invoiceninja/invoiceninja",
+    "named by an earlier study"
+   ],
+   [
+    "serbanghita/Mobile-Detect",
+    "no root composer.lock"
+   ],
+   [
+    "woocommerce/woocommerce",
+    "named by an earlier study"
+   ],
+   [
+    "rectorphp/rector",
+    "no root composer.lock"
+   ],
+   [
+    "akaunting/akaunting",
+    "named by an earlier study"
+   ],
+   [
+    "w7corp/easywechat",
+    "no root composer.lock"
+   ],
+   [
+    "doctrine/orm",
+    "no root composer.lock"
+   ],
+   [
+    "kanboard/kanboard",
+    "named by an earlier study"
+   ],
+   [
+    "bobthecow/psysh",
+    "no root composer.lock"
+   ],
+   [
+    "googleapis/google-api-php-client",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/console",
+    "named by an earlier study"
+   ],
+   [
+    "doctrine/dbal",
+    "no root composer.lock"
+   ],
+   [
+    "crmeb/CRMEB",
+    "no root composer.lock"
+   ],
+   [
+    "linuxserver/Heimdall",
+    "named by an earlier study"
+   ],
+   [
+    "PrestaShop/PrestaShop",
+    "named by an earlier study"
+   ],
+   [
+    "api-platform/api-platform",
+    "no root composer.lock"
+   ],
+   [
+    "solidtime-io/solidtime",
+    "named by an earlier study"
+   ],
+   [
+    "reactphp/reactphp",
+    "no root composer.lock"
+   ],
+   [
+    "ellite/Wallos",
+    "no root composer.lock"
+   ],
+   [
+    "sebastianbergmann/php-code-coverage",
+    "no root composer.lock"
+   ],
+   [
+    "myclabs/DeepCopy",
+    "no root composer.lock"
+   ],
+   [
+    "owncloud/core",
+    "named by an earlier study"
+   ],
+   [
+    "PrivateBin/PrivateBin",
+    "named by an earlier study"
+   ],
+   [
+    "cakephp/cakephp",
+    "no root composer.lock"
+   ],
+   [
+    "aimeos/aimeos-laravel",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/http-foundation",
+    "no root composer.lock"
+   ],
+   [
+    "Sylius/Sylius",
+    "named by an earlier study"
+   ],
+   [
+    "symfony/event-dispatcher",
+    "no root composer.lock"
+   ],
+   [
+    "phpspec/prophecy",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/finder",
+    "no root composer.lock"
+   ],
+   [
+    "twigphp/Twig",
+    "no root composer.lock"
+   ],
+   [
+    "opencart/opencart",
+    "named by an earlier study"
+   ],
+   [
+    "paragonie/random_compat",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/http-kernel",
+    "no root composer.lock"
+   ],
+   [
+    "Dolibarr/dolibarr",
+    "over size limit"
+   ],
+   [
+    "vrana/adminer",
+    "no root composer.lock"
+   ],
+   [
+    "phpmyadmin/phpmyadmin",
+    "named by an earlier study"
+   ],
+   [
+    "aonez/Keka",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/polyfill-mbstring",
+    "no root composer.lock"
+   ],
+   [
+    "predis/predis",
+    "no root composer.lock"
+   ],
+   [
+    "Laravel-Lang/lang",
+    "no root composer.lock"
+   ],
+   [
+    "moodle/moodle",
+    "over size limit"
+   ],
+   [
+    "sebastianbergmann/php-timer",
+    "no root composer.lock"
+   ],
+   [
+    "guzzle/promises",
+    "no root composer.lock"
+   ],
+   [
+    "sebastianbergmann/diff",
+    "no root composer.lock"
+   ],
+   [
+    "webmozarts/assert",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/routing",
+    "no root composer.lock"
+   ],
+   [
+    "PHPOffice/PHPWord",
+    "no root composer.lock"
+   ],
+   [
+    "sebastianbergmann/php-file-iterator",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/process",
+    "no root composer.lock"
+   ],
+   [
+    "laravel/tinker",
+    "no root composer.lock"
+   ],
+   [
+    "sebastianbergmann/php-text-template",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/var-dumper",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/css-selector",
+    "no root composer.lock"
+   ],
+   [
+    "roundcube/roundcubemail",
+    "named by an earlier study"
+   ],
+   [
+    "barryvdh/laravel-dompdf",
+    "no root composer.lock"
+   ],
+   [
+    "pixelfed/pixelfed",
+    "named by an earlier study"
+   ],
+   [
+    "openmediavault/openmediavault",
+    "no root composer.lock"
+   ],
+   [
+    "elementor/elementor",
+    "over size limit"
+   ],
+   [
+    "the-benchmarker/web-frameworks",
+    "no root composer.lock"
+   ],
+   [
+    "mongodb/laravel-mongodb",
+    "no root composer.lock"
+   ],
+   [
+    "sebastianbergmann/comparator",
+    "named by an earlier study"
+   ],
+   [
+    "hamcrest/hamcrest-php",
+    "no root composer.lock"
+   ],
+   [
+    "hyperf/hyperf",
+    "no root composer.lock"
+   ],
+   [
+    "MISP/MISP",
+    "named by an earlier study"
+   ],
+   [
+    "sebastianbergmann/exporter",
+    "no root composer.lock"
+   ],
+   [
+    "humhub/humhub",
+    "named by an earlier study"
+   ],
+   [
+    "glpi-project/glpi",
+    "named by an earlier study"
+   ],
+   [
+    "flarum/framework",
+    "named by an earlier study"
+   ],
+   [
+    "sebastianbergmann/environment",
+    "no root composer.lock"
+   ],
+   [
+    "doctrine/annotations",
+    "no root composer.lock"
+   ],
+   [
+    "thephpleague/oauth2-server",
+    "no root composer.lock"
+   ],
+   [
+    "roots/bedrock",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/translation",
+    "no root composer.lock"
+   ],
+   [
+    "sebastianbergmann/global-state",
+    "no root composer.lock"
+   ],
+   [
+    "larastan/larastan",
+    "no root composer.lock"
+   ],
+   [
+    "sebastianbergmann/version",
+    "no root composer.lock"
+   ],
+   [
+    "sebastianbergmann/recursion-context",
+    "no root composer.lock"
+   ],
+   [
+    "thedevdojo/wave",
+    "no root composer.lock"
+   ],
+   [
+    "sebastianbergmann/object-enumerator",
+    "no root composer.lock"
+   ],
+   [
+    "ratchetphp/Ratchet",
+    "no root composer.lock"
+   ],
+   [
+    "kalcaddle/KodExplorer",
+    "no root composer.lock"
+   ],
+   [
+    "aisingapore/TagUI",
+    "no root composer.lock"
+   ],
+   [
+    "sebastianbergmann/object-reflector",
+    "no root composer.lock"
+   ],
+   [
+    "nWidart/laravel-modules",
+    "no root composer.lock"
+   ],
+   [
+    "aws/aws-sdk-php",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-medialibrary",
+    "no root composer.lock"
+   ],
+   [
+    "alexjustesen/speedtest-tracker",
+    "named by an earlier study"
+   ],
+   [
+    "thephpleague/omnipay",
+    "no root composer.lock"
+   ],
+   [
+    "codeigniter4/CodeIgniter4",
+    "no root composer.lock"
+   ],
+   [
+    "prasathmani/tinyfilemanager",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-backup",
+    "no root composer.lock"
+   ],
+   [
+    "doctrine/event-manager",
+    "no root composer.lock"
+   ],
+   [
+    "ZoneMinder/zoneminder",
+    "no root composer.lock"
+   ],
+   [
+    "doctrine/collections",
+    "no root composer.lock"
+   ],
+   [
+    "vimeo/psalm",
+    "no root composer.lock"
+   ],
+   [
+    "itsgoingd/clockwork",
+    "no root composer.lock"
+   ],
+   [
+    "SuiteCRM/SuiteCRM",
+    "named by an earlier study"
+   ],
+   [
+    "spatie/laravel-activitylog",
+    "no root composer.lock"
+   ],
+   [
+    "openai-php/client",
+    "no root composer.lock"
+   ],
+   [
+    "laravel/socialite",
+    "no root composer.lock"
+   ],
+   [
+    "openemr/openemr",
+    "named by an earlier study"
+   ],
+   [
+    "nunomaduro/phpinsights",
+    "no root composer.lock"
+   ],
+   [
+    "timber/timber",
+    "no root composer.lock"
+   ],
+   [
+    "phpseclib/phpseclib",
+    "no root composer.lock"
+   ],
+   [
+    "solstice23/argon-theme",
+    "no root composer.lock"
+   ],
+   [
+    "hlmd/Postman-cn",
+    "no root composer.lock"
+   ],
+   [
+    "getshlink/shlink",
+    "no root composer.lock"
+   ],
+   [
+    "leokhoa/laragon",
+    "no root composer.lock"
+   ],
+   [
+    "vinkla/hashids",
+    "no root composer.lock"
+   ],
+   [
+    "yansongda/pay",
+    "no root composer.lock"
+   ],
+   [
+    "elastic/elasticsearch-php",
+    "no root composer.lock"
+   ],
+   [
+    "zircote/swagger-php",
+    "no root composer.lock"
+   ],
+   [
+    "wikimedia/mediawiki",
+    "over size limit"
+   ],
+   [
+    "fecshop/yii2_fecshop",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/browsershot",
+    "no root composer.lock"
+   ],
+   [
+    "RaspAP/raspap-webgui",
+    "no root composer.lock"
+   ],
+   [
+    "laravel/telescope",
+    "no root composer.lock"
+   ],
+   [
+    "kimai/kimai",
+    "named by an earlier study"
+   ],
+   [
+    "wp-cli/wp-cli",
+    "no root composer.lock"
+   ],
+   [
+    "php-webdriver/php-webdriver",
+    "no root composer.lock"
+   ],
+   [
+    "joomla/joomla-cms",
+    "named by an earlier study"
+   ],
+   [
+    "librenms/librenms",
+    "named by an earlier study"
+   ],
+   [
+    "giggsey/libphonenumber-for-php",
+    "no root composer.lock"
+   ],
+   [
+    "PHP-FFMpeg/PHP-FFMpeg",
+    "no root composer.lock"
+   ],
+   [
+    "catfan/Medoo",
+    "no root composer.lock"
+   ],
+   [
+    "statamic/cms",
+    "named by an earlier study"
+   ],
+   [
+    "opnsense/core",
+    "no root composer.lock"
+   ],
+   [
+    "moneyphp/money",
+    "no root composer.lock"
+   ],
+   [
+    "yajra/laravel-datatables",
+    "no root composer.lock"
+   ],
+   [
+    "chriskacerguis/codeigniter-restserver",
+    "no root composer.lock"
+   ],
+   [
+    "Codeception/Codeception",
+    "no root composer.lock"
+   ],
+   [
+    "endroid/qr-code",
+    "no root composer.lock"
+   ],
+   [
+    "doctrine/DoctrineBundle",
+    "no root composer.lock"
+   ],
+   [
+    "yiisoft/yii",
+    "no root composer.lock"
+   ],
+   [
+    "orchidsoftware/platform",
+    "no root composer.lock"
+   ],
+   [
+    "doctrine/migrations",
+    "no root composer.lock"
+   ],
+   [
+    "easy-swoole/easyswoole",
+    "no root composer.lock"
+   ],
+   [
+    "mpdf/mpdf",
+    "no root composer.lock"
+   ],
+   [
+    "webonyx/graphql-php",
+    "no root composer.lock"
+   ],
+   [
+    "nunomaduro/collision",
+    "no root composer.lock"
+   ],
+   [
+    "zhuifengshaonianhanlu/pikachu",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/filesystem",
+    "no root composer.lock"
+   ],
+   [
+    "php-amqplib/php-amqplib",
+    "no root composer.lock"
+   ],
+   [
+    "exposedev/expose",
+    "no root composer.lock"
+   ],
+   [
+    "opensourcepos/opensourcepos",
+    "named by an earlier study"
+   ],
+   [
+    "aimeos/aimeos-core",
+    "no root composer.lock"
+   ],
+   [
+    "cakephp/phinx",
+    "no root composer.lock"
+   ],
+   [
+    "tecnickcom/TCPDF",
+    "no root composer.lock"
+   ],
+   [
+    "php-imagine/Imagine",
+    "no root composer.lock"
+   ],
+   [
+    "KnpLabs/snappy",
+    "no root composer.lock"
+   ],
+   [
+    "overtrue/pinyin",
+    "no root composer.lock"
+   ],
+   [
+    "archtechx/tenancy",
+    "no root composer.lock"
+   ],
+   [
+    "spatie/laravel-query-builder",
+    "no root composer.lock"
+   ],
+   [
+    "opcodesio/log-viewer",
+    "no root composer.lock"
+   ],
+   [
+    "amphp/amp",
+    "no root composer.lock"
+   ],
+   [
+    "php-debugbar/php-debugbar",
+    "no root composer.lock"
+   ],
+   [
+    "LycheeOrg/Lychee",
+    "named by an earlier study"
+   ],
+   [
+    "aimeos/map",
+    "no root composer.lock"
+   ],
+   [
+    "EasyCorp/EasyAdminBundle",
+    "no root composer.lock"
+   ],
+   [
+    "doctrine/DoctrineMigrationsBundle",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/config",
+    "no root composer.lock"
+   ],
+   [
+    "HiEventsDev/Hi.Events",
+    "named by an earlier study"
+   ],
+   [
+    "symfony/flex",
+    "no root composer.lock"
+   ],
+   [
+    "laravel/horizon",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/dependency-injection",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/cache",
+    "no root composer.lock"
+   ],
+   [
+    "doctrine-extensions/DoctrineExtensions",
+    "no root composer.lock"
+   ],
+   [
+    "mirai-mamori/Sakurairo",
+    "no root composer.lock"
+   ],
+   [
+    "OpnForm/OpnForm",
+    "no root composer.lock"
+   ],
+   [
+    "laravel/octane",
+    "no root composer.lock"
+   ],
+   [
+    "zyx0814/dzzoffice",
+    "no root composer.lock"
+   ],
+   [
+    "laravel/jetstream",
+    "no root composer.lock"
+   ],
+   [
+    "stripe/stripe-php",
+    "no root composer.lock"
+   ],
+   [
+    "doctrine/persistence",
+    "no root composer.lock"
+   ],
+   [
+    "osTicket/osTicket",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/dom-crawler",
+    "no root composer.lock"
+   ],
+   [
+    "php-telegram-bot/core",
+    "no root composer.lock"
+   ],
+   [
+    "laravel-zero/laravel-zero",
+    "no root composer.lock"
+   ],
+   [
+    "LinkStackOrg/LinkStack",
+    "named by an earlier study"
+   ],
+   [
+    "cviebrock/eloquent-sluggable",
+    "no root composer.lock"
+   ],
+   [
+    "jeroennoten/Laravel-AdminLTE",
+    "no root composer.lock"
+   ],
+   [
+    "Behat/Behat",
+    "no root composer.lock"
+   ],
+   [
+    "geocoder-php/Geocoder",
+    "no root composer.lock"
+   ],
+   [
+    "area17/twill",
+    "no root composer.lock"
+   ],
+   [
+    "tastyigniter/TastyIgniter",
+    "named by an earlier study"
+   ],
+   [
+    "ambionics/phpggc",
+    "no root composer.lock"
+   ],
+   [
+    "symfony/contracts",
+    "no root composer.lock"
+   ],
+   [
+    "shaarli/Shaarli",
+    "named by an earlier study"
+   ],
+   [
+    "AhmadHassan-BTed/Attendify",
+    "no root composer.lock"
+   ],
+   [
+    "pimcore/pimcore",
+    "named by an earlier study"
+   ],
+   [
+    "Piwigo/Piwigo",
+    "no root composer.lock"
+   ],
+   [
+    "picocms/Pico",
+    "no root composer.lock"
+   ],
+   [
+    "hhxsv5/laravel-s",
+    "no root composer.lock"
+   ],
+   [
+    "ampache/ampache",
+    "named by an earlier study"
+   ],
+   [
+    "symfony/yaml",
+    "named by an earlier study"
+   ],
+   [
+    "thephpleague/oauth2-client",
+    "no root composer.lock"
+   ],
+   [
+    "icret/EasyImages2.0",
+    "no root composer.lock"
+   ],
+   [
+    "wp-graphql/wp-graphql",
+    "no root composer.lock"
+   ],
+   [
+    "lazychaser/laravel-nestedset",
+    "no root composer.lock"
+   ],
+   [
+    "lunarphp/lunar",
+    "no root composer.lock"
+   ]
+  ]
+ },
+ "npm": {
+  "kept": [
+   {
+    "repo": "morluto/rea",
+    "stars": 510344,
+    "default_branch": "main",
+    "size_kb": 407874
+   },
+   {
+    "repo": "affaan-m/ECC",
+    "stars": 328433,
+    "default_branch": "main",
+    "size_kb": 69248
+   },
+   {
+    "repo": "trekhleb/javascript-algorithms",
+    "stars": 196793,
+    "default_branch": "master",
+    "size_kb": 14964
+   },
+   {
+    "repo": "twbs/bootstrap",
+    "stars": 175665,
+    "default_branch": "main",
+    "size_kb": 333141
+   },
+   {
+    "repo": "Chalarangelo/30-seconds-of-code",
+    "stars": 129860,
+    "default_branch": "master",
+    "size_kb": 742758
+   },
+   {
+    "repo": "earendil-works/pi",
+    "stars": 129599,
+    "default_branch": "main",
+    "size_kb": 234335
+   },
+   {
+    "repo": "TauricResearch/TradingAgents",
+    "stars": 127319,
+    "default_branch": "main",
+    "size_kb": 11790
+   },
+   {
+    "repo": "google-gemini/gemini-cli",
+    "stars": 110252,
+    "default_branch": "main",
+    "size_kb": 106677
+   },
+   {
+    "repo": "axios/axios",
+    "stars": 109573,
+    "default_branch": "v1.x",
+    "size_kb": 32363
+   },
+   {
+    "repo": "microsoft/playwright",
+    "stars": 103388,
+    "default_branch": "main",
+    "size_kb": 251306
+   },
+   {
+    "repo": "Ebony-Vinyl/dsh-our-free-model",
+    "stars": 101710,
+    "default_branch": "main",
+    "size_kb": 391909
+   },
+   {
+    "repo": "OpenHands/OpenHands",
+    "stars": 96335,
+    "default_branch": "main",
+    "size_kb": 777603
+   },
+   {
+    "repo": "koala73/worldmonitor",
+    "stars": 96176,
+    "default_branch": "main",
+    "size_kb": 451374
+   },
+   {
+    "repo": "modelcontextprotocol/servers",
+    "stars": 93168,
+    "default_branch": "main",
+    "size_kb": 36983
+   },
+   {
+    "repo": "ruvnet/ruflo",
+    "stars": 85179,
+    "default_branch": "main",
+    "size_kb": 764127
+   },
+   {
+    "repo": "colbymchenry/codegraph",
+    "stars": 81120,
+    "default_branch": "main",
+    "size_kb": 79322
+   },
+   {
+    "repo": "anuraghazra/github-readme-stats",
+    "stars": 79843,
+    "default_branch": "master",
+    "size_kb": 8007
+   },
+   {
+    "repo": "nestjs/nest",
+    "stars": 77440,
+    "default_branch": "master",
+    "size_kb": 497760
+   },
+   {
+    "repo": "juliangarnier/anime",
+    "stars": 76478,
+    "default_branch": "master",
+    "size_kb": 186490
+   },
+   {
+    "repo": "hakimel/reveal.js",
+    "stars": 72819,
+    "default_branch": "master",
+    "size_kb": 35674
+   },
+   {
+    "repo": "byoungd/up",
+    "stars": 71683,
+    "default_branch": "main",
+    "size_kb": 186257
+   },
+   {
+    "repo": "gorhill/uBlock",
+    "stars": 70516,
+    "default_branch": "master",
+    "size_kb": 160693
+   },
+   {
+    "repo": "bilawalsidhu/gods-eye-view",
+    "stars": 70149,
+    "default_branch": "main",
+    "size_kb": 357729
+   },
+   {
+    "repo": "tashfeenahmed/freellmapi",
+    "stars": 68814,
+    "default_branch": "main",
+    "size_kb": 33672
+   },
+   {
+    "repo": "apache/echarts",
+    "stars": 68037,
+    "default_branch": "master",
+    "size_kb": 273349
+   },
+   {
+    "repo": "leonardomso/33-js-concepts",
+    "stars": 66527,
+    "default_branch": "master",
+    "size_kb": 2967
+   },
+   {
+    "repo": "ChromeDevTools/chrome-devtools-mcp",
+    "stars": 64684,
+    "default_branch": "main",
+    "size_kb": 15668
+   },
+   {
+    "repo": "jgraph/drawio-desktop",
+    "stars": 64603,
+    "default_branch": "dev",
+    "size_kb": 3606
+   },
+   {
+    "repo": "socketio/socket.io",
+    "stars": 63313,
+    "default_branch": "main",
+    "size_kb": 34210
+   },
+   {
+    "repo": "lodash/lodash",
+    "stars": 61482,
+    "default_branch": "main",
+    "size_kb": 49744
+   },
+   {
+    "repo": "jquery/jquery",
+    "stars": 60211,
+    "default_branch": "main",
+    "size_kb": 36857
+   },
+   {
+    "repo": "h5bp/html5-boilerplate",
+    "stars": 57727,
+    "default_branch": "main",
+    "size_kb": 22958
+   },
+   {
+    "repo": "lyswhut/lx-music-desktop",
+    "stars": 56757,
+    "default_branch": "master",
+    "size_kb": 92476
+   },
+   {
+    "repo": "DavidHDev/react-bits",
+    "stars": 55027,
+    "default_branch": "main",
+    "size_kb": 604809
+   },
+   {
+    "repo": "upscayl/upscayl",
+    "stars": 54877,
+    "default_branch": "main",
+    "size_kb": 591091
+   },
+   {
+    "repo": "justjavac/wechat-miniapp-radar",
+    "stars": 51118,
+    "default_branch": "main",
+    "size_kb": 1741
+   },
+   {
+    "repo": "bigskysoftware/htmx",
+    "stars": 49710,
+    "default_branch": "master",
+    "size_kb": 141858
+   },
+   {
+    "repo": "pixijs/pixijs",
+    "stars": 49317,
+    "default_branch": "dev",
+    "size_kb": 138952
+   },
+   {
+    "repo": "abhigyanpatwari/GitNexus",
+    "stars": 49303,
+    "default_branch": "main",
+    "size_kb": 152889
+   },
+   {
+    "repo": "usebruno/bruno",
+    "stars": 49005,
+    "default_branch": "main",
+    "size_kb": 73775
+   },
+   {
+    "repo": "iamkun/dayjs",
+    "stars": 48609,
+    "default_branch": "dev",
+    "size_kb": 5797
+   },
+   {
+    "repo": "LibreChat-AI/LibreChat",
+    "stars": 48587,
+    "default_branch": "main",
+    "size_kb": 389923
+   },
+   {
+    "repo": "microsoft/monaco-editor",
+    "stars": 47089,
+    "default_branch": "main",
+    "size_kb": 140790
+   },
+   {
+    "repo": "serverless/serverless",
+    "stars": 46930,
+    "default_branch": "main",
+    "size_kb": 121824
+   },
+   {
+    "repo": "Leaflet/Leaflet",
+    "stars": 46126,
+    "default_branch": "main",
+    "size_kb": 62236
+   },
+   {
+    "repo": "Crosstalk-Solutions/project-nomad",
+    "stars": 46089,
+    "default_branch": "main",
+    "size_kb": 15444
+   },
+   {
+    "repo": "sudheerj/reactjs-interview-questions",
+    "stars": 44914,
+    "default_branch": "master",
+    "size_kb": 19348
+   },
+   {
+    "repo": "meteor/meteor",
+    "stars": 44779,
+    "default_branch": "devel",
+    "size_kb": 160225
+   },
+   {
+    "repo": "HeyPuter/puter",
+    "stars": 44401,
+    "default_branch": "main",
+    "size_kb": 79677
+   },
+   {
+    "repo": "github/awesome-copilot",
+    "stars": 42419,
+    "default_branch": "main",
+    "size_kb": 149634
+   },
+   {
+    "repo": "maboloshi/github-chinese",
+    "stars": 42360,
+    "default_branch": "gh-pages",
+    "size_kb": 83308
+   },
+   {
+    "repo": "nolimits4web/swiper",
+    "stars": 41931,
+    "default_branch": "master",
+    "size_kb": 84760
+   },
+   {
+    "repo": "hexojs/hexo",
+    "stars": 41792,
+    "default_branch": "master",
+    "size_kb": 7353
+   },
+   {
+    "repo": "JCodesMore/ai-website-cloner-template",
+    "stars": 41502,
+    "default_branch": "master",
+    "size_kb": 1705
+   },
+   {
+    "repo": "remoteintech/remote-jobs",
+    "stars": 41461,
+    "default_branch": "main",
+    "size_kb": 14157
+   },
+   {
+    "repo": "microsoft/playwright-mcp",
+    "stars": 41451,
+    "default_branch": "main",
+    "size_kb": 2254
+   },
+   {
+    "repo": "Yeachan-Heo/oh-my-claudecode",
+    "stars": 41429,
+    "default_branch": "main",
+    "size_kb": 241352
+   },
+   {
+    "repo": "phaserjs/phaser",
+    "stars": 41166,
+    "default_branch": "master",
+    "size_kb": 487577
+   },
+   {
+    "repo": "drawdb-io/drawdb",
+    "stars": 40532,
+    "default_branch": "main",
+    "size_kb": 8043
+   },
+   {
+    "repo": "Anil-matcha/Open-Generative-AI",
+    "stars": 40103,
+    "default_branch": "main",
+    "size_kb": 116581
+   },
+   {
+    "repo": "ant-design/ant-design-pro",
+    "stars": 39041,
+    "default_branch": "master",
+    "size_kb": 44518
+   },
+   {
+    "repo": "webadderallorg/Recordly",
+    "stars": 38880,
+    "default_branch": "main",
+    "size_kb": 460404
+   },
+   {
+    "repo": "Dogfalo/materialize",
+    "stars": 38745,
+    "default_branch": "v1-dev",
+    "size_kb": 165858
+   },
+   {
+    "repo": "musistudio/claude-code-router",
+    "stars": 38709,
+    "default_branch": "main",
+    "size_kb": 49170
+   },
+   {
+    "repo": "impress/impress.js",
+    "stars": 38148,
+    "default_branch": "master",
+    "size_kb": 4388
+   },
+   {
+    "repo": "DayuanJiang/next-ai-draw-io",
+    "stars": 37704,
+    "default_branch": "main",
+    "size_kb": 14246
+   },
+   {
+    "repo": "denysdovhan/wtfjs",
+    "stars": 37681,
+    "default_branch": "master",
+    "size_kb": 1523
+   },
+   {
+    "repo": "markedjs/marked",
+    "stars": 37378,
+    "default_branch": "master",
+    "size_kb": 11755
+   },
+   {
+    "repo": "SillyTavern/SillyTavern",
+    "stars": 37127,
+    "default_branch": "release",
+    "size_kb": 220462
+   },
+   {
+    "repo": "freestylefly/awesome-gpt-image-2",
+    "stars": 36890,
+    "default_branch": "main",
+    "size_kb": 250246
+   },
+   {
+    "repo": "gchq/CyberChef",
+    "stars": 36862,
+    "default_branch": "master",
+    "size_kb": 99947
+   },
+   {
+    "repo": "continuedev/continue",
+    "stars": 36729,
+    "default_branch": "main",
+    "size_kb": 872765
+   },
+   {
+    "repo": "vercel-labs/agent-skills",
+    "stars": 36347,
+    "default_branch": "main",
+    "size_kb": 11826
+   },
+   {
+    "repo": "openai/codex-plugin-cc",
+    "stars": 36170,
+    "default_branch": "main",
+    "size_kb": 158
+   },
+   {
+    "repo": "lerna/lerna",
+    "stars": 36020,
+    "default_branch": "main",
+    "size_kb": 54855
+   },
+   {
+    "repo": "koajs/koa",
+    "stars": 35720,
+    "default_branch": "master",
+    "size_kb": 4255
+   },
+   {
+    "repo": "sahat/hackathon-starter",
+    "stars": 35262,
+    "default_branch": "master",
+    "size_kb": 18139
+   },
+   {
+    "repo": "qishibo/AnotherRedisDesktopManager",
+    "stars": 34891,
+    "default_branch": "master",
+    "size_kb": 6918
+   },
+   {
+    "repo": "Yeachan-Heo/oh-my-codex",
+    "stars": 33988,
+    "default_branch": "main",
+    "size_kb": 51889
+   },
+   {
+    "repo": "lutzroeder/netron",
+    "stars": 33818,
+    "default_branch": "main",
+    "size_kb": 104910
+   },
+   {
+    "repo": "jackwener/OpenCLI",
+    "stars": 33803,
+    "default_branch": "main",
+    "size_kb": 25597
+   },
+   {
+    "repo": "lemomo-ai/lemo-opuscar",
+    "stars": 33182,
+    "default_branch": "main",
+    "size_kb": 216804
+   },
+   {
+    "repo": "immutable-js/immutable-js",
+    "stars": 33015,
+    "default_branch": "main",
+    "size_kb": 188864
+   },
+   {
+    "repo": "refined-github/refined-github",
+    "stars": 32678,
+    "default_branch": "main",
+    "size_kb": 29889
+   },
+   {
+    "repo": "docsifyjs/docsify",
+    "stars": 31627,
+    "default_branch": "develop",
+    "size_kb": 30912
+   },
+   {
+    "repo": "parallax/jsPDF",
+    "stars": 31316,
+    "default_branch": "master",
+    "size_kb": 144223
+   },
+   {
+    "repo": "layui/layui",
+    "stars": 30606,
+    "default_branch": "main",
+    "size_kb": 35039
+   },
+   {
+    "repo": "cheeriojs/cheerio",
+    "stars": 30570,
+    "default_branch": "main",
+    "size_kb": 24527
+   },
+   {
+    "repo": "maotoumao/MusicFree",
+    "stars": 30428,
+    "default_branch": "master",
+    "size_kb": 31159
+   },
+   {
+    "repo": "google-labs-code/design.md",
+    "stars": 30248,
+    "default_branch": "main",
+    "size_kb": 448
+   },
+   {
+    "repo": "yamadashy/repomix",
+    "stars": 30126,
+    "default_branch": "main",
+    "size_kb": 32650
+   },
+   {
+    "repo": "foundation/yeti",
+    "stars": 29836,
+    "default_branch": "develop",
+    "size_kb": 149914
+   },
+   {
+    "repo": "alibaba/page-agent",
+    "stars": 29812,
+    "default_branch": "main",
+    "size_kb": 3338
+   },
+   {
+    "repo": "jarrodwatts/claude-hud",
+    "stars": 29441,
+    "default_branch": "main",
+    "size_kb": 4039
+   },
+   {
+    "repo": "swagger-api/swagger-ui",
+    "stars": 29122,
+    "default_branch": "main",
+    "size_kb": 639631
+   },
+   {
+    "repo": "firecrawl/open-lovable",
+    "stars": 29117,
+    "default_branch": "main",
+    "size_kb": 718
+   },
+   {
+    "repo": "tastejs/todomvc",
+    "stars": 28980,
+    "default_branch": "master",
+    "size_kb": 78229
+   },
+   {
+    "repo": "Vincentwei1021/video-shotcraft",
+    "stars": 28943,
+    "default_branch": "main",
+    "size_kb": 211156
+   },
+   {
+    "repo": "getpaseo/paseo",
+    "stars": 28874,
+    "default_branch": "main",
+    "size_kb": 304624
+   },
+   {
+    "repo": "promptfoo/promptfoo",
+    "stars": 28847,
+    "default_branch": "main",
+    "size_kb": 868265
+   },
+   {
+    "repo": "JimLiu/baoyu-skills",
+    "stars": 28718,
+    "default_branch": "main",
+    "size_kb": 36772
+   },
+   {
+    "repo": "Z-Siqi/Clash-for-Windows_Chinese",
+    "stars": 28705,
+    "default_branch": "main",
+    "size_kb": 250463
+   },
+   {
+    "repo": "eyaltoledano/claude-task-master",
+    "stars": 28666,
+    "default_branch": "main",
+    "size_kb": 29096
+   },
+   {
+    "repo": "kenwheeler/slick",
+    "stars": 28495,
+    "default_branch": "master",
+    "size_kb": 3804
+   },
+   {
+    "repo": "tj/commander.js",
+    "stars": 28472,
+    "default_branch": "master",
+    "size_kb": 4188
+   },
+   {
+    "repo": "hcengineering/platform",
+    "stars": 28386,
+    "default_branch": "develop",
+    "size_kb": 329189
+   },
+   {
+    "repo": "LibreSpark/LibreTV",
+    "stars": 28228,
+    "default_branch": "main",
+    "size_kb": 4561
+   },
+   {
+    "repo": "mobxjs/mobx",
+    "stars": 28202,
+    "default_branch": "main",
+    "size_kb": 23440
+   },
+   {
+    "repo": "virattt/dexter",
+    "stars": 28113,
+    "default_branch": "main",
+    "size_kb": 1759
+   },
+   {
+    "repo": "caolan/async",
+    "stars": 28106,
+    "default_branch": "master",
+    "size_kb": 8464
+   },
+   {
+    "repo": "jashkenas/backbone",
+    "stars": 28057,
+    "default_branch": "master",
+    "size_kb": 27250
+   },
+   {
+    "repo": "sudheerj/javascript-interview-questions",
+    "stars": 27681,
+    "default_branch": "master",
+    "size_kb": 6663
+   },
+   {
+    "repo": "DuarteSantos8/openGym",
+    "stars": 27651,
+    "default_branch": "main",
+    "size_kb": 449281
+   },
+   {
+    "repo": "oldj/SwitchHosts",
+    "stars": 27613,
+    "default_branch": "master",
+    "size_kb": 36703
+   },
+   {
+    "repo": "badges/shields",
+    "stars": 27553,
+    "default_branch": "master",
+    "size_kb": 473356
+   },
+   {
+    "repo": "walkinglabs/learn-harness-engineering",
+    "stars": 27534,
+    "default_branch": "main",
+    "size_kb": 28369
+   },
+   {
+    "repo": "jashkenas/underscore",
+    "stars": 27266,
+    "default_branch": "master",
+    "size_kb": 7594
+   },
+   {
+    "repo": "awesome-dsh-plugin/awesome-dsh-plugin",
+    "stars": 27104,
+    "default_branch": "main",
+    "size_kb": 796255
+   },
+   {
+    "repo": "remy/nodemon",
+    "stars": 26651,
+    "default_branch": "main",
+    "size_kb": 3087
+   },
+   {
+    "repo": "simple-icons/simple-icons",
+    "stars": 26416,
+    "default_branch": "develop",
+    "size_kb": 69076
+   },
+   {
+    "repo": "rollup/rollup",
+    "stars": 26345,
+    "default_branch": "master",
+    "size_kb": 39309
+   },
+   {
+    "repo": "GoogleChromeLabs/squoosh",
+    "stars": 26328,
+    "default_branch": "dev",
+    "size_kb": 181168
+   },
+   {
+    "repo": "Redocly/redoc",
+    "stars": 26078,
+    "default_branch": "main",
+    "size_kb": 110799
+   },
+   {
+    "repo": "zhaoolee/ChromeAppHeroes",
+    "stars": 25983,
+    "default_branch": "master",
+    "size_kb": 901566
+   },
+   {
+    "repo": "select2/select2",
+    "stars": 25886,
+    "default_branch": "develop",
+    "size_kb": 14620
+   },
+   {
+    "repo": "NativeScript/NativeScript",
+    "stars": 25727,
+    "default_branch": "main",
+    "size_kb": 213324
+   },
+   {
+    "repo": "Modernizr/Modernizr",
+    "stars": 25674,
+    "default_branch": "master",
+    "size_kb": 20166
+   },
+   {
+    "repo": "zloirock/core-js",
+    "stars": 25509,
+    "default_branch": "master",
+    "size_kb": 140520
+   },
+   {
+    "repo": "neoclide/coc.nvim",
+    "stars": 25126,
+    "default_branch": "master",
+    "size_kb": 90749
+   },
+   {
+    "repo": "louislam/dockge",
+    "stars": 25044,
+    "default_branch": "master",
+    "size_kb": 1172
+   },
+   {
+    "repo": "highlightjs/highlight.js",
+    "stars": 25040,
+    "default_branch": "main",
+    "size_kb": 16687
+   },
+   {
+    "repo": "Gar-b-age/CookLikeHOC",
+    "stars": 24947,
+    "default_branch": "main",
+    "size_kb": 205236
+   },
+   {
+    "repo": "super-productivity/super-productivity",
+    "stars": 24925,
+    "default_branch": "master",
+    "size_kb": 187117
+   },
+   {
+    "repo": "qeeqbox/social-analyzer",
+    "stars": 24759,
+    "default_branch": "main",
+    "size_kb": 62755
+   },
+   {
+    "repo": "winstonjs/winston",
+    "stars": 24520,
+    "default_branch": "master",
+    "size_kb": 4429
+   },
+   {
+    "repo": "fosrl/pangolin",
+    "stars": 24389,
+    "default_branch": "main",
+    "size_kb": 110451
+   },
+   {
+    "repo": "felixrieseberg/windows95",
+    "stars": 24349,
+    "default_branch": "main",
+    "size_kb": 6761
+   },
+   {
+    "repo": "semantic-release/semantic-release",
+    "stars": 24245,
+    "default_branch": "master",
+    "size_kb": 10215
+   },
+   {
+    "repo": "electron-react-boilerplate/electron-react-boilerplate",
+    "stars": 24227,
+    "default_branch": "main",
+    "size_kb": 18629
+   },
+   {
+    "repo": "ramda/ramda",
+    "stars": 24037,
+    "default_branch": "master",
+    "size_kb": 8688
+   },
+   {
+    "repo": "pure-css/pure",
+    "stars": 23706,
+    "default_branch": "main",
+    "size_kb": 12612
+   },
+   {
+    "repo": "wechaty/wechaty",
+    "stars": 23678,
+    "default_branch": "main",
+    "size_kb": 22558
+   },
+   {
+    "repo": "gildas-lormeau/SingleFile",
+    "stars": 23265,
+    "default_branch": "main",
+    "size_kb": 361974
+   },
+   {
+    "repo": "yjs/yjs",
+    "stars": 23226,
+    "default_branch": "main",
+    "size_kb": 73788
+   },
+   {
+    "repo": "liyupi/ai-guide",
+    "stars": 23207,
+    "default_branch": "main",
+    "size_kb": 8258
+   },
+   {
+    "repo": "wwebjs/whatsapp-web.js",
+    "stars": 23103,
+    "default_branch": "main",
+    "size_kb": 6605
+   },
+   {
+    "repo": "mochajs/mocha",
+    "stars": 22900,
+    "default_branch": "main",
+    "size_kb": 33526
+   },
+   {
+    "repo": "js-cookie/js-cookie",
+    "stars": 22550,
+    "default_branch": "main",
+    "size_kb": 2393
+   },
+   {
+    "repo": "kingcharleslzy-ai/dsh-purge",
+    "stars": 21833,
+    "default_branch": "master",
+    "size_kb": 9929
+   },
+   {
+    "repo": "jsdom/jsdom",
+    "stars": 21787,
+    "default_branch": "main",
+    "size_kb": 64386
+   },
+   {
+    "repo": "git-tips/tips",
+    "stars": 21711,
+    "default_branch": "master",
+    "size_kb": 1316
+   },
+   {
+    "repo": "parse-community/parse-server",
+    "stars": 21400,
+    "default_branch": "alpha",
+    "size_kb": 160122
+   },
+   {
+    "repo": "datawhalechina/easy-vibe",
+    "stars": 20738,
+    "default_branch": "main",
+    "size_kb": 773141
+   },
+   {
+    "repo": "motdotla/dotenv",
+    "stars": 20586,
+    "default_branch": "master",
+    "size_kb": 3051
+   },
+   {
+    "repo": "krisk/Fuse",
+    "stars": 20560,
+    "default_branch": "main",
+    "size_kb": 13326
+   },
+   {
+    "repo": "camsong/You-Dont-Need-jQuery",
+    "stars": 20115,
+    "default_branch": "master",
+    "size_kb": 956
+   },
+   {
+    "repo": "11ty/buildawesome",
+    "stars": 20104,
+    "default_branch": "main",
+    "size_kb": 8742
+   },
+   {
+    "repo": "mdx-js/mdx",
+    "stars": 19912,
+    "default_branch": "main",
+    "size_kb": 44475
+   },
+   {
+    "repo": "amark/gun",
+    "stars": 19182,
+    "default_branch": "master",
+    "size_kb": 32851
+   },
+   {
+    "repo": "alyssaxuu/screenity",
+    "stars": 19124,
+    "default_branch": "master",
+    "size_kb": 102247
+   },
+   {
+    "repo": "you-dont-need/You-Dont-Need-Lodash-Underscore",
+    "stars": 19087,
+    "default_branch": "master",
+    "size_kb": 856
+   },
+   {
+    "repo": "dataelement/dsh-desktop",
+    "stars": 19043,
+    "default_branch": "main",
+    "size_kb": 273716
+   },
+   {
+    "repo": "framework7io/framework7",
+    "stars": 18812,
+    "default_branch": "master",
+    "size_kb": 102980
+   },
+   {
+    "repo": "GoogleChrome/chrome-extensions-samples",
+    "stars": 17934,
+    "default_branch": "main",
+    "size_kb": 59492
+   },
+   {
+    "repo": "JedWatson/classnames",
+    "stars": 17759,
+    "default_branch": "main",
+    "size_kb": 906
+   },
+   {
+    "repo": "aframevr/aframe",
+    "stars": 17753,
+    "default_branch": "master",
+    "size_kb": 943599
+   },
+   {
+    "repo": "apache/pouchdb",
+    "stars": 17632,
+    "default_branch": "master",
+    "size_kb": 126750
+   },
+   {
+    "repo": "cure53/DOMPurify",
+    "stars": 17614,
+    "default_branch": "main",
+    "size_kb": 15170
+   },
+   {
+    "repo": "playcanvas/engine",
+    "stars": 17583,
+    "default_branch": "main",
+    "size_kb": 747585
+   },
+   {
+    "repo": "leaningtech/webvm",
+    "stars": 17562,
+    "default_branch": "main",
+    "size_kb": 42470
+   },
+   {
+    "repo": "less/less.js",
+    "stars": 16993,
+    "default_branch": "master",
+    "size_kb": 18540
+   },
+   {
+    "repo": "alam00000/bentopdf",
+    "stars": 16829,
+    "default_branch": "main",
+    "size_kb": 244374
+   },
+   {
+    "repo": "hubotio/hubot",
+    "stars": 16796,
+    "default_branch": "main",
+    "size_kb": 4607
+   },
+   {
+    "repo": "forwardemail/superagent",
+    "stars": 16641,
+    "default_branch": "master",
+    "size_kb": 7301
+   },
+   {
+    "repo": "moment/luxon",
+    "stars": 16460,
+    "default_branch": "master",
+    "size_kb": 100637
+   },
+   {
+    "repo": "stackryze/FreeDomains",
+    "stars": 16059,
+    "default_branch": "main",
+    "size_kb": 3938
+   },
+   {
+    "repo": "electerm/electerm",
+    "stars": 15938,
+    "default_branch": "master",
+    "size_kb": 38797
+   },
+   {
+    "repo": "avwo/whistle",
+    "stars": 15825,
+    "default_branch": "master",
+    "size_kb": 97807
+   },
+   {
+    "repo": "yaronn/blessed-contrib",
+    "stars": 15787,
+    "default_branch": "master",
+    "size_kb": 5314
+   },
+   {
+    "repo": "CodeByZach/pace",
+    "stars": 15575,
+    "default_branch": "master",
+    "size_kb": 1002
+   },
+   {
+    "repo": "gpujs/gpu.js",
+    "stars": 15546,
+    "default_branch": "develop",
+    "size_kb": 22350
+   },
+   {
+    "repo": "jsdoc/jsdoc",
+    "stars": 15476,
+    "default_branch": "main",
+    "size_kb": 28393
+   },
+   {
+    "repo": "audiobookshelf/audiobookshelf",
+    "stars": 15450,
+    "default_branch": "master",
+    "size_kb": 41675
+   },
+   {
+    "repo": "librespeed/speedtest",
+    "stars": 15410,
+    "default_branch": "master",
+    "size_kb": 64642
+   },
+   {
+    "repo": "josdejong/mathjs",
+    "stars": 15116,
+    "default_branch": "develop",
+    "size_kb": 103238
+   },
+   {
+    "repo": "riot/riot",
+    "stars": 14926,
+    "default_branch": "main",
+    "size_kb": 25783
+   },
+   {
+    "repo": "ampproject/amphtml",
+    "stars": 14901,
+    "default_branch": "main",
+    "size_kb": 981788
+   },
+   {
+    "repo": "showdownjs/showdown",
+    "stars": 14883,
+    "default_branch": "master",
+    "size_kb": 10266
+   },
+   {
+    "repo": "xcanwin/KeepChatGPT",
+    "stars": 14872,
+    "default_branch": "main",
+    "size_kb": 14641
+   },
+   {
+    "repo": "lint-staged/lint-staged",
+    "stars": 14766,
+    "default_branch": "main",
+    "size_kb": 7363
+   },
+   {
+    "repo": "thomaspark/bootswatch",
+    "stars": 14748,
+    "default_branch": "v5",
+    "size_kb": 100438
+   },
+   {
+    "repo": "MithrilJS/mithril.js",
+    "stars": 14522,
+    "default_branch": "main",
+    "size_kb": 10664
+   },
+   {
+    "repo": "forwardemail/supertest",
+    "stars": 14415,
+    "default_branch": "master",
+    "size_kb": 1038
+   },
+   {
+    "repo": "shelljs/shelljs",
+    "stars": 14393,
+    "default_branch": "main",
+    "size_kb": 1497
+   },
+   {
+    "repo": "OpenWhispr/openwhispr",
+    "stars": 14132,
+    "default_branch": "main",
+    "size_kb": 471213
+   },
+   {
+    "repo": "http-party/node-http-proxy",
+    "stars": 14113,
+    "default_branch": "master",
+    "size_kb": 1687
+   },
+   {
+    "repo": "patch-gg/pixelfx",
+    "stars": 14058,
+    "default_branch": "main",
+    "size_kb": 25365
+   },
+   {
+    "repo": "Anarios/return-youtube-dislike",
+    "stars": 13898,
+    "default_branch": "main",
+    "size_kb": 11482
+   },
+   {
+    "repo": "nextapps-de/flexsearch",
+    "stars": 13828,
+    "default_branch": "master",
+    "size_kb": 7568
+   },
+   {
+    "repo": "sql-js/sql.js",
+    "stars": 13701,
+    "default_branch": "master",
+    "size_kb": 156806
+   },
+   {
+    "repo": "RoutineMiku/apkstart",
+    "stars": 13699,
+    "default_branch": "main",
+    "size_kb": 16782
+   }
+  ],
+  "dropped": [
+   [
+    "freeCodeCamp/freeCodeCamp",
+    "no root package-lock.json"
+   ],
+   [
+    "openclaw/openclaw",
+    "over size limit"
+   ],
+   [
+    "nilbuild/developer-roadmap",
+    "no root package-lock.json"
+   ],
+   [
+    "deepseek-ai/deepseek-harness",
+    "no root package-lock.json"
+   ],
+   [
+    "react/react",
+    "over size limit"
+   ],
+   [
+    "firecrawl/firecrawl",
+    "no root package-lock.json"
+   ],
+   [
+    "DietrichGebert/ponytail",
+    "no root package-lock.json"
+   ],
+   [
+    "n8n-io/n8n",
+    "over size limit"
+   ],
+   [
+    "stablyai/orca",
+    "over size limit"
+   ],
+   [
+    "microsoft/vscode",
+    "named by an earlier study"
+   ],
+   [
+    "CyC2018/CS-Notes",
+    "no root package-lock.json"
+   ],
+   [
+    "anthropics/claude-code",
+    "no root package-lock.json"
+   ],
+   [
+    "Snailclimb/JavaGuide",
+    "no root package-lock.json"
+   ],
+   [
+    "iptv-org/iptv",
+    "over size limit"
+   ],
+   [
+    "garrytan/gstack",
+    "no root package-lock.json"
+   ],
+   [
+    "yangshun/tech-interview-handbook",
+    "no root package-lock.json"
+   ],
+   [
+    "vercel/next.js",
+    "over size limit"
+   ],
+   [
+    "excalidraw/excalidraw",
+    "no root package-lock.json"
+   ],
+   [
+    "Leonxlnx/taste-skill",
+    "no root package-lock.json"
+   ],
+   [
+    "shadcn-ui/ui",
+    "no root package-lock.json"
+   ],
+   [
+    "addyosmani/agent-skills",
+    "no root package-lock.json"
+   ],
+   [
+    "paperclipai/paperclip",
+    "no root package-lock.json"
+   ],
+   [
+    "thedotmack/claude-mem",
+    "over size limit"
+   ],
+   [
+    "immich-app/immich",
+    "no root package-lock.json"
+   ],
+   [
+    "nodejs/node",
+    "over size limit"
+   ],
+   [
+    "mrdoob/three.js",
+    "over size limit"
+   ],
+   [
+    "supabase/supabase",
+    "over size limit"
+   ],
+   [
+    "tt-a1i/archify",
+    "over size limit"
+   ],
+   [
+    "heygen-com/hyperframes",
+    "no root package-lock.json"
+   ],
+   [
+    "nexu-io/open-design",
+    "over size limit"
+   ],
+   [
+    "pingdotgg/t3code",
+    "over size limit"
+   ],
+   [
+    "angular/angular",
+    "no root package-lock.json"
+   ],
+   [
+    "OpenCut-app/OpenCut",
+    "no root package-lock.json"
+   ],
+   [
+    "ant-design/ant-design",
+    "no root package-lock.json"
+   ],
+   [
+    "Stirling-Tools/Stirling-PDF",
+    "no root package-lock.json"
+   ],
+   [
+    "mui/material-ui",
+    "no root package-lock.json"
+   ],
+   [
+    "tailwindlabs/tailwindcss",
+    "no root package-lock.json"
+   ],
+   [
+    "KnowifyLab/Understand-Anything",
+    "no root package-lock.json"
+   ],
+   [
+    "microsoft/Web-Dev-For-Beginners",
+    "over size limit"
+   ],
+   [
+    "cheaper-inference/OmniRoute",
+    "over size limit"
+   ],
+   [
+    "puppeteer/puppeteer",
+    "over size limit"
+   ],
+   [
+    "louislam/uptime-kuma",
+    "named by an earlier study"
+   ],
+   [
+    "storybookjs/storybook",
+    "named by an earlier study"
+   ],
+   [
+    "mermaid-js/mermaid",
+    "no root package-lock.json"
+   ],
+   [
+    "career-ops-hq/career-ops",
+    "no root package-lock.json"
+   ],
+   [
+    "sveltejs/svelte",
+    "no root package-lock.json"
+   ],
+   [
+    "cloudflare/security-audit-skill",
+    "no root package-lock.json"
+   ],
+   [
+    "ChatGPTNextWeb/NextChat",
+    "no root package-lock.json"
+   ],
+   [
+    "lobehub/lobehub",
+    "no root package-lock.json"
+   ],
+   [
+    "vitejs/vite",
+    "no root package-lock.json"
+   ],
+   [
+    "realworld-apps/realworld",
+    "no root package-lock.json"
+   ],
+   [
+    "toeverything/AFFiNE",
+    "no root package-lock.json"
+   ],
+   [
+    "remotion-dev/remotion",
+    "over size limit"
+   ],
+   [
+    "hoppscotch/hoppscotch",
+    "named by an earlier study"
+   ],
+   [
+    "coder/code-server",
+    "no root package-lock.json"
+   ],
+   [
+    "Fission-AI/OpenSpec",
+    "no root package-lock.json"
+   ],
+   [
+    "FortAwesome/Font-Awesome",
+    "no root package-lock.json"
+   ],
+   [
+    "Eugeny/tabby",
+    "no root package-lock.json"
+   ],
+   [
+    "typicode/json-server",
+    "no root package-lock.json"
+   ],
+   [
+    "strapi/strapi",
+    "named by an earlier study"
+   ],
+   [
+    "cline/cline",
+    "no root package-lock.json"
+   ],
+   [
+    "code-yeongyu/oh-my-openagent",
+    "over size limit"
+   ],
+   [
+    "expressjs/express",
+    "named by an earlier study"
+   ],
+   [
+    "Mintplex-Labs/anything-llm",
+    "no root package-lock.json"
+   ],
+   [
+    "coreyhaines31/marketingskills",
+    "no root package-lock.json"
+   ],
+   [
+    "chartjs/Chart.js",
+    "no root package-lock.json"
+   ],
+   [
+    "meta/docusaurus",
+    "over size limit"
+   ],
+   [
+    "upstash/context7",
+    "no root package-lock.json"
+   ],
+   [
+    "webpack/webpack",
+    "named by an earlier study"
+   ],
+   [
+    "nocodb/nocodb",
+    "named by an earlier study"
+   ],
+   [
+    "marktext/marktext",
+    "no root package-lock.json"
+   ],
+   [
+    "withastro/astro",
+    "no root package-lock.json"
+   ],
+   [
+    "sansan0/TrendRadar",
+    "no root package-lock.json"
+   ],
+   [
+    "makeplane/plane",
+    "no root package-lock.json"
+   ],
+   [
+    "twentyhq/twenty",
+    "over size limit"
+   ],
+   [
+    "reduxjs/redux",
+    "no root package-lock.json"
+   ],
+   [
+    "nuxt/nuxt",
+    "no root package-lock.json"
+   ],
+   [
+    "agalwood/Motrix",
+    "no root package-lock.json"
+   ],
+   [
+    "appwrite/appwrite",
+    "named by an earlier study"
+   ],
+   [
+    "pmndrs/zustand",
+    "no root package-lock.json"
+   ],
+   [
+    "laurent22/joplin",
+    "named by an earlier study"
+   ],
+   [
+    "remix-run/react-router",
+    "no root package-lock.json"
+   ],
+   [
+    "TryGhost/Ghost",
+    "named by an earlier study"
+   ],
+   [
+    "gatsbyjs/gatsby",
+    "over size limit"
+   ],
+   [
+    "azl397985856/leetcode",
+    "no root package-lock.json"
+   ],
+   [
+    "vuejs/core",
+    "no root package-lock.json"
+   ],
+   [
+    "KeygraphHQ/shannon",
+    "no root package-lock.json"
+   ],
+   [
+    "chinese-poetry/chinese-poetry",
+    "no root package-lock.json"
+   ],
+   [
+    "CherryHQ/cherry-studio",
+    "over size limit"
+   ],
+   [
+    "poteto/hiring-without-whiteboards",
+    "no root package-lock.json"
+   ],
+   [
+    "mozilla/pdf.js",
+    "named by an earlier study"
+   ],
+   [
+    "expo/expo",
+    "over size limit"
+   ],
+   [
+    "ionic-team/ionic-framework",
+    "over size limit"
+   ],
+   [
+    "prettier/prettier",
+    "no root package-lock.json"
+   ],
+   [
+    "moeru-ai/airi",
+    "no root package-lock.json"
+   ],
+   [
+    "serhii-londar/open-source-mac-os-apps",
+    "no root package-lock.json"
+   ],
+   [
+    "tldraw/tldraw",
+    "over size limit"
+   ],
+   [
+    "DefinitelyTyped/DefinitelyTyped",
+    "no root package-lock.json"
+   ],
+   [
+    "chenglou/pretext",
+    "no root package-lock.json"
+   ],
+   [
+    "cypress-io/cypress",
+    "named by an earlier study"
+   ],
+   [
+    "calcom/cal.diy",
+    "over size limit"
+   ],
+   [
+    "TanStack/query",
+    "no root package-lock.json"
+   ],
+   [
+    "slidevjs/slidev",
+    "no root package-lock.json"
+   ],
+   [
+    "THU-MAIC/OpenMAIC",
+    "no root package-lock.json"
+   ],
+   [
+    "type-challenges/type-challenges",
+    "no root package-lock.json"
+   ],
+   [
+    "moment/moment",
+    "no root package-lock.json"
+   ],
+   [
+    "siyuan-note/siyuan",
+    "no root package-lock.json"
+   ],
+   [
+    "DIYgod/RSSHub",
+    "over size limit"
+   ],
+   [
+    "prisma/orm",
+    "no root package-lock.json"
+   ],
+   [
+    "mifi/lossless-cut",
+    "no root package-lock.json"
+   ],
+   [
+    "typescript-cheatsheets/react",
+    "no root package-lock.json"
+   ],
+   [
+    "Asabeneh/30-Days-Of-JavaScript",
+    "no root package-lock.json"
+   ],
+   [
+    "reactive-resume/reactive-resume",
+    "over size limit"
+   ],
+   [
+    "RocketChat/Rocket.Chat",
+    "named by an earlier study"
+   ],
+   [
+    "LeCoupa/awesome-cheatsheets",
+    "no root package-lock.json"
+   ],
+   [
+    "fastapi/full-stack-fastapi-template",
+    "no root package-lock.json"
+   ],
+   [
+    "payloadcms/payload",
+    "named by an earlier study"
+   ],
+   [
+    "jestjs/jest",
+    "named by an earlier study"
+   ],
+   [
+    "vercel-labs/skills",
+    "no root package-lock.json"
+   ],
+   [
+    "react-hook-form/react-hook-form",
+    "no root package-lock.json"
+   ],
+   [
+    "NaiboWang/EasySpider",
+    "no root package-lock.json"
+   ],
+   [
+    "AykutSarac/jsoncrack.com",
+    "no root package-lock.json"
+   ],
+   [
+    "colinhacks/zod",
+    "no root package-lock.json"
+   ],
+   [
+    "gitroomhq/postiz-app",
+    "no root package-lock.json"
+   ],
+   [
+    "mksglu/context-mode",
+    "no root package-lock.json"
+   ],
+   [
+    "hmjz100/LinkSwift",
+    "no root package-lock.json"
+   ],
+   [
+    "babel/babel",
+    "named by an earlier study"
+   ],
+   [
+    "linshenkx/prompt-optimizer",
+    "no root package-lock.json"
+   ],
+   [
+    "yangshun/front-end-interview-handbook",
+    "no root package-lock.json"
+   ],
+   [
+    "streamich/react-use",
+    "no root package-lock.json"
+   ],
+   [
+    "Unitech/pm2",
+    "no root package-lock.json"
+   ],
+   [
+    "saadeghi/daisyui",
+    "over size limit"
+   ],
+   [
+    "lfnovo/open-notebook",
+    "no root package-lock.json"
+   ],
+   [
+    "chatboxai/chatbox",
+    "no root package-lock.json"
+   ],
+   [
+    "FuelLabs/fuels-ts",
+    "no root package-lock.json"
+   ],
+   [
+    "tabler/tabler",
+    "no root package-lock.json"
+   ],
+   [
+    "can1357/oh-my-pi",
+    "over size limit"
+   ],
+   [
+    "dcloudio/uni-app",
+    "over size limit"
+   ],
+   [
+    "outline/outline",
+    "no root package-lock.json"
+   ],
+   [
+    "appsmithorg/appsmith",
+    "no root package-lock.json"
+   ],
+   [
+    "nwjs/nw.js",
+    "no root package-lock.json"
+   ],
+   [
+    "trpc/trpc",
+    "no root package-lock.json"
+   ],
+   [
+    "vuetifyjs/vuetify",
+    "no root package-lock.json"
+   ],
+   [
+    "umami-software/umami",
+    "named by an earlier study"
+   ],
+   [
+    "styled-components/styled-components",
+    "no root package-lock.json"
+   ],
+   [
+    "chakra-ui/chakra-ui",
+    "no root package-lock.json"
+   ],
+   [
+    "novuhq/novu",
+    "no root package-lock.json"
+   ],
+   [
+    "vadimdemedes/ink",
+    "no root package-lock.json"
+   ],
+   [
+    "videojs/video.js",
+    "no root package-lock.json"
+   ],
+   [
+    "ZuodaoTech/everyone-can-use-english",
+    "no root package-lock.json"
+   ],
+   [
+    "Kong/insomnia",
+    "named by an earlier study"
+   ],
+   [
+    "mattermost/mattermost",
+    "named by an earlier study"
+   ],
+   [
+    "TriliumNext/Trilium",
+    "no root package-lock.json"
+   ],
+   [
+    "RSSNext/Folo",
+    "no root package-lock.json"
+   ],
+   [
+    "xyflow/xyflow",
+    "no root package-lock.json"
+   ],
+   [
+    "directus/directus",
+    "named by an earlier study"
+   ],
+   [
+    "CopilotKit/CopilotKit",
+    "no root package-lock.json"
+   ],
+   [
+    "ueberdosis/tiptap",
+    "no root package-lock.json"
+   ],
+   [
+    "Dokploy/dokploy",
+    "no root package-lock.json"
+   ],
+   [
+    "preactjs/preact",
+    "no root package-lock.json"
+   ],
+   [
+    "portainer/portainer",
+    "no root package-lock.json"
+   ],
+   [
+    "langfuse/langfuse",
+    "no root package-lock.json"
+   ],
+   [
+    "ItzCrazyKns/Vane",
+    "no root package-lock.json"
+   ],
+   [
+    "anywhere-labs/dsh-desktop",
+    "over size limit"
+   ],
+   [
+    "medusajs/medusa",
+    "no root package-lock.json"
+   ],
+   [
+    "NervJS/taro",
+    "over size limit"
+   ],
+   [
+    "fastify/fastify",
+    "no root package-lock.json"
+   ],
+   [
+    "meta/astryx",
+    "over size limit"
+   ],
+   [
+    "motiondivision/motion",
+    "over size limit"
+   ],
+   [
+    "solidjs/solid",
+    "no root package-lock.json"
+   ],
+   [
+    "typeorm/typeorm",
+    "no root package-lock.json"
+   ],
+   [
+    "drizzle-team/drizzle-orm",
+    "no root package-lock.json"
+   ],
+   [
+    "date-fns/date-fns",
+    "no root package-lock.json"
+   ],
+   [
+    "refinedev/refine",
+    "over size limit"
+   ],
+   [
+    "carbon-app/carbon",
+    "no root package-lock.json"
+   ],
+   [
+    "lissy93/web-check",
+    "no root package-lock.json"
+   ],
+   [
+    "alvarotrigo/fullPage.js",
+    "no root package-lock.json"
+   ],
+   [
+    "backstage/backstage",
+    "over size limit"
+   ],
+   [
+    "zarazhangrui/frontend-slides",
+    "no root package-lock.json"
+   ],
+   [
+    "NginxProxyManager/nginx-proxy-manager",
+    "no root package-lock.json"
+   ],
+   [
+    "iOfficeAI/AionUi",
+    "no root package-lock.json"
+   ],
+   [
+    "balena-io/etcher",
+    "no root package-lock.json"
+   ],
+   [
+    "Twigpine/openclaude",
+    "no root package-lock.json"
+   ],
+   [
+    "garrytan/gbrain",
+    "over size limit"
+   ],
+   [
+    "pmndrs/react-three-fiber",
+    "no root package-lock.json"
+   ],
+   [
+    "OWASP/CheatSheetSeries",
+    "over size limit"
+   ],
+   [
+    "Infisical/infisical",
+    "named by an earlier study"
+   ],
+   [
+    "pcottle/learnGitBranching",
+    "no root package-lock.json"
+   ],
+   [
+    "pear-devs/pear-desktop",
+    "no root package-lock.json"
+   ],
+   [
+    "gethomepage/homepage",
+    "no root package-lock.json"
+   ],
+   [
+    "vbenjs/vue-vben-admin",
+    "no root package-lock.json"
+   ],
+   [
+    "heydamir/unslop",
+    "no root package-lock.json"
+   ],
+   [
+    "decolua/9router",
+    "no root package-lock.json"
+   ],
+   [
+    "honojs/hono",
+    "no root package-lock.json"
+   ],
+   [
+    "remix-run/remix",
+    "no root package-lock.json"
+   ],
+   [
+    "hypit-ai/hypit",
+    "no root package-lock.json"
+   ],
+   [
+    "milind-soni/OpenMausBot",
+    "over size limit"
+   ],
+   [
+    "floating-ui/floating-ui",
+    "no root package-lock.json"
+   ],
+   [
+    "wheresryan22/anatomy",
+    "no root package-lock.json"
+   ],
+   [
+    "greensock/GSAP",
+    "no root package-lock.json"
+   ],
+   [
+    "lovell/sharp",
+    "no root package-lock.json"
+   ],
+   [
+    "SigNoz/signoz",
+    "no root package-lock.json"
+   ],
+   [
+    "dream-num/univer",
+    "no root package-lock.json"
+   ],
+   [
+    "vercel/swr",
+    "no root package-lock.json"
+   ],
+   [
+    "supermemoryai/supermemory",
+    "no root package-lock.json"
+   ],
+   [
+    "tobi/qmd",
+    "no root package-lock.json"
+   ],
+   [
+    "mantinedev/mantine",
+    "no root package-lock.json"
+   ],
+   [
+    "hasura/graphql-engine",
+    "over size limit"
+   ],
+   [
+    "codex-team/editor.js",
+    "no root package-lock.json"
+   ],
+   [
+    "youhunwl/TVAPP",
+    "over size limit"
+   ],
+   [
+    "ianstormtaylor/slate",
+    "no root package-lock.json"
+   ],
+   [
+    "ReactiveX/rxjs",
+    "no root package-lock.json"
+   ],
+   [
+    "ComposioHQ/composio",
+    "no root package-lock.json"
+   ],
+   [
+    "TencentCloud/TencentDB-Agent-Memory",
+    "no root package-lock.json"
+   ],
+   [
+    "fabricjs/fabric.js",
+    "no root package-lock.json"
+   ],
+   [
+    "QwenLM/qwen-code",
+    "over size limit"
+   ],
+   [
+    "webtorrent/webtorrent",
+    "no root package-lock.json"
+   ],
+   [
+    "karakeep-app/karakeep",
+    "no root package-lock.json"
+   ],
+   [
+    "heroui-inc/heroui",
+    "no root package-lock.json"
+   ],
+   [
+    "the1812/Bilibili-Evolved",
+    "no root package-lock.json"
+   ],
+   [
+    "GoogleChrome/lighthouse",
+    "no root package-lock.json"
+   ],
+   [
+    "every-app/open-seo",
+    "no root package-lock.json"
+   ],
+   [
+    "nanocoai/nanoclaw",
+    "no root package-lock.json"
+   ],
+   [
+    "better-auth/better-auth",
+    "no root package-lock.json"
+   ],
+   [
+    "transloadit/uppy",
+    "no root package-lock.json"
+   ],
+   [
+    "rohitg00/agentmemory",
+    "no root package-lock.json"
+   ],
+   [
+    "yikart/AiToEarn",
+    "no root package-lock.json"
+   ],
+   [
+    "actualbudget/actual",
+    "no root package-lock.json"
+   ],
+   [
+    "statelyai/xstate",
+    "no root package-lock.json"
+   ],
+   [
+    "4ian/GDevelop",
+    "over size limit"
+   ],
+   [
+    "jitsi/jitsi-meet",
+    "named by an earlier study"
+   ],
+   [
+    "sequelize/sequelize",
+    "no root package-lock.json"
+   ],
+   [
+    "mastra-ai/mastra",
+    "over size limit"
+   ],
+   [
+    "simstudioai/sim",
+    "no root package-lock.json"
+   ],
+   [
+    "labring/FastGPT",
+    "no root package-lock.json"
+   ],
+   [
+    "sampotts/plyr",
+    "no root package-lock.json"
+   ],
+   [
+    "citrolabs/ego-lite",
+    "no root package-lock.json"
+   ],
+   [
+    "requarks/wiki",
+    "no root package-lock.json"
+   ],
+   [
+    "nrwl/nx",
+    "over size limit"
+   ],
+   [
+    "pmndrs/react-spring",
+    "no root package-lock.json"
+   ],
+   [
+    "viatsko/awesome-vscode",
+    "no root package-lock.json"
+   ],
+   [
+    "slymnoyann/hey.xyz",
+    "no root package-lock.json"
+   ],
+   [
+    "koodo-reader/koodo-reader",
+    "no root package-lock.json"
+   ],
+   [
+    "fanmingming/live",
+    "over size limit"
+   ],
+   [
+    "GitbookIO/gitbook",
+    "no root package-lock.json"
+   ],
+   [
+    "fingerprintjs/fingerprintjs",
+    "no root package-lock.json"
+   ],
+   [
+    "postcss/postcss",
+    "no root package-lock.json"
+   ],
+   [
+    "immerjs/immer",
+    "no root package-lock.json"
+   ],
+   [
+    "getredash/redash",
+    "named by an earlier study"
+   ],
+   [
+    "HumanSignal/label-studio",
+    "named by an earlier study"
+   ],
+   [
+    "TanStack/table",
+    "no root package-lock.json"
+   ],
+   [
+    "vercel/ai",
+    "no root package-lock.json"
+   ],
+   [
+    "voideditor/void",
+    "no root package-lock.json"
+   ],
+   [
+    "onlook-dev/onlook",
+    "no root package-lock.json"
+   ],
+   [
+    "vernesong/OpenClash",
+    "over size limit"
+   ],
+   [
+    "Budibase/budibase",
+    "no root package-lock.json"
+   ],
+   [
+    "Kilo-Org/kilocode",
+    "no root package-lock.json"
+   ],
+   [
+    "nextauthjs/next-auth",
+    "no root package-lock.json"
+   ],
+   [
+    "JedWatson/react-select",
+    "no root package-lock.json"
+   ],
+   [
+    "recharts/recharts",
+    "over size limit"
+   ],
+   [
+    "element-plus/element-plus",
+    "over size limit"
+   ],
+   [
+    "wg-easy/wg-easy",
+    "no root package-lock.json"
+   ],
+   [
+    "eslint/eslint",
+    "no root package-lock.json"
+   ],
+   [
+    "readest/readest",
+    "no root package-lock.json"
+   ],
+   [
+    "mihomo-party-org/clash-party",
+    "no root package-lock.json"
+   ],
+   [
+    "cursor/plugins",
+    "no root package-lock.json"
+   ],
+   [
+    "Molunerfinn/PicGo",
+    "no root package-lock.json"
+   ],
+   [
+    "Asabeneh/30-Days-Of-React",
+    "no root package-lock.json"
+   ],
+   [
+    "Automattic/mongoose",
+    "no root package-lock.json"
+   ],
+   [
+    "nilbuild/driver.js",
+    "no root package-lock.json"
+   ],
+   [
+    "OI-wiki/OI-wiki",
+    "no root package-lock.json"
+   ],
+   [
+    "quasarframework/quasar",
+    "no root package-lock.json"
+   ],
+   [
+    "philc/vimium",
+    "no root package-lock.json"
+   ],
+   [
+    "ai/nanoid",
+    "no root package-lock.json"
+   ],
+   [
+    "ajaxorg/ace",
+    "no root package-lock.json"
+   ],
+   [
+    "bvaughn/react-virtualized",
+    "no root package-lock.json"
+   ],
+   [
+    "marmelab/react-admin",
+    "no root package-lock.json"
+   ],
+   [
+    "angular/angular-cli",
+    "no root package-lock.json"
+   ],
+   [
+    "dnshe/DNSHE-FreeDomains",
+    "no root package-lock.json"
+   ],
+   [
+    "pascalorg/editor",
+    "no root package-lock.json"
+   ],
+   [
+    "discordjs/discord.js",
+    "no root package-lock.json"
+   ],
+   [
+    "apify/crawlee",
+    "no root package-lock.json"
+   ],
+   [
+    "BabylonJS/Babylon.js",
+    "over size limit"
+   ],
+   [
+    "lucide-icons/lucide",
+    "no root package-lock.json"
+   ],
+   [
+    "EveryInc/compound-engineering-plugin",
+    "no root package-lock.json"
+   ],
+   [
+    "GrapesJS/grapesjs",
+    "no root package-lock.json"
+   ],
+   [
+    "anomalyco/sst",
+    "no root package-lock.json"
+   ],
+   [
+    "bendlang/bend",
+    "no root package-lock.json"
+   ],
+   [
+    "browserbase/stagehand",
+    "no root package-lock.json"
+   ],
+   [
+    "activepieces/activepieces",
+    "named by an earlier study"
+   ],
+   [
+    "agentsmd/agents.md",
+    "no root package-lock.json"
+   ],
+   [
+    "spicetify/cli",
+    "no root package-lock.json"
+   ],
+   [
+    "toon-format/toon",
+    "no root package-lock.json"
+   ],
+   [
+    "deepseek-ai/dsh-superagent-prototype",
+    "no root package-lock.json"
+   ],
+   [
+    "responsively-org/responsively-app",
+    "no root package-lock.json"
+   ],
+   [
+    "homebridge/homebridge",
+    "named by an earlier study"
+   ],
+   [
+    "thesysdev/openui",
+    "no root package-lock.json"
+   ],
+   [
+    "nocobase/nocobase",
+    "no root package-lock.json"
+   ],
+   [
+    "dubinc/dub.link",
+    "no root package-lock.json"
+   ],
+   [
+    "HBAI-Ltd/Toonflow-app",
+    "no root package-lock.json"
+   ],
+   [
+    "twobirdsfly/Hentai-Park",
+    "no root package-lock.json"
+   ],
+   [
+    "nextai-translator/nextai-translator",
+    "no root package-lock.json"
+   ],
+   [
+    "angular/components",
+    "no root package-lock.json"
+   ],
+   [
+    "different-ai/openwork",
+    "no root package-lock.json"
+   ],
+   [
+    "timqian/chinese-independent-blogs",
+    "no root package-lock.json"
+   ],
+   [
+    "processing/p5.js",
+    "named by an earlier study"
+   ],
+   [
+    "react-navigation/react-navigation",
+    "no root package-lock.json"
+   ],
+   [
+    "youzan/vant",
+    "no root package-lock.json"
+   ],
+   [
+    "MagicMirrorOrg/MagicMirror",
+    "named by an earlier study"
+   ],
+   [
+    "RealKai42/qwerty-learner",
+    "no root package-lock.json"
+   ],
+   [
+    "hammerjs/hammer.js",
+    "no root package-lock.json"
+   ],
+   [
+    "coleam00/Archon",
+    "no root package-lock.json"
+   ],
+   [
+    "meta/lexical",
+    "no root package-lock.json"
+   ],
+   [
+    "node-red/node-red",
+    "named by an earlier study"
+   ],
+   [
+    "beekeeper-studio/beekeeper-studio",
+    "no root package-lock.json"
+   ],
+   [
+    "ag-ui-protocol/ag-ui",
+    "no root package-lock.json"
+   ],
+   [
+    "xifangczy/cat-catch",
+    "no root package-lock.json"
+   ],
+   [
+    "copy/v86",
+    "no root package-lock.json"
+   ],
+   [
+    "claude-code-best/claude-code",
+    "no root package-lock.json"
+   ],
+   [
+    "kriasoft/react-starter-kit",
+    "no root package-lock.json"
+   ],
+   [
+    "validatorjs/validator.js",
+    "no root package-lock.json"
+   ],
+   [
+    "be5invis/Iosevka",
+    "over size limit"
+   ],
+   [
+    "shimohq/chinese-programmer-wrong-pronunciation",
+    "no root package-lock.json"
+   ],
+   [
+    "chalk/chalk",
+    "no root package-lock.json"
+   ],
+   [
+    "tabler/tabler-icons",
+    "over size limit"
+   ],
+   [
+    "svg/svgo",
+    "no root package-lock.json"
+   ],
+   [
+    "websockets/ws",
+    "no root package-lock.json"
+   ],
+   [
+    "emberjs/ember.js",
+    "no root package-lock.json"
+   ],
+   [
+    "jlmakes/scrollreveal",
+    "no root package-lock.json"
+   ],
+   [
+    "redux-saga/redux-saga",
+    "no root package-lock.json"
+   ],
+   [
+    "postcss/autoprefixer",
+    "no root package-lock.json"
+   ],
+   [
+    "EastWorld/wechat-app-mall",
+    "no root package-lock.json"
+   ],
+   [
+    "ruanyf/es6tutorial",
+    "no root package-lock.json"
+   ],
+   [
+    "wekan/wekan",
+    "named by an earlier study"
+   ],
+   [
+    "hapijs/joi",
+    "no root package-lock.json"
+   ],
+   [
+    "sveltejs/kit",
+    "no root package-lock.json"
+   ],
+   [
+    "avajs/ava",
+    "no root package-lock.json"
+   ],
+   [
+    "knex/knex",
+    "no root package-lock.json"
+   ],
+   [
+    "whyour/qinglong",
+    "no root package-lock.json"
+   ],
+   [
+    "dailydotdev/daily",
+    "no root package-lock.json"
+   ],
+   [
+    "basecamp/trix",
+    "no root package-lock.json"
+   ],
+   [
+    "testing-library/react-testing-library",
+    "no root package-lock.json"
+   ],
+   [
+    "ersinkoc/phonebox",
+    "no root package-lock.json"
+   ],
+   [
+    "decaporg/decap-cms",
+    "no root package-lock.json"
+   ],
+   [
+    "laoma528/awesome-zhuiju-free",
+    "no root package-lock.json"
+   ],
+   [
+    "browsh-org/browsh",
+    "no root package-lock.json"
+   ],
+   [
+    "liabru/matter-js",
+    "no root package-lock.json"
+   ],
+   [
+    "hemanth/functional-programming-jargon",
+    "no root package-lock.json"
+   ],
+   [
+    "handlebars-lang/handlebars.js",
+    "no root package-lock.json"
+   ],
+   [
+    "youzan/vant-weapp",
+    "no root package-lock.json"
+   ],
+   [
+    "overleaf/overleaf",
+    "no root package-lock.json"
+   ],
+   [
+    "plotly/plotly.js",
+    "over size limit"
+   ],
+   [
+    "enyo/dropzone",
+    "no root package-lock.json"
+   ],
+   [
+    "pinojs/pino",
+    "no root package-lock.json"
+   ],
+   [
+    "JoeanAmier/TikTokDownloader",
+    "no root package-lock.json"
+   ],
+   [
+    "mjmlio/mjml",
+    "no root package-lock.json"
+   ],
+   [
+    "auth0/node-jsonwebtoken",
+    "no root package-lock.json"
+   ],
+   [
+    "ffmpegwasm/ffmpeg.wasm",
+    "no root package-lock.json"
+   ],
+   [
+    "sweetalert2/sweetalert2",
+    "no root package-lock.json"
+   ],
+   [
+    "emotion-js/emotion",
+    "no root package-lock.json"
+   ],
+   [
+    "commitizen/cz-cli",
+    "no root package-lock.json"
+   ],
+   [
+    "maillab/cloud-mail",
+    "no root package-lock.json"
+   ],
+   [
+    "ConardLi/garden-skills",
+    "no root package-lock.json"
+   ],
+   [
+    "yonggekkk/Cloudflare-vless-trojan",
+    "no root package-lock.json"
+   ],
+   [
+    "DIYgod/DPlayer",
+    "no root package-lock.json"
+   ],
+   [
+    "huggingface/transformers.js",
+    "no root package-lock.json"
+   ],
+   [
+    "infernojs/inferno",
+    "no root package-lock.json"
+   ],
+   [
+    "zotero/zotero",
+    "named by an earlier study"
+   ],
+   [
+    "OptimalBits/bull",
+    "no root package-lock.json"
+   ],
+   [
+    "CesiumGS/cesium",
+    "over size limit"
+   ],
+   [
+    "remarkjs/react-markdown",
+    "no root package-lock.json"
+   ],
+   [
+    "mnfst/awesome-free-llm-apis",
+    "no root package-lock.json"
+   ],
+   [
+    "jasmine/jasmine",
+    "no root package-lock.json"
+   ],
+   [
+    "kleampa/not-paid",
+    "no root package-lock.json"
+   ],
+   [
+    "Fei-Away/Codex-Dream-Skin",
+    "no root package-lock.json"
+   ],
+   [
+    "NodeBB/NodeBB",
+    "no root package-lock.json"
+   ],
+   [
+    "apexcharts/apexcharts.js",
+    "no root package-lock.json"
+   ],
+   [
+    "frappe/charts",
+    "no root package-lock.json"
+   ],
+   [
+    "hapijs/hapi",
+    "no root package-lock.json"
+   ],
+   [
+    "browserify/browserify",
+    "no root package-lock.json"
+   ],
+   [
+    "webrtc/samples",
+    "no root package-lock.json"
+   ],
+   [
+    "marko-js/marko",
+    "no root package-lock.json"
+   ],
+   [
+    "HabitRPG/habitica",
+    "over size limit"
+   ],
+   [
+    "novnc/noVNC",
+    "no root package-lock.json"
+   ],
+   [
+    "mozilla-firefox/firefox",
+    "over size limit"
+   ],
+   [
+    "m3y54m/Embedded-Engineering-Roadmap",
+    "no root package-lock.json"
+   ],
+   [
+    "qist/tvbox",
+    "over size limit"
+   ],
+   [
+    "rabbitmq/rabbitmq-server",
+    "no root package-lock.json"
+   ],
+   [
+    "adobe-webplatform/Snap.svg",
+    "no root package-lock.json"
+   ],
+   [
+    "fishjar/kiss-translator",
+    "no root package-lock.json"
+   ],
+   [
+    "shipshapecode/shepherd",
+    "no root package-lock.json"
+   ],
+   [
+    "pdone/lx-music-source",
+    "no root package-lock.json"
+   ],
+   [
+    "JoeanAmier/XHS-Downloader",
+    "no root package-lock.json"
+   ],
+   [
+    "codesandbox/codesandbox-client",
+    "no root package-lock.json"
+   ],
+   [
+    "mholt/PapaParse",
+    "no root package-lock.json"
+   ],
+   [
+    "projectdiscovery/nuclei-templates",
+    "no root package-lock.json"
+   ],
+   [
+    "browserslist/browserslist",
+    "no root package-lock.json"
+   ],
+   [
+    "fmhy/edit",
+    "no root package-lock.json"
+   ],
+   [
+    "graphql/dataloader",
+    "no root package-lock.json"
+   ]
+  ]
+ }
+}
