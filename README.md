@@ -23,12 +23,14 @@ pipx install "git+https://github.com/Shyboy0499/precondition-library#subdirector
 lockmerge install        # in your repository; lock-file conflicts now merge themselves when safe
 ```
 
-We replayed it on 895 real conflicts from 68 projects. It merged 17% of npm conflicts and 36%
-of Composer ones (once `composer.json` was merged). Every merge it made passed npm's or
-Composer's lock-file consistency rules, checked offline, except where the maintainer's own
-committed file failed them too. It declined the rest, mostly
+We replayed it on 895 real conflicts from 68 projects, then on 590 held-out conflicts from 103
+projects none of the studies used. On the held-out set it merged 18% of npm conflicts and 40% of
+Composer ones (once `composer.json` was merged). Every merge it made passed npm's or Composer's
+lock-file consistency rules, checked offline, except where the maintainer's own committed file
+failed them too, and two held-out merges made during `git merge`. It declined the rest, mostly
 cases where both branches moved the same package to different versions
-([measurements](results/lockmerge-2026-11-25/README.md)).
+([development](results/lockmerge-2026-11-25/README.md),
+[held-out](results/lockmerge-heldout-2026-12-25/README.md)).
 
 **Dataset.** [`datasets/lockfile-conflicts/`](datasets/lockfile-conflicts/README.md) holds 1,559
 real lock-file merge conflicts from 109 open-source repositories, across npm, Composer, Yarn,
