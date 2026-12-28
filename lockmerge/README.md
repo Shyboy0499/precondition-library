@@ -104,30 +104,42 @@ are opt-in.
 
 ## How well it works
 
-We replayed **895 real lock-file conflicts** from 68 open-source repositories. Each was graded
-against what the project's maintainer actually committed
-([measurements](https://github.com/Shyboy0499/precondition-library/blob/main/results/lockmerge-2026-11-25/README.md)).
+We replayed real lock-file conflicts from open-source repositories and graded each against what
+the project's maintainer actually committed. The **development set** is 895 conflicts from 68
+repositories, which were also used to refine lockmerge's rules
+([measurements](https://github.com/Shyboy0499/precondition-library/blob/main/results/lockmerge-2026-11-25/README.md)). The **held-out set** is 590 conflicts from
+103 repositories that none of the studies used, with the same grading and bounds registered
+before any was mined
+([measurements](https://github.com/Shyboy0499/precondition-library/blob/main/results/lockmerge-heldout-2026-12-25/README.md)).
 
 | | merged automatically | valid for the merged manifest | same packages as the maintainer |
 | --- | --- | --- | --- |
-| `package-lock.json`, during `git merge` | 63 of 374 (17%) | 60 of 63 | 45 of 63 |
-| `composer.lock`, during `git merge` | 15 of 521 (3%) | 14 of 15 | 12 of 15 |
-| `composer.lock`, with `lockmerge resolve` | 175 of 521 (34%) | 175 of 175 | 133 of 175 |
+| `package-lock.json`, during `git merge`, development | 63 of 374 (17%) | 60 of 63 | 45 of 63 |
+| `package-lock.json`, during `git merge`, held-out | 50 of 284 (18%) | 49 of 50 | 31 of 50 |
+| `composer.lock`, during `git merge`, development | 15 of 521 (3%) | 14 of 15 | 12 of 15 |
+| `composer.lock`, during `git merge`, held-out | 5 of 299 (2%) | 3 of 5 | 3 of 5 |
+| `composer.lock`, with `lockmerge resolve`, development | 175 of 521 (34%) | 175 of 175 | 133 of 175 |
+| `composer.lock`, with `lockmerge resolve`, held-out | 120 of 299 (40%) | 120 of 120 | 106 of 120 |
 
-- **When it merges, the result is valid.** "Valid" means it passes npm's (`npm ci`'s) or
-  Composer's lock-file consistency rules for the merged manifest, checked offline. Every merge
-  that failed came from a conflict whose maintainer had committed an invalid file too. The
-  `resolve` row is after the fix of 2026-12-26
-  ([measurements](https://github.com/Shyboy0499/precondition-library/blob/main/results/lockmerge-resolve-fix-2026-12-26/README.md)); before it, 187
-  merged and 175 were valid.
-- **When it differs from the maintainer, it's because it kept both sides' changes.** The
-  maintainer either dropped one side's change or re-ran the package manager and picked up newer
-  versions.
+- **When it merges, the result is almost always valid.** "Valid" means it passes npm's (`npm
+  ci`'s) or Composer's lock-file consistency rules for the merged manifest, checked offline. On
+  the development set, every merge that failed came from a conflict whose maintainer had
+  committed an invalid file too. On the held-out set that held with two exceptions, both during
+  `git merge`: an npm merge where the maintainer edited `package.json` in the merge commit
+  itself, which a merge driver cannot see, and a Composer merge where one branch removed a
+  package that the merged `composer.json` still requires. `lockmerge resolve`, which reads the
+  merged `composer.json`, declines the second.
+- **The `resolve` rows are after the fix of 2026-12-26**
+  ([measurements](https://github.com/Shyboy0499/precondition-library/blob/main/results/lockmerge-resolve-fix-2026-12-26/README.md)). Before it, 187 development
+  conflicts merged and 175 were valid; on the held-out set, 123 merged and 120 were valid.
+- **On the development set, when it differed from the maintainer, it was because it kept both
+  sides' changes.** The maintainer either dropped one side's change or re-ran the package
+  manager and picked up newer versions.
 - **It merges a minority of conflicts.** Most real conflicts move the same package two ways, and
   for those it tells you which packages, instead of guessing.
 
-**Caveat:** these figures come from the same conflicts the rules were refined on. A test on
-repositories it hasn't seen is the next step.
+**Caveat:** the `resolve` fix was made after both sets had been seen, so neither tests it. A set
+from repositories neither used would.
 
 ## How it differs from the alternatives
 
