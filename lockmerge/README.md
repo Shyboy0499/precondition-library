@@ -121,6 +121,10 @@ before any was mined
 | `composer.lock`, with `lockmerge resolve`, development | 175 of 521 (34%) | 175 of 175 | 133 of 175 |
 | `composer.lock`, with `lockmerge resolve`, held-out | 120 of 299 (40%) | 120 of 120 | 106 of 120 |
 
+The held-out set also has 7 `npm-shrinkwrap.json` conflicts, which the development set had none of:
+lockmerge merged 2, and the 1 invalid merge came from a conflict whose maintainer's file was
+invalid too.
+
 - **When it merges, the result is almost always valid.** "Valid" means it passes npm's (`npm
   ci`'s) or Composer's lock-file consistency rules for the merged manifest, checked offline. On
   the development set, every merge that failed came from a conflict whose maintainer had
