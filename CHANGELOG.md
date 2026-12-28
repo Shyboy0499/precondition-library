@@ -12,6 +12,11 @@ measured result, at pair level; everything before it is design and apparatus. Se
 
 ### Fixed
 
+- **lockmerge's README reports the held-out test** (#390) beside the development set, and no
+  longer calls it the next step. It names the two held-out merges that were invalid where the
+  maintainer's file was valid, both during `git merge`. The top-level README now gives the
+  held-out rates (18% of npm conflicts, 40% of Composer ones with `resolve`) in place of the
+  development set's 17% and its pre-fix 36%.
 - **`lockmerge resolve` no longer writes a `composer.lock` that misses the merged
   `composer.json`'s own requirements.** It used to let one through when one side's lock already
   broke it. On the development set it now merges 175 of 521 Composer conflicts, all valid
