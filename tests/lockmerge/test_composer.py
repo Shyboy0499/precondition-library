@@ -107,6 +107,18 @@ def test_one_package_locked_at_two_versions_is_refused() -> None:
     assert outcome.reasons == ["psr/log: base 3.0.0, ours 3.0.1, theirs 3.0.2"]
 
 
+def test_one_package_locked_in_both_sections_is_refused() -> None:
+    # Found in review: x/x in `packages` on one side and in `packages-dev` on the other merged
+    # into a lock that Composer refuses ("only one of these can be installed").
+    base = _lock(PROJECT, BASE_PACKAGES)
+    ours, theirs = copy.deepcopy(base), copy.deepcopy(base)
+    ours["packages"].append(_package("x/x", "1.0.0"))
+    theirs["packages-dev"].append(_package("x/x", "2.0.0"))
+    outcome = lockmerge.merge("composer.lock", _text(base), _text(ours), _text(theirs))
+    assert isinstance(outcome, Declined) and outcome.diverged
+    assert outcome.reasons == ["x/x: locked in both packages and packages-dev"]
+
+
 def test_a_merge_that_breaks_a_requirement_is_refused() -> None:
     base = _lock(PROJECT, BASE_PACKAGES)
     ours, theirs = copy.deepcopy(base), copy.deepcopy(base)
