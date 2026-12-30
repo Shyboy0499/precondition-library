@@ -90,6 +90,10 @@ lockmerge check base.json ours.json theirs.json --name package-lock.json
    `composer.json`, then run `lockmerge resolve`, which reads it and computes the hash exactly
    as Composer does.
 
+Rules 2 and 3 are not checked yet for npm lockfile format 1 (npm 6 and earlier), which
+has no `packages` section to check them against. For those files lockmerge applies rules
+1 and 4 only.
+
 A package recorded two ways at **the same version** is not a conflict. Examples: different
 `dev`/`optional` flags, a sha1 versus a sha512 hash, or extra fields a newer npm writes.
 `lockmerge` keeps every field and the stronger hash. It marks a package dev-only or optional only
