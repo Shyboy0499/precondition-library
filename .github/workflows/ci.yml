@@ -93,10 +93,15 @@ jobs:
   # containment check is path-separator sensitive (issue #10), so Windows is where a
   # containment bug would first show.
   #
+  # It also runs lockmerge's tests (#385): lockmerge is the one tool people install, and its
+  # driver, `resolve` and the npm, Composer and Cargo cross-checks had never run on Windows.
+  # Those cross-checks skip where their tool is missing, so the step fails if any of them
+  # skipped: a green tick here means they ran.
+  #
   # What this does NOT cover, so nobody reads a green tick as more than it is: the other
-  # ~40 test modules, the full-suite runtime, and anything outside the sandbox path --
-  # notably the CLI, packaging and long-path behaviour. Those remain unverified on
-  # Windows.
+  # ~40 test modules, the full-suite runtime, and anything outside the sandbox path and
+  # lockmerge -- notably the research CLI, packaging and long-path behaviour. Those remain
+  # unverified on Windows.
   windows:
     runs-on: windows-latest
     steps:
@@ -123,3 +128,24 @@ jobs:
           tests/runtime/test_read_only_probes.py
           tests/runtime/test_process_confinement.py
           tests/core/test_argv_templates.py
+
+      - name: Set up Node.js (npm's own checks in lockmerge's tests)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up PHP (Composer's content-hash check in lockmerge's tests)
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+          tools: none
+
+      - name: lockmerge tests, none of the cross-checks skipped
+        shell: bash
+        run: |
+          uv run pytest -q -rs tests/lockmerge | tee lockmerge-pytest.log
+          if grep -E '^SKIPPED .*#385' lockmerge-pytest.log; then
+            echo "::error::a lockmerge cross-check skipped: its tool is missing on this runner"
+            exit 1
+          fi
