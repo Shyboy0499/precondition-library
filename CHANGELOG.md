@@ -10,6 +10,11 @@ measured result, at pair level; everything before it is design and apparatus. Se
 
 ## Unreleased
 
+### Changed
+
+- **Both READMEs install lockmerge from PyPI** (`pipx install lockmerge`), ahead of the first
+  release; lockmerge's README keeps the git URL for installing `main`.
+
 ### Fixed
 
 - **lockmerge no longer keeps a `dev` or `optional` mark the merged tree contradicts.** When
