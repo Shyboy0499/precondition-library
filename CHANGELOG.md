@@ -46,6 +46,16 @@ measured result, at pair level; everything before it is design and apparatus. Se
 - **lockmerge reports non-ASCII paths in UTF-8 when its output is piped**, as it is under
   git. On Windows, Python wrote them in the ANSI code page, so `resolved 前端/package-lock.json`
   came out as `resolved \u524d\u7aef/package-lock.json`. Found by the first Windows CI run.
+- **lockmerge checks npm lockfile format 1 for broken dependencies**, through its nested
+  `dependencies` tree, as it already did for formats 2 and 3 through `packages`. A merge that
+  format 3 declined went through on format 1. Format 1 records nothing about the project
+  itself, so the project's own requirements are still not checked there.
+- **lockmerge keeps a lock file's CRLF line endings.** The driver and `check` read files with
+  universal newlines, so a lock file committed with CRLF came back LF and every line changed.
+- **lockmerge declines one package version recorded with two different hashes** of the same
+  algorithm (npm's `integrity`, Composer's `dist.shasum`). It used to keep ours' silently.
+- **Composer hyphen ranges read as Composer reads them.** `1.0 - 2.0` means `>=1.0 <2.1`, not
+  `<=2.0`, so lockmerge no longer refuses a merge over a version such as 2.0.5.
 - **lockmerge's README reports the held-out test** (#390) beside the development set, and no
   longer calls it the next step. It names the two held-out merges that were invalid where the
   maintainer's file was valid, both during `git merge`. The top-level README now gives the
