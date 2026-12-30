@@ -50,6 +50,12 @@ def _report(path: str, outcome: Declined) -> None:
         print(f"  - ... and {len(outcome.reasons) - 20} more", file=sys.stderr)
     if Path(path).name == "composer.lock":
         print("  Resolve composer.json, then `composer update --lock`.", file=sys.stderr)
+    elif Path(path).name == "Cargo.lock":
+        print(
+            "  Resolve Cargo.toml, keep either side's Cargo.lock, then let cargo update it "
+            "(`cargo update --workspace`).",
+            file=sys.stderr,
+        )
     else:
         print("  Resolve package.json, then `npm install` to regenerate it.", file=sys.stderr)
 
@@ -175,10 +181,12 @@ def _changed_names(base: str, theirs: str) -> list[str]:
 
 def regenerate(path: str, stages: list[str], top: Path) -> bool:
     """Ours' lock file, brought in line with the merged manifest by the package manager itself,
-    as npm and Composer document for conflicts a merge cannot settle. Needs the merged
+    as npm and Composer document for conflicts a merge cannot settle, and as cargo does on its
+    next build. Needs the merged
     manifest in the working tree and the package manager on PATH; reaches its registry."""
     lock = top / path
-    manifest = lock.with_name("composer.json" if lock.name == "composer.lock" else "package.json")
+    manifests = {"composer.lock": "composer.json", "Cargo.lock": "Cargo.toml"}
+    manifest = lock.with_name(manifests.get(lock.name, "package.json"))
     try:
         text = manifest.read_text(encoding="utf-8")
     except OSError:
@@ -202,6 +210,10 @@ def regenerate(path: str, stages: list[str], top: Path) -> bool:
             return False
         command = ["composer", "update", *names, "--no-install", "--no-scripts", "--no-plugins"]
         command.append("--no-interaction")
+    elif lock.name == "Cargo.lock":
+        # Keeps every version ours locked that the merged Cargo.toml still allows, and resolves
+        # only what is new or no longer fits.
+        command = ["cargo", "update", "--workspace"]
     else:
         command = ["npm", "install", "--package-lock-only", "--ignore-scripts", "--no-audit"]
         command.append("--no-fund")
@@ -322,7 +334,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_resolve.add_argument(
         "--regenerate",
         action="store_true",
-        help="when a file cannot be merged safely, start from ours and let npm or Composer "
+        help="when a file cannot be merged safely, start from ours and let npm, Composer or cargo "
         "bring it in line with the merged manifest (needs the registry)",
     )
 

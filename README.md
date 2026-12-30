@@ -15,8 +15,8 @@
 ## Use it: lockmerge
 
 **[`lockmerge`](lockmerge/README.md)** is the practical tool this research produced. It is a git
-merge driver that resolves `package-lock.json` and `composer.lock` conflicts package by package,
-and refuses, naming the packages, whenever a merge would not be safe.
+merge driver that resolves `package-lock.json`, `composer.lock` and `Cargo.lock` conflicts
+package by package, and refuses, naming the packages, whenever a merge would not be safe.
 
 ```bash
 pipx install lockmerge
