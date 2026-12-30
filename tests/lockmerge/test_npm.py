@@ -161,6 +161,101 @@ def test_unreadable_input_is_refused_not_guessed() -> None:
     assert isinstance(outcome, Declined) and "not JSON" in outcome.reasons[0]
 
 
+def _flag_tree() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+    """npm 10's own lock files for: base requires is-odd; ours moves is-odd to devDependencies
+    (npm marks it and what it needs `dev`); theirs adds is-even, which needs is-odd."""
+
+    def lock(root: dict[str, Any], packages: dict[str, dict[str, Any]]) -> dict[str, Any]:
+        return {
+            "name": "app",
+            "version": "1.0.0",
+            "lockfileVersion": 3,
+            "requires": True,
+            "packages": {"": {"name": "app", "version": "1.0.0", **root}, **packages},
+        }
+
+    def tree(dev: bool) -> dict[str, dict[str, Any]]:
+        flag = {"dev": True} if dev else {}
+        return {
+            "node_modules/is-number": {
+                "version": "3.0.0",
+                "dependencies": {"kind-of": "^3.0.2"},
+                **flag,
+            },
+            "node_modules/is-odd": {
+                "version": "0.1.2",
+                "dependencies": {"is-number": "^3.0.0"},
+                **flag,
+            },
+            "node_modules/kind-of": {"version": "3.2.2", **flag},
+            "node_modules/left-pad": {"version": "1.3.0"},
+        }
+
+    base = lock({"dependencies": {"is-odd": "0.1.2", "left-pad": "1.3.0"}}, tree(dev=False))
+    ours = lock(
+        {"dependencies": {"left-pad": "1.3.0"}, "devDependencies": {"is-odd": "0.1.2"}},
+        tree(dev=True),
+    )
+    theirs = lock(
+        {"dependencies": {"is-even": "1.0.0", "is-odd": "0.1.2", "left-pad": "1.3.0"}},
+        {
+            "node_modules/is-even": {"version": "1.0.0", "dependencies": {"is-odd": "^0.1.2"}},
+            **tree(dev=False),
+        },
+    )
+    theirs["packages"] = {
+        "": theirs["packages"][""],
+        **dict(sorted(list(theirs["packages"].items())[1:])),
+    }
+    return base, ours, theirs
+
+
+def test_a_package_production_needs_never_keeps_a_dev_mark() -> None:
+    # Found in review: the merged lock kept is-odd (and what it needs) `dev`, so
+    # `npm ci --omit=dev` left out a package the production dependency is-even needs.
+    outcome = _merge(*_flag_tree())
+    assert isinstance(outcome, Merged), outcome
+    packages = json.loads(outcome.text)["packages"]
+    assert packages[""]["dependencies"] == {"is-even": "1.0.0", "left-pad": "1.3.0"}
+    assert packages[""]["devDependencies"] == {"is-odd": "0.1.2"}
+    marked = [k for k, v in packages.items() if v.get("dev") or v.get("devOptional")]
+    assert marked == []
+
+
+def test_a_dev_mark_the_merged_tree_agrees_with_is_kept() -> None:
+    base, ours, _ = _flag_tree()
+    theirs = copy.deepcopy(base)
+    _add(theirs, "zod", "3.22.0", "^3.22.0")
+    outcome = _merge(base, ours, theirs)
+    assert isinstance(outcome, Merged)
+    packages = json.loads(outcome.text)["packages"]
+    assert packages["node_modules/is-odd"]["dev"] is True
+    assert packages["node_modules/kind-of"]["dev"] is True
+
+
+def test_a_required_package_never_keeps_an_optional_mark() -> None:
+    base = copy.deepcopy(BASE)
+    _add(base, "bindings", "1.5.0", "^1.5.0", dependencies={"nan": "^2.0.0"})
+    base["packages"]["node_modules/nan"] = {"version": "2.20.0"}
+    # ours drops bindings and adds chokidar, whose optional fsevents needs nan: npm marks nan
+    # optional. theirs adds ref-napi, which requires nan as it stands.
+    ours, theirs = copy.deepcopy(base), copy.deepcopy(base)
+    del ours["packages"]["node_modules/bindings"], ours["packages"][""]["dependencies"]["bindings"]
+    _add(ours, "chokidar", "3.6.0", "^3.6.0", optionalDependencies={"fsevents": "~2.3.2"})
+    ours["packages"]["node_modules/fsevents"] = {
+        "version": "2.3.3",
+        "optional": True,
+        "dependencies": {"nan": "^2.0.0"},
+    }
+    ours["packages"]["node_modules/nan"] = {"version": "2.20.0", "optional": True}
+    _add(theirs, "ref-napi", "3.0.3", "^3.0.3", dependencies={"nan": "^2.0.0"})
+    outcome = _merge(base, ours, theirs)
+    assert isinstance(outcome, Merged), outcome
+    packages = json.loads(outcome.text)["packages"]
+    assert "optional" not in packages["node_modules/nan"]
+    assert packages["node_modules/fsevents"]["optional"] is True
+
+
 @pytest.mark.skipif(shutil.which("npm") is None, reason="npm is not installed (#385)")
 def test_npm_accepts_the_merged_lock_file(tmp_path: Path) -> None:
     """`npm ls --package-lock-only` reads package.json and the lock file without installing or

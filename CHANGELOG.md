@@ -12,6 +12,18 @@ measured result, at pair level; everything before it is design and apparatus. Se
 
 ### Fixed
 
+- **lockmerge no longer keeps a `dev` or `optional` mark the merged tree contradicts.** When
+  one branch moved a package to `devDependencies` and the other added a production package
+  that needs it, the merged lock kept the package marked `dev`, so `npm ci --omit=dev` left it
+  out. Marks a package's place in the merged tree rules out are now removed, as npm would.
+- **The merge driver falls back to git's own merge when it cannot run.** With the interpreter
+  `lockmerge install` recorded gone, or on an error lockmerge did not expect, git reported a
+  conflict but left ours' file unchanged, without conflict markers. Run `lockmerge install`
+  again to get the new driver command.
+- **lockmerge declines a `composer.lock` that would lock one package in both `packages` and
+  `packages-dev`**, which Composer refuses.
+- **`lockmerge resolve` finds lock files under folders with non-ASCII or special characters**,
+  which git quotes in `ls-files` unless asked for `-z`.
 - **lockmerge's README reports the held-out test** (#390) beside the development set, and no
   longer calls it the next step. It names the two held-out merges that were invalid where the
   maintainer's file was valid, both during `git merge`. The top-level README now gives the

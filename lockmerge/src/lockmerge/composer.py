@@ -208,6 +208,17 @@ def merge(base: str, ours: str, theirs: str, *, composer_json: str | None = None
         hashed, _ = merge_value(b.get("content-hash"), o.get("content-hash"), t.get("content-hash"))
         if hashed != expected:
             merged["content-hash"] = expected
+    both = sorted(
+        set(map(str.lower, merged.get("packages") or {}))
+        & set(map(str.lower, merged.get("packages-dev") or {}))
+    )
+    if both:
+        # One side added it to `packages`, the other to `packages-dev` (or moved it): Composer
+        # refuses a lock that installs one package twice.
+        return Declined(
+            [f"{name}: locked in both packages and packages-dev" for name in both],
+            diverged=True,
+        )
     for section in SECTIONS:
         if isinstance(merged.get(section), dict):
             merged[section] = list(merged[section].values())

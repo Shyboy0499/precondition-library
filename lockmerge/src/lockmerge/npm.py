@@ -142,6 +142,96 @@ def broken_requirements(lock: dict[str, Any]) -> set[str]:
     return broken
 
 
+def _reachable(
+    packages: dict[str, Any], fields: tuple[str, ...], edges: tuple[str, ...]
+) -> set[str]:
+    """Every location npm installs from the project (and its workspaces) through `fields` of
+    the project, then `edges` of each package, by npm's own lookup."""
+    roots = [loc for loc, entry in packages.items() if "node_modules/" not in f"/{loc}"]
+    todo: list[tuple[str, str]] = [
+        (root, name)
+        for root in roots
+        if isinstance(packages.get(root), dict)
+        for field in fields
+        for name in (packages[root].get(field) or {})
+    ]
+    seen: set[str] = set()
+    while todo:
+        location, name = todo.pop()
+        at: str | None = location
+        found = None
+        while at is not None:
+            candidate = f"{at}/node_modules/{name}" if at else f"node_modules/{name}"
+            if candidate in packages:
+                found = candidate
+                break
+            at = _parent(at)
+        if found is None or found in seen:
+            continue
+        seen.add(found)
+        entry = packages[found]
+        if not isinstance(entry, dict):
+            continue
+        if entry.get("link") and isinstance(entry.get("resolved"), str):
+            found = entry["resolved"]
+            entry = packages.get(found)
+            if not isinstance(entry, dict):
+                continue
+            seen.add(found)
+        todo.extend((found, dep) for edge in edges for dep in (entry.get(edge) or {}))
+    return seen
+
+
+def _legacy_entry(lock: dict[str, Any], location: str) -> dict[str, Any] | None:
+    """Format 2's legacy copy of `packages[location]`, under the nested `dependencies`."""
+    if not location.startswith("node_modules/"):
+        return None
+    node: Any = lock
+    for name in location[len("node_modules/") :].split("/node_modules/"):
+        node = (node.get("dependencies") or {}).get(name) if isinstance(node, dict) else None
+        if not isinstance(node, dict):
+            return None
+    return node
+
+
+def fix_flags(lock: dict[str, Any]) -> list[str]:
+    """Take off the `dev`, `devOptional` and `optional` marks the merged tree contradicts.
+
+    Each side's marks are right for that side's tree, but a merge can join one side's marks to
+    the other side's packages: one branch moves a package to `devDependencies` (npm marks it
+    and its dependencies `dev`), the other adds a production package that needs it. Kept, the
+    mark makes `npm ci --omit=dev` leave out a package production needs. A package production
+    reaches is not `dev` or `devOptional`; a package reached through required dependencies is
+    not `optional`. Only marks are removed, so the merge installs more, never less. Returns the
+    locations changed."""
+    packages = lock.get("packages")
+    if not isinstance(packages, dict):
+        return []
+    production = _reachable(
+        packages,
+        ("dependencies", "optionalDependencies", "peerDependencies"),
+        ("dependencies", "optionalDependencies", "peerDependencies"),
+    )
+    required = _reachable(
+        packages, ("dependencies", "devDependencies"), ("dependencies", "peerDependencies")
+    )
+    changed: list[str] = []
+    for location, entry in packages.items():
+        if not isinstance(entry, dict) or not location:
+            continue
+        drop = [f for f in ("dev", "devOptional") if location in production and entry.get(f)]
+        if location in required and entry.get("optional"):
+            drop.append("optional")
+        if not drop:
+            continue
+        changed.append(location)
+        for target in (entry, _legacy_entry(lock, location)):
+            if target is not None:
+                for flag in drop:
+                    target.pop(flag, None)
+    return changed
+
+
 def _describe(divergence: Divergence) -> str:
     def version(value: Any) -> str:
         if value is MISSING:
@@ -192,6 +282,7 @@ def merge(base: str, ours: str, theirs: str) -> Outcome:
     )
     if divergences:
         return Declined([_describe(d) for d in divergences], diverged=True)
+    fix_flags(merged)
     broken = broken_requirements(merged)
     # A break inside the tree that one side already had is that side's, not the merge's. A break
     # at the project's own root is never passed on: the result would fail `npm ci`.

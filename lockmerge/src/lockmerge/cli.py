@@ -61,11 +61,21 @@ def _composer_json(lock_path: Path) -> str | None:
 # --- driver -------------------------------------------------------------------------------
 
 
+DECLINED = 3
+"""The driver's exit status when it left the file conflicted itself. Any other failure (exit 1
+from an exception Python could not report to us, 126 or 127 from a shell that cannot run the
+interpreter) leaves the file untouched, so the command `install` writes falls back to git's own
+merge then, instead of leaving one side's file looking resolved."""
+
+
 def driver(base: str, ours: str, theirs: str, path: str) -> int:
-    """Git's merge-driver protocol: merge into `ours` in place; 0 when clean, 1 when the file
-    is left with conflict markers, exactly as git's own merge would leave it."""
-    texts = [Path(p).read_text(encoding="utf-8") for p in (base, ours, theirs)]
-    outcome = merge(path, *texts)
+    """Git's merge-driver protocol: merge into `ours` in place; 0 when clean, non-zero when the
+    file is left with conflict markers, exactly as git's own merge would leave it."""
+    try:
+        texts = [Path(p).read_text(encoding="utf-8") for p in (base, ours, theirs)]
+        outcome = merge(path, *texts)
+    except Exception as error:  # noqa: BLE001 - any failure must still leave markers
+        outcome = Declined([f"lockmerge could not read the file ({type(error).__name__}: {error})"])
     if isinstance(outcome, Merged):
         Path(ours).write_text(outcome.text, encoding="utf-8", newline="")
         _say(f"merged {path}")
@@ -75,14 +85,23 @@ def driver(base: str, ours: str, theirs: str, path: str) -> int:
         check=False,
     )
     _report(path, outcome)
-    return 1
+    return DECLINED
 
 
 # --- install ------------------------------------------------------------------------------
 
 
 def _command() -> str:
-    return f"{shlex.quote(sys.executable)} -m lockmerge driver %O %A %B %P"
+    """The driver command git runs. If the interpreter it names is gone (a deleted virtualenv, a
+    cleaned `uvx` cache, an upgraded Python) or lockmerge fails before it can write markers, the
+    shell runs git's own merge, so the file is left with conflict markers, never as ours."""
+    run = f"{shlex.quote(sys.executable)} -m lockmerge driver %O %A %B %P"
+    fallback = "git merge-file -L ours -L base -L theirs %A %O %B"
+    return (
+        f"{run}; s=$?; [ $s -eq 0 ] && exit 0; [ $s -eq {DECLINED} ] && exit 1; "
+        f"echo 'lockmerge: driver failed (exit '$s'), falling back to a text merge of %P' >&2; "
+        f"{fallback}; exit 1"
+    )
 
 
 def install(*, scope_global: bool, repo: Path) -> int:
@@ -175,8 +194,14 @@ def resolve(
     paths: Sequence[str], *, add: bool, repo: Path, regenerate_declined: bool = False
 ) -> int:
     top = Path(_git("rev-parse", "--show-toplevel", cwd=repo).strip())
+    # `-z`: without it git quotes a path with special or non-ASCII characters
+    # (`"\346\226\207/package-lock.json"`), and the quoted name is not a lock file's name.
     unmerged = sorted(
-        {line.split("\t", 1)[1] for line in _git("ls-files", "-u", cwd=top).splitlines()}
+        {
+            entry.split("\t", 1)[1]
+            for entry in _git("ls-files", "-u", "-z", cwd=top).split("\0")
+            if entry
+        }
     )
     targets = [p for p in unmerged if supported(p) and (not paths or p in paths)]
     if not targets:
