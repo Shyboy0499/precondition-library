@@ -78,10 +78,12 @@ def _npm_semver() -> Path | None:
     npm = shutil.which("npm")
     if npm is None or shutil.which("node") is None:
         return None
-    root = Path(npm).resolve().parents[1]
+    here = Path(npm).resolve().parent
+    root = here.parent
     for candidate in (
         root / "node_modules" / "semver",
         root / "lib" / "node_modules" / "npm" / "node_modules" / "semver",
+        here / "node_modules" / "npm" / "node_modules" / "semver",  # Windows: nodejs\npm.cmd
     ):
         if (candidate / "package.json").exists():
             return candidate

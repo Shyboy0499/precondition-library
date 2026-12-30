@@ -269,8 +269,10 @@ def test_npm_accepts_the_merged_lock_file(tmp_path: Path) -> None:
     manifest = {"name": "app", "version": "1.0.0", "dependencies": root["dependencies"]}
     (tmp_path / "package.json").write_text(json.dumps(manifest), encoding="utf-8")
     (tmp_path / "package-lock.json").write_text(outcome.text, encoding="utf-8")
+    npm = shutil.which("npm")
+    assert npm is not None
     done = subprocess.run(
-        ["npm", "ls", "--package-lock-only", "--all", "--offline"],
+        [npm, "ls", "--package-lock-only", "--all", "--offline"],
         cwd=tmp_path,
         capture_output=True,
         text=True,
