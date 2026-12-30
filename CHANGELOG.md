@@ -44,6 +44,11 @@ measured result, at pair level; everything before it is design and apparatus. Se
 
 ### Added
 
+- **lockmerge merges `Cargo.lock`** (formats 3 and 4), one of the formats #385 lists. Each
+  package merges whole; references between packages are resolved before merging and written
+  again as Cargo writes them; a workspace member's dependencies merge as a set. It declines a
+  merge that leaves a dependency naming a package no longer locked, or that locks one package
+  at two versions neither side had together. Not yet measured on real conflicts.
 - **lockmerge can be released to PyPI** (#385). Nothing is published yet: the READMEs keep the
   git-URL install until the first release is on PyPI. A tag `lockmerge-vX.Y.Z` on main runs
   `.github/workflows/publish-lockmerge.yml`: it checks the tag against the package's version,
