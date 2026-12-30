@@ -35,7 +35,13 @@ def _env() -> dict[str, str]:
 
 def _git(repo: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
-        ["git", *args], cwd=repo, env=_env(), capture_output=True, text=True, check=check
+        ["git", *args],
+        cwd=repo,
+        env=_env(),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=check,
     )
 
 
@@ -46,6 +52,7 @@ def _lockmerge(repo: Path, *args: str) -> subprocess.CompletedProcess[str]:
         env=_env(),
         capture_output=True,
         text=True,
+        encoding="utf-8",
         check=False,
     )
 
@@ -191,6 +198,7 @@ def _resolve_with_path(repo: Path, path: str) -> subprocess.CompletedProcess[str
         env=env,
         capture_output=True,
         text=True,
+        encoding="utf-8",
         check=False,
     )
 

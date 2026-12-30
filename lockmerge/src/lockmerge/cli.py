@@ -264,7 +264,19 @@ def check(
     return 1
 
 
+def _utf8_stderr() -> None:
+    """Report paths in UTF-8 when stderr is a pipe, as git does. On Windows, Python writes a
+    pipe in the ANSI code page, so `resolved 前端/package-lock.json` reached git (which runs the
+    driver with its stderr piped) as `resolved \\u524d\\u7aef/...`. A console keeps its own
+    encoding, which already shows every character."""
+    stream = sys.stderr
+    encoding = (getattr(stream, "encoding", None) or "").replace("-", "").lower()
+    if encoding != "utf8" and not stream.isatty() and hasattr(stream, "reconfigure"):
+        stream.reconfigure(encoding="utf-8", errors="backslashreplace")
+
+
 def main(argv: Sequence[str] | None = None) -> int:
+    _utf8_stderr()
     parser = argparse.ArgumentParser(
         prog="lockmerge", description="Merge lock files by package; refuse when unsafe."
     )
