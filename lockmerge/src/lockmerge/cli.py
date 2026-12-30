@@ -30,6 +30,12 @@ def _git(*args: str, cwd: Path | None = None, check: bool = True) -> str:
     return done.stdout
 
 
+def _read(path: Path) -> str:
+    """A file's text with its line endings as they are: `read_text` would turn CRLF into LF, and
+    the merged file would then show every line as changed."""
+    return path.read_bytes().decode("utf-8")
+
+
 def _say(message: str) -> None:
     print(f"lockmerge: {message}", file=sys.stderr)
 
@@ -72,7 +78,7 @@ def driver(base: str, ours: str, theirs: str, path: str) -> int:
     """Git's merge-driver protocol: merge into `ours` in place; 0 when clean, non-zero when the
     file is left with conflict markers, exactly as git's own merge would leave it."""
     try:
-        texts = [Path(p).read_text(encoding="utf-8") for p in (base, ours, theirs)]
+        texts = [_read(Path(p)) for p in (base, ours, theirs)]
         outcome = merge(path, *texts)
     except Exception as error:  # noqa: BLE001 - any failure must still leave markers
         outcome = Declined([f"lockmerge could not read the file ({type(error).__name__}: {error})"])
@@ -236,7 +242,7 @@ def resolve(
 def check(
     base: Path, ours: Path, theirs: Path, *, name: str, composer_json: Path | None, out: Path | None
 ) -> int:
-    texts = [p.read_text(encoding="utf-8") if p.exists() else "" for p in (base, ours, theirs)]
+    texts = [_read(p) if p.exists() else "" for p in (base, ours, theirs)]
     project = composer_json.read_text(encoding="utf-8") if composer_json else None
     outcome = merge(name, *texts, composer_json=project)
     if isinstance(outcome, Merged):

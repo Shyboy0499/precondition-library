@@ -24,3 +24,11 @@ class Declined:
 
 
 Outcome = Merged | Declined
+
+
+def with_line_endings(text: str, like: str) -> str:
+    """`text` (written with `\\n`) with the line endings of `like`, the file it replaces: a lock
+    file checked out with CRLF stays CRLF, so the merge does not show every line as changed."""
+    if "\r\n" in like and like.count("\r\n") == like.count("\n"):
+        return text.replace("\r\n", "\n").replace("\n", "\r\n")
+    return text

@@ -180,3 +180,32 @@ def test_resolve_finds_a_lock_file_under_a_non_ascii_folder(tmp_path: Path) -> N
     assert resolved.returncode == 0, resolved.stderr
     assert "resolved 前端/package-lock.json and staged it" in resolved.stderr
     assert _git(repo, "ls-files", "-u").stdout == ""
+
+
+def test_a_crlf_lock_file_merges_with_its_line_endings(tmp_path: Path) -> None:
+    # Found in review: the driver read the files with universal newlines, so a lock file
+    # committed with CRLF came back LF and the merge showed every line as changed.
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    lock = repo / "package-lock.json"
+
+    def write(extra: dict[str, str]) -> None:
+        lock.write_text(_lock(extra).replace("\n", "\r\n"), encoding="utf-8", newline="")
+
+    _git(repo, "init", "-q", "-b", "main")
+    _git(repo, "config", "core.autocrlf", "false")
+    write({})
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-qm", "base")
+    _git(repo, "checkout", "-qb", "feature")
+    write({"chalk": "5.3.0"})
+    _git(repo, "commit", "-qam", "theirs")
+    _git(repo, "checkout", "-q", "main")
+    write({"zod": "3.22.0"})
+    _git(repo, "commit", "-qam", "ours")
+    assert _lockmerge(repo, "install").returncode == 0
+    merged = _git(repo, "merge", "-q", "--no-edit", "feature", check=False)
+    assert merged.returncode == 0, merged.stdout + merged.stderr
+    data = lock.read_bytes()
+    assert data.count(b"\r\n") == data.count(b"\n") > 0
+    assert b"node_modules/chalk" in data and b"node_modules/zod" in data

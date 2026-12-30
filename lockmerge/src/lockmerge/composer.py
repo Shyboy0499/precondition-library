@@ -22,7 +22,7 @@ from typing import Any
 
 from lockmerge._composer_constraint import satisfies
 from lockmerge._merge import MISSING, Divergence, Path, merge_tree, merge_value
-from lockmerge._result import Declined, Merged, Outcome
+from lockmerge._result import Declined, Merged, Outcome, with_line_endings
 
 FILENAMES = ("composer.lock",)
 SECTIONS = ("packages", "packages-dev")
@@ -99,6 +99,9 @@ def _reconcile(path: Path, base: Any, ours: Any, theirs: Any) -> Any:
     same = ours.get("version") == theirs.get("version") and _reference(ours) == _reference(theirs)
     if not same or ours.get("require") != theirs.get("require"):
         return MISSING
+    shasums = {(x.get("dist") or {}).get("shasum") for x in (ours, theirs)} - {None, ""}
+    if len(shasums) > 1:
+        return MISSING  # the same reference, two different archives
     return {**ours, **{k: v for k, v in theirs.items() if k not in ours}}
 
 
@@ -171,7 +174,8 @@ def _describe(divergence: Divergence) -> str:
 def dump(lock: dict[str, Any], like: str) -> str:
     """As Composer writes it: four-space indent, slashes and Unicode unescaped, a newline."""
     text = json.dumps(lock, indent=4, ensure_ascii=False)
-    return text + "\n" if like.endswith("\n") or not like else text
+    text = text + "\n" if like.endswith("\n") or not like else text
+    return with_line_endings(text, like)
 
 
 def merge(base: str, ours: str, theirs: str, *, composer_json: str | None = None) -> Outcome:
