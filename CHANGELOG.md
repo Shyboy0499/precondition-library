@@ -38,6 +38,9 @@ measured result, at pair level; everything before it is design and apparatus. Se
   and `composer.bat`, which it never found from a bare name.
 - **CI runs lockmerge's tests on Windows** (#385), with npm and PHP set up, and fails if any
   cross-check skipped.
+- **lockmerge reports non-ASCII paths in UTF-8 when its output is piped**, as it is under
+  git. On Windows, Python wrote them in the ANSI code page, so `resolved 前端/package-lock.json`
+  came out as `resolved \u524d\u7aef/package-lock.json`. Found by the first Windows CI run.
 - **lockmerge's README reports the held-out test** (#390) beside the development set, and no
   longer calls it the next step. It names the two held-out merges that were invalid where the
   maintainer's file was valid, both during `git merge`. The top-level README now gives the
