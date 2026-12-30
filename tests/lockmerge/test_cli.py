@@ -128,3 +128,55 @@ def test_check_prints_the_merge_without_touching_git(tmp_path: Path) -> None:
     )
     assert done.returncode == 0, done.stderr
     assert "node_modules/chalk" in json.loads(done.stdout)["packages"]
+
+
+def test_a_driver_that_cannot_run_still_leaves_conflict_markers(tmp_path: Path) -> None:
+    # Found in review: with the interpreter `install` recorded gone (a deleted virtualenv, a
+    # cleaned `uvx` cache), git reported a conflict but left ours' file as is, without markers,
+    # so `git add` dropped theirs. The command now falls back to git's own merge.
+    repo = _repo(tmp_path, ours={"zod": "3.22.0"}, theirs={"chalk": "5.3.0"})
+    assert _lockmerge(repo, "install").returncode == 0
+    command = _git(repo, "config", "merge.lockmerge.driver").stdout.strip()
+    gone = command.replace(command.split(" -m ")[0], "'/nonexistent/python'", 1)
+    _git(repo, "config", "merge.lockmerge.driver", gone)
+    merged = _git(repo, "merge", "--no-edit", "feature", check=False)
+    assert merged.returncode != 0
+    assert "falling back to a text merge" in merged.stderr
+    text = (repo / "package-lock.json").read_text(encoding="utf-8")
+    assert "<<<<<<< ours" in text and ">>>>>>> theirs" in text
+
+
+def test_a_driver_that_fails_on_the_input_still_leaves_conflict_markers(tmp_path: Path) -> None:
+    files = {
+        "base": '{"packages":[{"name":"a/a","version":"1.0.0"}]}\n',
+        "ours": '{"packages":[{"name":"a/a","version":"1.0.1"}]}\n',
+        "theirs": '{"packages":[{"name":"a/a","version":"1.0.0"},{"name":7}]}\n',
+    }
+    for name, text in files.items():
+        (tmp_path / name).write_text(text, encoding="utf-8")
+    done = _lockmerge(tmp_path, "driver", "base", "ours", "theirs", "composer.lock")
+    assert done.returncode == 3, done.stderr
+    assert "<<<<<<< ours" in (tmp_path / "ours").read_text(encoding="utf-8")
+    assert "lockmerge could not read the file" in done.stderr
+
+
+def test_resolve_finds_a_lock_file_under_a_non_ascii_folder(tmp_path: Path) -> None:
+    # Found in review: `git ls-files -u` quotes such paths, so resolve saw no lock file.
+    repo = tmp_path / "repo"
+    (repo / "前端").mkdir(parents=True)
+    lock = repo / "前端" / "package-lock.json"
+    _git(repo, "init", "-q", "-b", "main")
+    lock.write_text(_lock({}), encoding="utf-8")
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-qm", "base")
+    _git(repo, "checkout", "-qb", "feature")
+    lock.write_text(_lock({"chalk": "5.3.0"}), encoding="utf-8")
+    _git(repo, "commit", "-qam", "theirs")
+    _git(repo, "checkout", "-q", "main")
+    lock.write_text(_lock({"zod": "3.22.0"}), encoding="utf-8")
+    _git(repo, "commit", "-qam", "ours")
+    assert _git(repo, "merge", "--no-edit", "feature", check=False).returncode != 0
+    resolved = _lockmerge(repo, "resolve")
+    assert resolved.returncode == 0, resolved.stderr
+    assert "resolved 前端/package-lock.json and staged it" in resolved.stderr
+    assert _git(repo, "ls-files", "-u").stdout == ""
