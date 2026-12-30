@@ -14,8 +14,9 @@ measured result, at pair level; everything before it is design and apparatus. Se
 
 - **Both READMEs install lockmerge from PyPI** (`pipx install lockmerge`), ahead of the first
   release; lockmerge's README keeps the git URL for installing `main`.
-- **lockmerge's README says that lockfile format 1 is not checked for broken dependencies or
-  the project's own requirements** (rules 2 and 3); it read as if every npm format was.
+- **lockmerge's README says that lockfile format 1 is not checked for the project's own
+  requirements** (rule 3); it read as if every npm format was. (Rule 2 is checked there now;
+  see Fixed.)
 
 ### Fixed
 
