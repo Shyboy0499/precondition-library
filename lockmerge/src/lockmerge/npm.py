@@ -239,19 +239,10 @@ def _legacy_entry(lock: dict[str, Any], location: str) -> dict[str, Any] | None:
     return node
 
 
-def fix_flags(lock: dict[str, Any]) -> list[str]:
-    """Take off the `dev`, `devOptional` and `optional` marks the merged tree contradicts.
-
-    Each side's marks are right for that side's tree, but a merge can join one side's marks to
-    the other side's packages: one branch moves a package to `devDependencies` (npm marks it
-    and its dependencies `dev`), the other adds a production package that needs it. Kept, the
-    mark makes `npm ci --omit=dev` leave out a package production needs. A package production
-    reaches is not `dev` or `devOptional`; a package reached through required dependencies is
-    not `optional`. Only marks are removed, so the merge installs more, never less. Returns the
-    locations changed."""
-    packages = lock.get("packages")
-    if not isinstance(packages, dict):
-        return []
+def _flag_sets(packages: dict[str, Any]) -> tuple[set[str], set[str]]:
+    """The locations production reaches (which are not `dev` or `devOptional`), and those
+    reached through required dependencies (which are not `optional`), by lockmerge's reading of
+    the tree."""
     production = _reachable(
         packages,
         ("dependencies", "optionalDependencies", "peerDependencies"),
@@ -260,12 +251,52 @@ def fix_flags(lock: dict[str, Any]) -> list[str]:
     required = _reachable(
         packages, ("dependencies", "devDependencies"), ("dependencies", "peerDependencies")
     )
+    return production, required
+
+
+def fix_flags(lock: dict[str, Any], sides: tuple[dict[str, Any], ...] = ()) -> list[str]:
+    """Take off the `dev`, `devOptional` and `optional` marks the merge made wrong.
+
+    Each side's marks are right for that side's tree, but a merge can join one side's marks to
+    the other side's packages: one branch moves a package to `devDependencies` (npm marks it
+    and its dependencies `dev`), the other adds a production package that needs it. Kept, the
+    mark makes `npm ci --omit=dev` leave out a package production needs. A package production
+    reaches is not `dev` or `devOptional`; a package reached through required dependencies is
+    not `optional`.
+
+    lockmerge's reading of the tree is simpler than npm's (optional peers, bundled and
+    overridden dependencies), so it would take off marks npm itself sets. A mark is therefore
+    taken off only where the merge changed the reading: where every side whose record the
+    merged one is (`sides`, ours and theirs) reads the package as not reached. On the
+    development set, marks taken off everywhere made 18 of the 63 npm merges differ from the
+    maintainer's file in nothing but marks. Only marks are removed, so the merge installs
+    more, never less. Returns the locations changed."""
+    packages = lock.get("packages")
+    if not isinstance(packages, dict):
+        return []
+    production, required = _flag_sets(packages)
+    readings = []
+    for side in sides:
+        theirs = side.get("packages")
+        if isinstance(theirs, dict):
+            readings.append((theirs, *_flag_sets(theirs)))
     changed: list[str] = []
     for location, entry in packages.items():
         if not isinstance(entry, dict) or not location:
             continue
-        drop = [f for f in ("dev", "devOptional") if location in production and entry.get(f)]
-        if location in required and entry.get("optional"):
+        origins = [r for r in readings if r[0].get(location) == entry]
+        drop = [
+            f
+            for f in ("dev", "devOptional")
+            if entry.get(f)
+            and location in production
+            and not any(location in r[1] for r in origins)
+        ]
+        if (
+            entry.get("optional")
+            and location in required
+            and not any(location in r[2] for r in origins)
+        ):
             drop.append("optional")
         if not drop:
             continue
@@ -328,7 +359,7 @@ def merge(base: str, ours: str, theirs: str) -> Outcome:
     )
     if divergences:
         return Declined([_describe(d) for d in divergences], diverged=True)
-    fix_flags(merged)
+    fix_flags(merged, (o, t))
     broken = broken_requirements(merged)
     # A break inside the tree that one side already had is that side's, not the merge's. A break
     # at the project's own root is never passed on: the result would fail `npm ci`.
