@@ -180,3 +180,52 @@ def test_resolve_finds_a_lock_file_under_a_non_ascii_folder(tmp_path: Path) -> N
     assert resolved.returncode == 0, resolved.stderr
     assert "resolved 前端/package-lock.json and staged it" in resolved.stderr
     assert _git(repo, "ls-files", "-u").stdout == ""
+
+
+def _resolve_with_path(repo: Path, path: str) -> subprocess.CompletedProcess[str]:
+    env = _env()
+    env["PATH"] = path
+    return subprocess.run(
+        [sys.executable, "-m", "lockmerge", "resolve", "--regenerate"],
+        cwd=repo,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+def _git_dir() -> str:
+    git = shutil.which("git")
+    assert git is not None
+    return str(Path(git).parent)
+
+
+def test_regenerate_without_npm_leaves_the_conflict_markers(tmp_path: Path) -> None:
+    # It used to write ours' file before finding npm missing, so the file looked resolved and
+    # `git add` dropped theirs. On Windows that was every run: `npm` is `npm.cmd`, which a bare
+    # name never found.
+    repo = _repo(tmp_path, ours={"zod": "3.22.0"}, theirs={"zod": "3.23.0"})
+    assert _git(repo, "merge", "--no-edit", "feature", check=False).returncode != 0
+    (repo / "package.json").write_text('{"name": "app"}\n', encoding="utf-8")
+    before = (repo / "package-lock.json").read_bytes()
+    done = _resolve_with_path(repo, _git_dir())
+    assert done.returncode == 1, done.stderr
+    assert "npm is not installed" in done.stderr
+    assert (repo / "package-lock.json").read_bytes() == before
+    assert b"<<<<<<< " in before
+
+
+def test_regenerate_finds_npm_as_a_shell_would(tmp_path: Path) -> None:
+    repo = _repo(tmp_path, ours={"zod": "3.22.0"}, theirs={"zod": "3.23.0"})
+    assert _git(repo, "merge", "--no-edit", "feature", check=False).returncode != 0
+    (repo / "package.json").write_text('{"name": "app"}\n', encoding="utf-8")
+    bin_ = tmp_path / "bin"
+    bin_.mkdir()
+    (bin_ / "npm").write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    (bin_ / "npm").chmod(0o755)
+    (bin_ / "npm.cmd").write_text("@echo off\r\nexit /b 0\r\n", encoding="utf-8")
+    done = _resolve_with_path(repo, os.pathsep.join([str(bin_), _git_dir()]))
+    assert done.returncode == 0, done.stderr
+    assert "regenerated package-lock.json with the package manager" in done.stderr
+    assert b"<<<<<<< " not in (repo / "package-lock.json").read_bytes()

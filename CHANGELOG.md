@@ -31,6 +31,13 @@ measured result, at pair level; everything before it is design and apparatus. Se
   `packages-dev`**, which Composer refuses.
 - **`lockmerge resolve` finds lock files under folders with non-ASCII or special characters**,
   which git quotes in `ls-files` unless asked for `-z`.
+- **`lockmerge resolve --regenerate` no longer leaves a conflicted lock file looking resolved
+  when npm or Composer cannot run.** It wrote your side's file first, then found the tool
+  missing, so the file had no conflict markers and `git add` would drop theirs. It now checks
+  first and puts the conflicted file back on any failure. On Windows it also finds `npm.cmd`
+  and `composer.bat`, which it never found from a bare name.
+- **CI runs lockmerge's tests on Windows** (#385), with npm and PHP set up, and fails if any
+  cross-check skipped.
 - **lockmerge's README reports the held-out test** (#390) beside the development set, and no
   longer calls it the next step. It names the two held-out merges that were invalid where the
   maintainer's file was valid, both during `git merge`. The top-level README now gives the
