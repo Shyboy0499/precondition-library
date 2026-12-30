@@ -377,3 +377,27 @@ def test_crlf_line_endings_are_kept() -> None:
     assert outcome.text.endswith("}\r\n")
     assert outcome.text.count("\r\n") == outcome.text.count("\n")
     assert "node_modules/chalk" in json.loads(outcome.text)["packages"]
+
+
+def test_marks_neither_side_changed_are_kept() -> None:
+    # Found replaying the development set: taking off every mark lockmerge's reading of the
+    # tree disagreed with also took off marks npm sets itself. Here npm marks typescript
+    # `devOptional`: a devDependency, and an *optional* peer of a production package.
+    base = copy.deepcopy(BASE)
+    base["packages"][""]["devDependencies"] = {"typescript": "^5.0.0"}
+    _add(
+        base,
+        "react-query",
+        "3.39.3",
+        "^3.39.3",
+        peerDependencies={"typescript": "*"},
+        peerDependenciesMeta={"typescript": {"optional": True}},
+    )
+    base["packages"]["node_modules/typescript"] = {"version": "5.4.5", "devOptional": True}
+    ours, theirs = copy.deepcopy(base), copy.deepcopy(base)
+    _add(ours, "zod", "3.22.0", "^3.22.0")
+    _add(theirs, "chalk", "5.3.0", "^5.3.0")
+    outcome = _merge(base, ours, theirs)
+    assert isinstance(outcome, Merged), outcome
+    packages = json.loads(outcome.text)["packages"]
+    assert packages["node_modules/typescript"].get("devOptional") is True
