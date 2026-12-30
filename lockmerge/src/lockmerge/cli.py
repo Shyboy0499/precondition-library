@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import shlex
+import shutil
 import subprocess
 import sys
 from collections.abc import Sequence
@@ -173,7 +174,6 @@ def regenerate(path: str, stages: list[str], top: Path) -> bool:
     if "<<<<<<<" in text or ">>>>>>>" in text:
         _say(f"cannot regenerate {path}: resolve {manifest.name} first")
         return False
-    lock.write_text(stages[1], encoding="utf-8", newline="")
     if lock.name == "composer.lock":
         names = _changed_names(stages[0], stages[2])
         command = ["composer", "update", *names, "--no-install", "--no-scripts", "--no-plugins"]
@@ -181,13 +181,27 @@ def regenerate(path: str, stages: list[str], top: Path) -> bool:
     else:
         command = ["npm", "install", "--package-lock-only", "--ignore-scripts", "--no-audit"]
         command.append("--no-fund")
-    _say(f"regenerating {path}: {' '.join(command)}")
-    try:
-        done = subprocess.run(command, cwd=lock.parent, check=False)
-    except FileNotFoundError:
+    # On Windows npm and composer are `npm.cmd` and `composer.bat`, which CreateProcess does not
+    # find from a bare name; `shutil.which` does, as a shell would.
+    executable = shutil.which(command[0])
+    if executable is None:
         _say(f"cannot regenerate {path}: {command[0]} is not installed")
         return False
-    return done.returncode == 0
+    conflicted = lock.read_bytes() if lock.exists() else None
+    lock.write_text(stages[1], encoding="utf-8", newline="")
+    _say(f"regenerating {path}: {' '.join(command)}")
+    try:
+        done = subprocess.run([executable, *command[1:]], cwd=lock.parent, check=False)
+    except OSError as error:
+        done = None
+        _say(f"cannot regenerate {path}: {error}")
+    if done is not None and done.returncode == 0:
+        return True
+    # Put the conflicted file back: left as ours, it would look resolved, and `git add` would
+    # drop theirs.
+    if conflicted is not None:
+        lock.write_bytes(conflicted)
+    return False
 
 
 def resolve(
