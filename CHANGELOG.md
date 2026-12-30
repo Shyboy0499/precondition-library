@@ -39,6 +39,13 @@ measured result, at pair level; everything before it is design and apparatus. Se
   universal newlines, so a lock file committed with CRLF came back LF and every line changed.
 - **lockmerge declines one package version recorded with two different hashes** of the same
   algorithm (npm's `integrity`, Composer's `dist.shasum`). It used to keep ours' silently.
+- **lockmerge keeps the `dev`, `optional` and `devOptional` marks the merge did not make
+  wrong.** The fix above took off every mark lockmerge's simpler reading of the tree
+  disagreed with, including marks npm sets itself (an optional peer, for one). Replaying the
+  development set, 18 of the 63 npm merges then differed from the maintainer's file in
+  nothing but marks (identical JSON fell from 32 to 14). A mark now comes off only where
+  the side the record came from reads the package as unreached; identical JSON is back to 32,
+  and the case the review found is still fixed.
 - **Composer hyphen ranges read as Composer reads them.** `1.0 - 2.0` means `>=1.0 <2.1`, not
   `<=2.0`, so lockmerge no longer refuses a merge over a version such as 2.0.5.
 - **lockmerge's README reports the held-out test** (#390) beside the development set, and no
