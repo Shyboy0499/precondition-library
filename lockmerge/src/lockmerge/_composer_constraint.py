@@ -74,6 +74,24 @@ def _bounds(token: str) -> list[tuple[str, Version]] | None:
     return [("=", version)]
 
 
+def _hyphen(left: str, right: str) -> list[tuple[str, Version]] | None:
+    """`1.0 - 2.0` as Composer's `VersionParser` reads it: the low end admits prereleases when
+    it names no stability, and a high end without its patch number is a wildcard (`2.0` means
+    `<2.1`, `2` means `<3`); a full high end is inclusive."""
+    low, high = parse_version(left), parse_version(right)
+    if low is None or high is None:
+        return None
+    match = _VERSION.match(right.strip())
+    assert match is not None
+    _, minor, patch, _ = match.groups()[:4]
+    if (minor is not None and patch is not None) or match.group("stability"):
+        return [(">=", _dev(low)), ("<=", high)]
+    numbers = list(high[0])
+    at = 1 if minor is not None else 0
+    upper = [*numbers[:at], numbers[at] + 1] + [0] * (3 - at)
+    return [(">=", _dev(low)), ("<", (tuple(upper), 0, ()))]
+
+
 def _test(op: str, version: Version, bound: Version) -> bool:
     a, b = version, bound
     if op == "=":
@@ -90,11 +108,10 @@ def satisfies(version_text: str, constraint: str) -> bool | None:
         return None
     for alternative in re.split(r"\s*\|\|?\s*", constraint.strip()):
         if " - " in alternative:
-            left, right = alternative.split(" - ", 1)
-            low, high = parse_version(left), parse_version(right)
-            if low is None or high is None:
+            bounds_or_none = _hyphen(*alternative.split(" - ", 1))
+            if bounds_or_none is None:
                 return None
-            bounds = [(">=", low), ("<=", high)]
+            bounds = bounds_or_none
         else:
             bounds = []
             for token in re.split(r"\s*,\s*|\s+", alternative.strip()):

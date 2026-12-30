@@ -280,3 +280,100 @@ def test_npm_accepts_the_merged_lock_file(tmp_path: Path) -> None:
     )
     assert done.returncode == 0, done.stdout + done.stderr
     assert "chalk@5.3.0" in done.stdout and "zod@3.22.0" in done.stdout
+
+
+def _format1(dependencies: dict[str, Any]) -> dict[str, Any]:
+    return {"name": "app", "lockfileVersion": 1, "requires": True, "dependencies": dependencies}
+
+
+FORMAT1_BASE = _format1(
+    {
+        "a": {"version": "1.0.0", "requires": {"b": "^1.0.0"}},
+        "b": {"version": "1.0.0"},
+    }
+)
+
+
+def test_format_1_refuses_a_merge_that_breaks_a_requirement() -> None:
+    # Found in review: format 3 refused this merge, format 1 let it through. Ours moves a and b
+    # to 2.0.0 together; theirs adds c, which needs b 1.x. Each side is consistent; the merge
+    # is not.
+    ours, theirs = copy.deepcopy(FORMAT1_BASE), copy.deepcopy(FORMAT1_BASE)
+    ours["dependencies"]["a"] = {"version": "2.0.0", "requires": {"b": "^2.0.0"}}
+    ours["dependencies"]["b"] = {"version": "2.0.0"}
+    theirs["dependencies"]["c"] = {"version": "1.0.0", "requires": {"b": "^1.0.0"}}
+    outcome = _merge(FORMAT1_BASE, ours, theirs)
+    assert isinstance(outcome, Declined) and outcome.inconsistent
+    assert outcome.reasons == [
+        "the merge would break a requirement: node_modules/c -> b@^1.0.0 (found 2.0.0)"
+    ]
+
+
+def test_format_1_resolves_through_the_nested_tree() -> None:
+    # The same change, but theirs' c carries its own nested b 1.x, as npm 6 writes it.
+    ours, theirs = copy.deepcopy(FORMAT1_BASE), copy.deepcopy(FORMAT1_BASE)
+    ours["dependencies"]["a"] = {"version": "2.0.0", "requires": {"b": "^2.0.0"}}
+    ours["dependencies"]["b"] = {"version": "2.0.0"}
+    theirs["dependencies"]["c"] = {
+        "version": "1.0.0",
+        "requires": {"b": "^1.0.0"},
+        "dependencies": {"b": {"version": "1.0.0"}},
+    }
+    outcome = _merge(FORMAT1_BASE, ours, theirs)
+    assert isinstance(outcome, Merged), outcome
+    merged = json.loads(outcome.text)["dependencies"]
+    assert merged["b"]["version"] == "2.0.0"
+    assert merged["c"]["dependencies"]["b"]["version"] == "1.0.0"
+
+
+def test_format_1_still_merges_what_it_merged_before() -> None:
+    ours, theirs = copy.deepcopy(FORMAT1_BASE), copy.deepcopy(FORMAT1_BASE)
+    ours["dependencies"]["zod"] = {"version": "3.22.0"}
+    theirs["dependencies"]["c"] = {"version": "1.0.0", "requires": {"b": "^1.0.0"}}
+    outcome = _merge(FORMAT1_BASE, ours, theirs)
+    assert isinstance(outcome, Merged), outcome
+    assert list(json.loads(outcome.text)["dependencies"]) == ["a", "b", "c", "zod"]
+
+
+def _hashed(integrity: str) -> dict[str, Any]:
+    lock = copy.deepcopy(BASE)
+    lock["packages"]["node_modules/left-pad"].update(
+        resolved="https://registry.npmjs.org/left-pad/-/left-pad-1.1.0.tgz",
+        integrity=integrity,
+    )
+    return lock
+
+
+def test_two_different_hashes_of_one_tarball_are_refused() -> None:
+    # Found in review: the same version and URL with two different sha512 digests merged,
+    # keeping ours'. They cannot both be the file; npm ci would fail on one of them.
+    base = _hashed("sha512-AAAA")
+    ours, theirs = _hashed("sha512-BBBB"), _hashed("sha512-CCCC")
+    ours["packages"]["node_modules/left-pad"]["dev"] = True  # so the records differ
+    outcome = _merge(base, ours, theirs)
+    assert isinstance(outcome, Declined) and outcome.diverged
+    assert outcome.reasons == ["left-pad: base 1.1.0, ours 1.1.0, theirs 1.1.0"]
+
+
+def test_a_sha1_and_a_sha512_of_one_tarball_still_merge() -> None:
+    base = _hashed("sha1-AAAA")
+    ours, theirs = _hashed("sha1-AAAA"), _hashed("sha512-BBBB")
+    ours["packages"]["node_modules/left-pad"]["dev"] = True
+    outcome = _merge(base, ours, theirs)
+    assert isinstance(outcome, Merged), outcome
+    assert json.loads(outcome.text)["packages"]["node_modules/left-pad"]["integrity"] == (
+        "sha512-BBBB"
+    )
+
+
+def test_crlf_line_endings_are_kept() -> None:
+    # Found in review: a CRLF lock file came back with LF endings, so every line changed.
+    ours, theirs = copy.deepcopy(BASE), copy.deepcopy(BASE)
+    _add(ours, "zod", "3.22.0", "^3.22.0")
+    _add(theirs, "chalk", "5.3.0", "^5.3.0")
+    texts = [_text(x).replace("\n", "\r\n") for x in (BASE, ours, theirs)]
+    outcome = lockmerge.merge("package-lock.json", *texts)
+    assert isinstance(outcome, Merged)
+    assert outcome.text.endswith("}\r\n")
+    assert outcome.text.count("\r\n") == outcome.text.count("\n")
+    assert "node_modules/chalk" in json.loads(outcome.text)["packages"]

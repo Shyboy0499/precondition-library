@@ -19,7 +19,7 @@ import re
 from typing import Any
 
 from lockmerge._merge import MISSING, Divergence, Path, merge_tree
-from lockmerge._result import Declined, Merged, Outcome
+from lockmerge._result import Declined, Merged, Outcome, with_line_endings
 from lockmerge._semver import satisfies
 
 FILENAMES = ("package-lock.json", "npm-shrinkwrap.json")
@@ -68,6 +68,24 @@ def _same_resolution(ours: dict[str, Any], theirs: dict[str, Any]) -> bool:
     return bool(ta and tb and ta.group("file") == tb.group("file"))
 
 
+def _digests(integrity: Any) -> dict[str, set[str]]:
+    """An SRI string (`sha512-... sha1-...`) as algorithm -> digests."""
+    found: dict[str, set[str]] = {}
+    if isinstance(integrity, str):
+        for token in integrity.split():
+            algorithm, sep, digest = token.partition("-")
+            if sep:
+                found.setdefault(algorithm.lower(), set()).add(digest.split("?", 1)[0])
+    return found
+
+
+def _integrity_disagrees(ours: Any, theirs: Any) -> bool:
+    """Both sides hash the tarball with the same algorithm and get different digests: they do
+    not describe the same file, whatever the version and URL say."""
+    a, b = _digests(ours), _digests(theirs)
+    return any(not (a[alg] & b[alg]) for alg in a.keys() & b.keys())
+
+
 def _reconcile(path: Path, base: Any, ours: Any, theirs: Any) -> Any:
     """One package version recorded two ways (flags, hashes, fields a newer npm writes): keep
     every field, ours first, flags only where both sides agree, the stronger integrity hash."""
@@ -76,6 +94,8 @@ def _reconcile(path: Path, base: Any, ours: Any, theirs: Any) -> Any:
     if not isinstance(ours, dict) or not isinstance(theirs, dict):
         return MISSING
     if not _same_resolution(ours, theirs):
+        return MISSING
+    if _integrity_disagrees(ours.get("integrity"), theirs.get("integrity")):
         return MISSING
     merged = {**ours, **{k: v for k, v in theirs.items() if k not in ours}}
     for flag in _FLAGS:
@@ -113,13 +133,38 @@ def _resolve(packages: dict[str, Any], location: str, name: str) -> dict[str, An
     return None
 
 
+def _format1_packages(lock: dict[str, Any]) -> dict[str, Any]:
+    """Format 1's nested `dependencies` tree as format 3's flat `packages`, keyed by location,
+    each record's `requires` as its `dependencies`, so one resolver checks both. Format 1 has
+    no record of the project itself, so the project's own requirements are not among them."""
+    packages: dict[str, Any] = {}
+    todo: list[tuple[str, Any]] = [("", lock.get("dependencies"))]
+    while todo:
+        prefix, children = todo.pop()
+        if not isinstance(children, dict):
+            continue
+        for name, entry in children.items():
+            if not isinstance(entry, dict):
+                continue
+            location = f"{prefix}node_modules/{name}"
+            record = {k: v for k, v in entry.items() if k not in ("requires", "dependencies")}
+            requires = entry.get("requires")
+            if isinstance(requires, dict):
+                record["dependencies"] = requires
+            packages[location] = record
+            todo.append((f"{location}/", entry.get("dependencies")))
+    return packages
+
+
 def broken_requirements(lock: dict[str, Any]) -> set[str]:
     """`location -> name@range` for every required dependency that does not resolve to a
     version in range. Optional and peer dependencies are not required, and a range this module
-    cannot read is not judged."""
+    cannot read is not judged. Format 1 is checked through its nested tree."""
     packages = lock.get("packages")
     if not isinstance(packages, dict):
-        return set()
+        if not isinstance(lock.get("dependencies"), dict):
+            return set()
+        packages = _format1_packages(lock)
     broken: set[str] = set()
     for location, entry in packages.items():
         if not isinstance(entry, dict) or entry.get("link") or entry.get("extraneous"):
@@ -255,7 +300,8 @@ def dump(lock: dict[str, Any], like: str) -> str:
     found = _INDENT.search(like)
     indent = found.group(1) if found else "  "
     text = json.dumps(lock, indent=indent, ensure_ascii=False)
-    return text + "\n" if like.endswith("\n") or not like else text
+    text = text + "\n" if like.endswith("\n") or not like else text
+    return with_line_endings(text, like)
 
 
 def merge(base: str, ours: str, theirs: str) -> Outcome:

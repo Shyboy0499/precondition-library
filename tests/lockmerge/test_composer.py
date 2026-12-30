@@ -119,6 +119,28 @@ def test_one_package_locked_in_both_sections_is_refused() -> None:
     assert outcome.reasons == ["x/x: locked in both packages and packages-dev"]
 
 
+def test_one_reference_with_two_archive_checksums_is_refused() -> None:
+    base = _lock(PROJECT, BASE_PACKAGES)
+    ours, theirs = copy.deepcopy(base), copy.deepcopy(base)
+    for side, shasum in ((ours, "aaaa"), (theirs, "bbbb")):
+        dist = {"type": "zip", "reference": "psr/log-3.0.0", "shasum": shasum}
+        side["packages"][1] = _package("psr/log", "3.0.0", dist=dist)
+    outcome = lockmerge.merge("composer.lock", _text(base), _text(ours), _text(theirs))
+    assert isinstance(outcome, Declined) and outcome.diverged
+
+
+def test_crlf_line_endings_are_kept() -> None:
+    base = _lock(PROJECT, BASE_PACKAGES)
+    ours, theirs = copy.deepcopy(base), copy.deepcopy(base)
+    ours["packages"].append(_package("acme/a", "1.0.0"))
+    theirs["packages"].append(_package("acme/b", "1.0.0"))
+    texts = [_text(x).replace("\n", "\r\n") for x in (base, ours, theirs)]
+    outcome = lockmerge.merge("composer.lock", *texts)
+    assert isinstance(outcome, Merged)
+    assert outcome.text.endswith("}\r\n")
+    assert outcome.text.count("\r\n") == outcome.text.count("\n")
+
+
 def test_a_merge_that_breaks_a_requirement_is_refused() -> None:
     base = _lock(PROJECT, BASE_PACKAGES)
     ours, theirs = copy.deepcopy(base), copy.deepcopy(base)
@@ -178,6 +200,17 @@ def test_resolve_merges_the_drop_when_the_merged_composer_json_drops_it_too() ->
         ("1.5.0", ">=1.0 <2.0", True),
         ("1.5.0", ">=1.0, <1.5", False),
         ("3.0.0-beta1", "^3.0", True),
+        # Hyphen ranges, as Composer's own `Semver::satisfies` reads them (checked in PHP):
+        # a high end without its patch number is a wildcard; a full one is inclusive.
+        ("2.0.5", "1.0 - 2.0", True),
+        ("2.1.0", "1.0 - 2.0", False),
+        ("2.9", "1.0 - 2", True),
+        ("3.0", "1.0 - 2", False),
+        ("2.1.0", "1.0.0 - 2.1.0", True),
+        ("2.1.1", "1.0.0 - 2.1.0", False),
+        ("1.0.0-beta1", "1.0 - 2.0", True),
+        ("1.0.0-beta1", "1.0.0-rc1 - 2.0", False),
+        ("2.1.0-beta", "1.0 - 2.0", False),
         ("dev-main", "^3.0", None),
         ("1.0.0", "dev-main as 1.0.x-dev", None),
     ],
