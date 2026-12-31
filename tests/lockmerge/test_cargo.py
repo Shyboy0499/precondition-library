@@ -238,3 +238,67 @@ def test_cargo_accepts_the_merged_lock_file_and_writes_the_same_bytes(tmp_path: 
         check=False,
     )
     assert done.returncode == 0, done.stderr
+
+
+# Found replaying real Cargo.lock conflicts (sharkdp/bat, lapce/lapce, rust-analyzer; see
+# results/lockmerge-cargo-2026-12-31).
+
+
+def test_a_registry_crate_whose_dependencies_moved_on_both_sides_merges() -> None:
+    # Ours upgrades memchr, theirs regex-automata; bstr, which needs both, lists both upgrades.
+    def lock(memchr: str, regex: str) -> str:
+        return _lock(
+            _package("app", "0.1.0", "bstr", source=""),
+            _package("bstr", "1.8.0", "memchr", "regex-automata"),
+            _package("memchr", memchr),
+            _package("regex-automata", regex),
+        )
+
+    outcome = _merge(lock("2.6.0", "0.4.3"), lock("2.7.4", "0.4.3"), lock("2.6.0", "0.4.5"))
+    assert isinstance(outcome, Merged), outcome
+    assert outcome.text == lock("2.7.4", "0.4.5")
+
+
+def test_one_git_dependency_moved_to_two_commits_is_refused() -> None:
+    repo = "git+https://github.com/acme/editor?rev="
+
+    def lock(rev: str) -> str:
+        return _lock(
+            _package("app", "0.1.0", "editor-core", source=""),
+            _package("editor-core", "0.2.0", source=f"{repo}{rev}#{rev}", sum_="").replace(
+                'checksum = ""\n', ""
+            ),
+        )
+
+    outcome = _merge(lock("aaa"), lock("bbb"), lock("ccc"))
+    assert isinstance(outcome, Declined) and outcome.diverged
+    assert outcome.reasons[0].startswith("one package locked at two versions: editor-core: 0.2.0")
+
+
+def test_a_path_crate_beside_a_registry_one_of_the_same_version_round_trips() -> None:
+    # rust-analyzer locks its own ungrammar and crates.io's, both 1.16.1. Cargo writes no source
+    # for the path one, so "ungrammar 1.16.1" is the path crate.
+    text = _lock(
+        _package("app", "0.1.0", "ungrammar 1.16.1 (registry+https://x)", source=""),
+        _package("ungrammar", "1.16.1", source=""),
+        _package("ungrammar", "1.16.1", source="registry+https://x"),
+        _package("ungrammar2json", "1.0.0", "ungrammar 1.16.1", source=""),
+    )
+    outcome = _merge(text, text, text)
+    assert isinstance(outcome, Merged) and outcome.text == text
+
+
+def test_a_crate_both_sides_added_differently_is_named_not_crashed_on() -> None:
+    ours = _lock(
+        _package("app", "0.1.0", "itoa", "x", source=""),
+        _package("itoa", "1.0.10"),
+        _package("x", "1.0.0", "itoa", sum_="a"),
+    )
+    theirs = _lock(
+        _package("app", "0.1.0", "itoa", "x", source=""),
+        _package("itoa", "1.0.10"),
+        _package("x", "1.0.0", sum_="b"),
+    )
+    outcome = _merge(BASE, ours, theirs)
+    assert isinstance(outcome, Declined) and outcome.diverged
+    assert outcome.reasons[0].startswith("x 1.0.0: changed differently on both sides")
