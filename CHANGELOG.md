@@ -36,6 +36,11 @@ measured result, at pair level; everything before it is design and apparatus. Se
   missing, so the file had no conflict markers and `git add` would drop theirs. It now checks
   first and puts the conflicted file back on any failure. On Windows it also finds `npm.cmd`
   and `composer.bat`, which it never found from a bare name.
+- **`lockmerge resolve --regenerate` refuses a Composer package name that isn't one.** The
+  names it passes to `composer update` come from the other branch's lock file. On Windows,
+  `composer.bat` hands its arguments to cmd.exe, so a name like `acme/x&calc` would have run
+  a command; anywhere, a name starting with `-` would have been read as an option. Every one
+  of the 2,116 package names in the development set's lock files passes the check.
 - **CI runs lockmerge's tests on Windows** (#385), with npm and PHP set up, and fails if any
   cross-check skipped.
 - **lockmerge reports non-ASCII paths in UTF-8 when its output is piped**, as it is under

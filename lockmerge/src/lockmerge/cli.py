@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shlex
 import shutil
 import subprocess
@@ -144,6 +145,12 @@ def _stage(number: int, path: str, top: Path) -> str:
     return done.stdout.decode("utf-8") if done.returncode == 0 else ""
 
 
+_COMPOSER_NAME = re.compile(
+    r"[a-z0-9](?:[_.-]?[a-z0-9]+)*/[a-z0-9](?:(?:[_.]|-{1,2})?[a-z0-9]+)*", re.IGNORECASE
+)
+"""A package name as Composer's own schema defines it (`vendor/package`)."""
+
+
 def _changed_names(base: str, theirs: str) -> list[str]:
     """The Composer packages theirs added or moved since the base: what Composer's own guide
     says to `composer update` again on top of ours."""
@@ -175,7 +182,18 @@ def regenerate(path: str, stages: list[str], top: Path) -> bool:
         _say(f"cannot regenerate {path}: resolve {manifest.name} first")
         return False
     if lock.name == "composer.lock":
-        names = _changed_names(stages[0], stages[2])
+        try:
+            names = _changed_names(stages[0], stages[2])
+        except (ValueError, TypeError, KeyError, AttributeError):
+            _say(f"cannot regenerate {path}: the other side's composer.lock is unreadable")
+            return False
+        unsafe = [name for name in names if not _COMPOSER_NAME.fullmatch(name)]
+        if unsafe:
+            # The names come from the other branch's file and go on composer's command line. On
+            # Windows that is `composer.bat`, which cmd.exe re-parses, so `a/b&calc` would run
+            # `calc`; anywhere, a name starting with `-` would be read as an option.
+            _say(f"cannot regenerate {path}: not a Composer package name: {unsafe[0]!r}")
+            return False
         command = ["composer", "update", *names, "--no-install", "--no-scripts", "--no-plugins"]
         command.append("--no-interaction")
     else:
