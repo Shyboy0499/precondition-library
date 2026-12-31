@@ -237,3 +237,39 @@ def test_regenerate_finds_npm_as_a_shell_would(tmp_path: Path) -> None:
     assert done.returncode == 0, done.stderr
     assert "regenerated package-lock.json with the package manager" in done.stderr
     assert b"<<<<<<< " not in (repo / "package-lock.json").read_bytes()
+
+
+def test_regenerate_refuses_a_composer_name_that_is_not_one(tmp_path: Path) -> None:
+    # Found by the testing review: the names `composer update` gets come from the other
+    # branch's lock file, and on Windows composer.bat hands its arguments to cmd.exe, which
+    # would run `calc` from a name like `acme/x&calc`. The tool is never started.
+    def lock(packages: list[dict[str, str]]) -> str:
+        return json.dumps({"content-hash": "x", "packages": packages}, indent=4) + "\n"
+
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _git(repo, "init", "-q", "-b", "main")
+    (repo / "composer.json").write_text('{"name": "acme/app"}\n', encoding="utf-8")
+    (repo / "composer.lock").write_text(lock([{"name": "a/a", "version": "1.0.0"}]), "utf-8")
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-qm", "base")
+    _git(repo, "checkout", "-qb", "feature")
+    theirs = [{"name": "a/a", "version": "1.0.2"}, {"name": "acme/x&calc", "version": "1.0.0"}]
+    (repo / "composer.lock").write_text(lock(theirs), "utf-8")
+    _git(repo, "commit", "-qam", "theirs")
+    _git(repo, "checkout", "-q", "main")
+    (repo / "composer.lock").write_text(lock([{"name": "a/a", "version": "1.0.1"}]), "utf-8")
+    _git(repo, "commit", "-qam", "ours")
+    assert _git(repo, "merge", "--no-edit", "feature", check=False).returncode != 0
+    before = (repo / "composer.lock").read_bytes()
+    bin_ = tmp_path / "bin"
+    bin_.mkdir()
+    ran = tmp_path / "ran"
+    (bin_ / "composer").write_text(f"#!/bin/sh\ntouch '{ran}'\n", encoding="utf-8")
+    (bin_ / "composer").chmod(0o755)
+    (bin_ / "composer.bat").write_text(f'@echo off\r\ntype nul > "{ran}"\r\n', encoding="utf-8")
+    done = _resolve_with_path(repo, os.pathsep.join([str(bin_), _git_dir()]))
+    assert done.returncode == 1, done.stderr
+    assert "not a Composer package name: 'acme/x&calc'" in done.stderr
+    assert not ran.exists()
+    assert (repo / "composer.lock").read_bytes() == before
