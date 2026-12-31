@@ -187,6 +187,22 @@ def broken_requirements(lock: dict[str, Any]) -> set[str]:
     return broken
 
 
+_REQUIRED_PEERS = "requiredPeerDependencies"
+"""Not a field npm writes: the `peerDependencies` that `peerDependenciesMeta` does not mark
+optional. npm treats an optional peer as an optional edge, a required one as a dependency."""
+
+
+def _names(entry: dict[str, Any], field: str) -> list[str]:
+    if field != _REQUIRED_PEERS:
+        return list(entry.get(field) or {})
+    meta = entry.get("peerDependenciesMeta") or {}
+    return [
+        name
+        for name in entry.get("peerDependencies") or {}
+        if not (isinstance(meta.get(name), dict) and meta[name].get("optional"))
+    ]
+
+
 def _reachable(
     packages: dict[str, Any], fields: tuple[str, ...], edges: tuple[str, ...]
 ) -> set[str]:
@@ -198,7 +214,7 @@ def _reachable(
         for root in roots
         if isinstance(packages.get(root), dict)
         for field in fields
-        for name in (packages[root].get(field) or {})
+        for name in _names(packages[root], field)
     ]
     seen: set[str] = set()
     while todo:
@@ -223,7 +239,7 @@ def _reachable(
             if not isinstance(entry, dict):
                 continue
             seen.add(found)
-        todo.extend((found, dep) for edge in edges for dep in (entry.get(edge) or {}))
+        todo.extend((found, dep) for edge in edges for dep in _names(entry, edge))
     return seen
 
 
@@ -239,19 +255,29 @@ def _legacy_entry(lock: dict[str, Any], location: str) -> dict[str, Any] | None:
     return node
 
 
-def _flag_sets(packages: dict[str, Any]) -> tuple[set[str], set[str]]:
-    """The locations production reaches (which are not `dev` or `devOptional`), and those
-    reached through required dependencies (which are not `optional`), by lockmerge's reading of
-    the tree."""
+def _flag_sets(packages: dict[str, Any]) -> tuple[set[str], set[str], set[str]]:
+    """Three readings of the tree, as npm's `calc-dep-flags` makes them:
+
+    - reached from production at all, through dependencies, optional dependencies and peers
+      (such a package is not `dev`);
+    - reached from production through required edges alone, dependencies and required peers
+      (not `devOptional`, which marks what only dev and optional paths reach);
+    - reached through required edges from the project, dev dependencies included (not
+      `optional`)."""
     production = _reachable(
         packages,
         ("dependencies", "optionalDependencies", "peerDependencies"),
         ("dependencies", "optionalDependencies", "peerDependencies"),
     )
-    required = _reachable(
-        packages, ("dependencies", "devDependencies"), ("dependencies", "peerDependencies")
+    required_production = _reachable(
+        packages, ("dependencies", _REQUIRED_PEERS), ("dependencies", _REQUIRED_PEERS)
     )
-    return production, required
+    required = _reachable(
+        packages,
+        ("dependencies", "devDependencies", _REQUIRED_PEERS),
+        ("dependencies", _REQUIRED_PEERS),
+    )
+    return production, required_production, required
 
 
 def fix_flags(lock: dict[str, Any], sides: tuple[dict[str, Any], ...] = ()) -> list[str]:
@@ -259,51 +285,58 @@ def fix_flags(lock: dict[str, Any], sides: tuple[dict[str, Any], ...] = ()) -> l
 
     Each side's marks are right for that side's tree, but a merge can join one side's marks to
     the other side's packages: one branch moves a package to `devDependencies` (npm marks it
-    and its dependencies `dev`), the other adds a production package that needs it. Kept, the
-    mark makes `npm ci --omit=dev` leave out a package production needs. A package production
-    reaches is not `dev` or `devOptional`; a package reached through required dependencies is
-    not `optional`.
+    `dev`, or `devOptional` where an optional peer also reaches it), the other adds a
+    production package that needs it. Kept, the mark makes `npm ci --omit=dev` (or with
+    `--omit=optional` too) leave out a package production needs. As npm reads the tree: what
+    production reaches is not `dev`; what production reaches through required edges is not
+    `devOptional`; what required edges reach is not `optional`. A `dev` mark taken off a
+    package that only an optional path reaches becomes `devOptional`, as npm writes it.
 
-    lockmerge's reading of the tree is simpler than npm's (optional peers, bundled and
-    overridden dependencies), so it would take off marks npm itself sets. A mark is therefore
-    taken off only where the merge changed the reading: where every side whose record the
-    merged one is (`sides`, ours and theirs) reads the package as not reached. On the
-    development set, marks taken off everywhere made 18 of the 63 npm merges differ from the
-    maintainer's file in nothing but marks. Only marks are removed, so the merge installs
-    more, never less. Returns the locations changed."""
+    lockmerge's reading of the tree is still simpler than npm's (bundled and overridden
+    dependencies), so a mark is taken off only where the merge changed the reading: where
+    every side whose record the merged one is (`sides`, ours and theirs) reads the package as
+    not reached. Only marks are removed or weakened, so the merge installs more, never less.
+    Returns the locations changed."""
     packages = lock.get("packages")
     if not isinstance(packages, dict):
         return []
-    production, required = _flag_sets(packages)
+    merged = _flag_sets(packages)
     readings = []
     for side in sides:
         theirs = side.get("packages")
         if isinstance(theirs, dict):
-            readings.append((theirs, *_flag_sets(theirs)))
+            readings.append((theirs, _flag_sets(theirs)))
     changed: list[str] = []
     for location, entry in packages.items():
         if not isinstance(entry, dict) or not location:
             continue
-        origins = [r for r in readings if r[0].get(location) == entry]
-        drop = [
-            f
-            for f in ("dev", "devOptional")
-            if entry.get(f)
-            and location in production
-            and not any(location in r[1] for r in origins)
-        ]
-        if (
-            entry.get("optional")
-            and location in required
-            and not any(location in r[2] for r in origins)
-        ):
+        origins = [sets for side, sets in readings if side.get(location) == entry]
+
+        def newly(which: int, location: str = location, origins: list = origins) -> bool:
+            return location in merged[which] and not any(location in o[which] for o in origins)
+
+        drop: list[str] = []
+        add: list[str] = []
+        if entry.get("dev") and newly(0):
+            drop.append("dev")
+            if location not in merged[1] and not entry.get("optional"):
+                add.append("devOptional")
+        if entry.get("devOptional") and newly(1):
+            drop.append("devOptional")
+        if entry.get("optional") and newly(2):
             drop.append("optional")
         if not drop:
             continue
         changed.append(location)
         for target in (entry, _legacy_entry(lock, location)):
-            if target is not None:
-                for flag in drop:
+            if target is None:
+                continue
+            if add:  # `devOptional` takes `dev`'s place, where npm writes it
+                rebuilt = {("devOptional" if k == "dev" else k): v for k, v in target.items()}
+                target.clear()
+                target.update(rebuilt)
+            for flag in drop:
+                if flag != "dev" or not add:
                     target.pop(flag, None)
     return changed
 

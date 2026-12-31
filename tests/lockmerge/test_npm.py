@@ -401,3 +401,89 @@ def test_marks_neither_side_changed_are_kept() -> None:
     assert isinstance(outcome, Merged), outcome
     packages = json.loads(outcome.text)["packages"]
     assert packages["node_modules/typescript"].get("devOptional") is True
+
+
+def test_a_devoptional_mark_the_merge_made_wrong_comes_off() -> None:
+    # Found by the testing review of the narrower mark fix, reproduced with npm 10: ours moves
+    # utf-8-validate to devDependencies, and because ws names it as an optional peer, npm
+    # marks it devOptional rather than dev. Theirs adds websocket, which requires it. Kept,
+    # the mark made `npm ci --omit=dev --omit=optional` leave utf-8-validate out.
+    def lock(root: dict[str, Any], flag: dict[str, Any], websocket: bool) -> dict[str, Any]:
+        packages: dict[str, Any] = {
+            "": {"name": "app", "version": "1.0.0", **root},
+            "node_modules/node-gyp-build": {"version": "4.8.4", **flag},
+            "node_modules/utf-8-validate": {
+                "version": "5.0.10",
+                "dependencies": {"node-gyp-build": "^4.3.0"},
+                **flag,
+            },
+            "node_modules/ws": {
+                "version": "8.18.3",
+                "peerDependencies": {"utf-8-validate": ">=5.0.2"},
+                "peerDependenciesMeta": {"utf-8-validate": {"optional": True}},
+            },
+        }
+        if websocket:
+            packages["node_modules/websocket"] = {
+                "version": "1.0.35",
+                "dependencies": {"utf-8-validate": "^5.0.2"},
+            }
+        packages = {"": packages[""], **dict(sorted((k, v) for k, v in packages.items() if k))}
+        return {"name": "app", "version": "1.0.0", "lockfileVersion": 3, "packages": packages}
+
+    both = {"ws": "^8.18.0", "utf-8-validate": "^5.0.10"}
+    base = lock({"dependencies": both}, {}, websocket=False)
+    ours = lock(
+        {"dependencies": {"ws": "^8.18.0"}, "devDependencies": {"utf-8-validate": "^5.0.10"}},
+        {"devOptional": True},
+        websocket=False,
+    )
+    theirs = lock({"dependencies": {**both, "websocket": "1.0.35"}}, {}, websocket=True)
+    outcome = _merge(base, ours, theirs)
+    assert isinstance(outcome, Merged), outcome
+    packages = json.loads(outcome.text)["packages"]
+    for location in ("node_modules/utf-8-validate", "node_modules/node-gyp-build"):
+        assert "devOptional" not in packages[location], location
+
+
+def test_a_dev_mark_that_only_an_optional_path_now_reaches_becomes_devoptional() -> None:
+    # npm 10: ours moves utf-8-validate to devDependencies (npm marks it dev); theirs adds ws,
+    # which names it as an optional peer. npm marks it devOptional in the merged tree, and so
+    # does lockmerge, byte for byte with npm's own file in the reproduction.
+    def lock(root: dict[str, Any], flag: dict[str, Any], ws: bool) -> dict[str, Any]:
+        packages: dict[str, Any] = {
+            "": {"name": "app", "version": "1.0.0", **root},
+            "node_modules/is-number": {"version": "7.0.0"},
+            "node_modules/node-gyp-build": {"version": "4.8.4", **flag},
+            "node_modules/utf-8-validate": {
+                "version": "5.0.10",
+                **flag,
+                "dependencies": {"node-gyp-build": "^4.3.0"},
+            },
+        }
+        if ws:
+            packages["node_modules/ws"] = {
+                "version": "8.18.3",
+                "peerDependencies": {"utf-8-validate": ">=5.0.2"},
+                "peerDependenciesMeta": {"utf-8-validate": {"optional": True}},
+            }
+        return {"name": "app", "version": "1.0.0", "lockfileVersion": 3, "packages": packages}
+
+    keep = {"is-number": "^7.0.0"}
+    base = lock({"dependencies": {**keep, "utf-8-validate": "^5.0.10"}}, {}, ws=False)
+    ours = lock(
+        {"dependencies": keep, "devDependencies": {"utf-8-validate": "^5.0.10"}},
+        {"dev": True},
+        ws=False,
+    )
+    theirs = lock(
+        {"dependencies": {**keep, "utf-8-validate": "^5.0.10", "ws": "^8.18.0"}}, {}, ws=True
+    )
+    outcome = _merge(base, ours, theirs)
+    assert isinstance(outcome, Merged), outcome
+    packages = json.loads(outcome.text)["packages"]
+    assert list(packages["node_modules/utf-8-validate"]) == [
+        "version",
+        "devOptional",
+        "dependencies",
+    ]
