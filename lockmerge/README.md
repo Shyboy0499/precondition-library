@@ -164,9 +164,12 @@ invalid too.
 **Caveat:** the `resolve` fix was made after both sets had been seen, so neither tests it. A set
 from repositories neither used would.
 
-**`Cargo.lock` is not in these numbers.** Its support is new and has not been replayed against
-real conflicts yet. Its tests check that cargo itself accepts the merged file unchanged
-(`cargo metadata --locked`) and writes the same bytes for the merged `Cargo.toml`.
+**`Cargo.lock` is not in this table.** On 53 real conflicts from 11 Rust repositories it
+merged 8, and cargo accepts 6 of them unchanged (`cargo metadata --locked`), each with the
+same packages as the maintainer. Of the other two, one maintainer moved a git dependency in
+the merge commit itself, and in the other cargo rejects the maintainer's own file too. Those
+conflicts were also used to fix three bugs, so they are a development set
+([measurements](https://github.com/Shyboy0499/precondition-library/blob/main/results/lockmerge-cargo-2026-12-31/README.md)).
 
 ## How it differs from the alternatives
 

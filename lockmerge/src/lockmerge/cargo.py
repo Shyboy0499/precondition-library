@@ -149,6 +149,10 @@ def _resolve_reference(
     if source is not None:
         exact = [k for k in candidates if k[2] == source]
         candidates = exact or [k for k in candidates if _unprecise(k[2]) == _unprecise(source)]
+    elif len(candidates) > 1:
+        # Cargo writes no source for a path package, so where a path and a registry package
+        # share a name and version, the reference without a source is the path one.
+        candidates = [k for k in candidates if not k[2]] or candidates
     if len(candidates) != 1:
         problem = "names no package" if not candidates else "names more than one package"
         raise UnreadableError(f"{owner[0]} {owner[1]}: dependency {reference!r} {problem} here")
@@ -222,19 +226,34 @@ def _split(id_: str) -> Key:
     return name, version, source
 
 
+def _label_order(label: str) -> tuple[Any, ...]:
+    return _version_key(label.split(" ", 1)[0]), label
+
+
+def _origin(source: str) -> str:
+    """Where a source's packages come from, whatever revision: a git source without its
+    `?rev=`/`?branch=` and `#commit`, a registry as it is, a path source as `a path`."""
+    if source.startswith("git+"):
+        return source.split("#", 1)[0].split("?", 1)[0]
+    return source or "a path"
+
+
 def _duplicates(keys: set[Key]) -> set[str]:
-    """Each package a registry or git source locks at two semver-compatible versions, and each
-    path package locked at two versions. Cargo's resolver never does the first. The second is
-    possible (two directories with one crate name), but a lock file cannot say which directory
-    each is, so a merge that makes one, when neither side had it, is two sides moving one
-    crate's version."""
+    """Each package locked twice where Cargo's resolver, or a single branch, would lock it
+    once: two semver-compatible versions from one registry; one crate from one git repository
+    at two revisions (both branches moved the same git dependency, each to its own commit); a
+    path crate at two versions (both branches moved it). The last two are possible on purpose
+    (two directories, two pinned revisions), so the merge declines only a duplicate that
+    neither side had."""
     seen: dict[tuple[str, str, tuple[int, ...]], list[str]] = {}
     for name, version, source in keys:
-        bucket = _compatible(version) if source else ()
-        seen.setdefault((name, _unprecise(source) or "a path", bucket), []).append(version)
+        origin = _origin(source)
+        bucket = _compatible(version) if source.startswith(("registry+", "sparse+")) else ()
+        label = version if not source.startswith("git+") else f"{version} ({source.split('#')[0]})"
+        seen.setdefault((name, origin, bucket), []).append(label)
     return {
-        f"{name}: {', '.join(sorted(versions, key=_version_key))} from {source}"
-        for (name, source, _), versions in seen.items()
+        f"{name}: {', '.join(sorted(versions, key=_label_order))} from {origin}"
+        for (name, origin, _), versions in seen.items()
         if len(versions) > 1
     }
 
@@ -245,10 +264,9 @@ def _reference(target: Key, counts: dict[str, dict[str, int]], spelled: dict[Key
     name, version, source = target
     versions = counts[name]
     if versions[version] > 1:
-        written = spelled.get(target) or source
-        if not written:
-            raise UnreadableError(f"{name} {version}: two path packages share a name and version")
-        return f"{name} {version} ({written})"
+        if not source:
+            return f"{name} {version}"  # a path package: Cargo has no source to write for it
+        return f"{name} {version} ({spelled.get(target) or source})"
     if len(versions) > 1:
         return f"{name} {version}"
     return name
@@ -316,12 +334,17 @@ def dump(
 
 
 def _reconcile(path: Path, base: Any, ours: Any, theirs: Any) -> Any:
-    """A path package (a workspace member, or a crate beside it) whose dependencies both sides
-    changed. Its `dependencies` mirror its `Cargo.toml`, which git merges line by line, so they
-    merge as a set: what both kept, plus each side's additions, minus each side's removals.
-    Every other field must merge by the usual rule. A registry or git package never needs
-    this: one version from one source has one record."""
-    if len(path) != 2 or path[0] != "package" or _split(path[1])[2]:
+    """One package whose record both sides changed, at one version from one source.
+
+    Its name, version, source and checksum must merge by the usual rule: one version from one
+    source is one archive. Its `dependencies` merge as a set (what both kept, plus each side's
+    additions, minus each side's removals), because they name what that package resolves to,
+    and each side resolves them on its own: one branch upgrades memchr, the other
+    regex-automata, and bstr, which needs both, lists both upgrades. For a path package (a
+    workspace member) they mirror its `Cargo.toml`, which git merges the same way. If the two
+    sides moved one dependency to two versions, the set holds both, and the check for one
+    package locked at two versions declines the merge."""
+    if len(path) != 2 or path[0] != "package":
         return MISSING
     if not isinstance(ours, dict) or not isinstance(theirs, dict):
         return MISSING
@@ -357,7 +380,8 @@ def _describe(divergence: Divergence) -> str:
     def added(side: Any) -> str:
         if side is MISSING:
             return "removed"
-        before = {tuple(d) for d in (divergence.base or {}).get("dependencies", [])}
+        old = divergence.base if isinstance(divergence.base, dict) else {}
+        before = {tuple(d) for d in old.get("dependencies", [])}
         new = [f"{d[0]} {d[1]}" for d in side.get("dependencies", []) if tuple(d) not in before]
         return ("now needs " + ", ".join(new)) if new else "changed"
 

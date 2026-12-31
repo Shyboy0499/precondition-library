@@ -1,0 +1,12 @@
+conflicted Cargo.lock merges: 53 from 11 repositories
+merged: 8
+  cargo --locked accepts: 6
+  rejected, cargo rejects the maintainer's own file too: 1
+  rejected, cargo accepts the maintainer's file: 1
+  same packages as the maintainer: 6; same bytes: 4
+declined: 45
+  21  a format before 3 (cargo rewrites it on its next run)
+  12  a package changed differently on both sides
+  9  the merge would break a dependency
+  2  one package locked at two versions
+  1  the two sides use different Cargo.lock formats
