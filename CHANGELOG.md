@@ -79,6 +79,15 @@ measured result, at pair level; everything before it is design and apparatus. Se
 
 ### Added
 
+- **lockmerge merges `yarn.lock`** (#385, item 2), Yarn 1's format and Yarn 2's and later.
+  It merges the file descriptor by descriptor, as a map from each range to the package it
+  resolved to, and declines a range resolved two ways, a package changed two ways, a
+  dependency the merge would break, and (Yarn 2 and later) anything left that nothing needs or
+  a range whose workspace the other side moved to a new version. `lockmerge install` adds
+  `yarn.lock` to `.gitattributes`; `--regenerate` doesn't handle it yet. Replayed on 603 real
+  conflicts from 7 repositories, a development set: it merged 119 of 276 Yarn 2+ conflicts and
+  235 of 327 Yarn 1 ones, and every merge that fails has a cause outside the lock file
+  ([measurements](results/lockmerge-yarn-2026-12-31/README.md)).
 - **lockmerge can be released to PyPI** (#385). Nothing is published yet: the READMEs keep the
   git-URL install until the first release is on PyPI. A tag `lockmerge-vX.Y.Z` on main runs
   `.github/workflows/publish-lockmerge.yml`: it checks the tag against the package's version,

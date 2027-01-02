@@ -1,8 +1,8 @@
 """lockmerge: merge lock files package by package, and refuse when a merge is not safe.
 
-A git merge driver for `package-lock.json`, `npm-shrinkwrap.json` and `composer.lock`. It takes
-what both sides kept, each side's additions and removals, record by record. It merges only when
-no package was changed differently on both sides and the merged file still satisfies every
+A git merge driver for `package-lock.json`, `npm-shrinkwrap.json`, `yarn.lock` and `composer.lock`.
+It takes what both sides kept, each side's additions and removals, record by record. It merges only
+when no package was changed differently on both sides and the merged file still satisfies every
 dependency requirement neither side broke; otherwise it hands the conflict back to git, with the
 packages that diverged named, for the package manager or a person to settle.
 
@@ -14,13 +14,13 @@ from __future__ import annotations
 
 from pathlib import PurePosixPath
 
-from lockmerge import composer, npm
+from lockmerge import composer, npm, yarn
 from lockmerge._result import Declined, Merged, Outcome
 
 __all__ = ["Declined", "Merged", "Outcome", "SUPPORTED", "merge", "supported"]
 __version__ = "0.1.0"
 
-SUPPORTED = (*npm.FILENAMES, *composer.FILENAMES)
+SUPPORTED = (*npm.FILENAMES, *composer.FILENAMES, *yarn.FILENAMES)
 
 
 def supported(path: str) -> bool:
@@ -38,4 +38,6 @@ def merge(
         return npm.merge(base, ours, theirs)
     if name in composer.FILENAMES:
         return composer.merge(base, ours, theirs, composer_json=composer_json)
+    if name in yarn.FILENAMES:
+        return yarn.merge(base, ours, theirs)
     return Declined([f"{name} is not a lock file lockmerge knows"])
