@@ -15,7 +15,7 @@
 ## Use it: lockmerge
 
 **[`lockmerge`](lockmerge/README.md)** is the practical tool this research produced. It is a git
-merge driver that resolves `package-lock.json` and `composer.lock` conflicts package by package,
+merge driver that resolves `package-lock.json`, `yarn.lock` and `composer.lock` conflicts package by package,
 and refuses, naming the packages, whenever a merge would not be safe.
 
 ```bash
@@ -30,7 +30,9 @@ lock-file consistency rules, checked offline, except where the maintainer's own 
 failed them too, and two held-out merges made during `git merge`. It declined the rest, mostly
 cases where both branches moved the same package to different versions
 ([development](results/lockmerge-2026-11-25/README.md),
-[held-out](results/lockmerge-heldout-2026-12-25/README.md)).
+[held-out](results/lockmerge-heldout-2026-12-25/README.md)). On 603 `yarn.lock` conflicts from 7
+projects, a development set only so far, it merged 43% of Yarn 2+ ones and 72% of Yarn 1 ones
+([yarn.lock](results/lockmerge-yarn-2026-12-31/README.md)).
 
 **Dataset.** [`datasets/lockfile-conflicts/`](datasets/lockfile-conflicts/README.md) holds 1,559
 real lock-file merge conflicts from 109 open-source repositories, across npm, Composer, Yarn,

@@ -1,6 +1,6 @@
 # lockmerge
 
-**Stop hand-fixing `package-lock.json` and `composer.lock` merge conflicts, safely.**
+**Stop hand-fixing `package-lock.json`, `yarn.lock` and `composer.lock` merge conflicts, safely.**
 
 `lockmerge` is a git merge driver. When two branches both change a lock file, it merges the file
 **package by package**: whatever both sides kept, plus each side's additions, upgrades and
@@ -19,7 +19,7 @@ lockmerge: left package-lock.json conflicted:
 ```
 
 Zero dependencies, Python 3.10+. Supports `package-lock.json` / `npm-shrinkwrap.json` (lockfile
-formats 1–3) and `composer.lock`.
+formats 1–3), `yarn.lock` (Yarn 1 and Yarn 2 and later) and `composer.lock`.
 
 ## Install
 
@@ -40,12 +40,13 @@ lockmerge install            # this repository: git config + .gitattributes
 lockmerge install --global   # or every repository on this machine
 ```
 
-`install` registers the driver in git's config and adds three lines to `.gitattributes`:
+`install` registers the driver in git's config and adds four lines to `.gitattributes`:
 
 ```text
 package-lock.json merge=lockmerge
 npm-shrinkwrap.json merge=lockmerge
 composer.lock merge=lockmerge
+yarn.lock merge=lockmerge
 ```
 
 Commit `.gitattributes` so your team gets it. Each person runs `lockmerge install` once, because
@@ -92,6 +93,12 @@ lockmerge check base.json ours.json theirs.json --name package-lock.json
 
 Rule 3 is not checked for npm lockfile format 1 (npm 6 and earlier), which records nothing
 about the project itself. Rule 2 is: lockmerge reads format 1's nested `dependencies` tree.
+
+For `yarn.lock`, rule 2 means that every dependency still names a descriptor the file resolves,
+that no descriptor resolves two ways, and (Yarn 2 and later) that nothing is left that no
+package needs, since Yarn would rewrite the file in each case. Rule 3 is checked through the
+workspace entries Yarn 2 and later write; Yarn 1's file has none, so for it rule 3 is not
+checked. `--regenerate` does not handle `yarn.lock` yet: run `yarn install` on your side's file.
 
 A package recorded two ways at **the same version** is not a conflict. Examples: different
 `dev`/`optional` flags, a sha1 versus a sha512 hash, or extra fields a newer npm writes.
@@ -151,6 +158,22 @@ invalid too.
 - **It merges a minority of conflicts.** Most real conflicts move the same package two ways, and
   for those it tells you which packages, instead of guessing.
 
+**`yarn.lock`** has a development set only: 603 conflicts from 7 repositories, which its rules
+were refined on
+([measurements](https://github.com/Shyboy0499/precondition-library/blob/main/results/lockmerge-yarn-2026-12-31/README.md)).
+Yarn 2 and later are graded by running Yarn on the merge commit's manifests; Yarn 1, which has
+no offline check, by whether every range the merged `package.json` files ask for is in the file.
+
+| `yarn.lock`, during `git merge`, development | merged automatically | passes |
+| --- | --- | --- |
+| Yarn 2 and later | 119 of 276 (43%) | 76 of the 93 Yarn could judge |
+| Yarn 1 | 235 of 327 (72%) | 210 of 235 |
+
+Every merge that fails has a cause outside the lock file: a `package.json` that git can't merge
+either (32 of 42), or the project's own file failing the same way already (10: a parent's
+file in 9, the maintainer's in 1). Storybook is 475 of the
+603 conflicts.
+
 **Caveat:** the `resolve` fix was made after both sets had been seen, so neither tests it. A set
 from repositories neither used would.
 
@@ -184,7 +207,7 @@ git config --unset-all merge.lockmerge.driver   # add --global if you installed 
 git config --unset-all merge.lockmerge.name
 ```
 
-Then delete the three `merge=lockmerge` lines from `.gitattributes`, and `pipx uninstall
+Then delete the four `merge=lockmerge` lines from `.gitattributes`, and `pipx uninstall
 lockmerge`.
 
 MIT licensed.

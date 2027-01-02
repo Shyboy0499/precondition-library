@@ -1,0 +1,31 @@
+conflicted yarn.lock merges: 603 from 7 repositories
+Yarn 2+: 276
+  merged: 119
+    same entries as the maintainer: 97; same bytes: 85
+    Yarn accepts it unchanged: 76
+    Yarn rewrites it, but git can't merge a package.json there either (graded on the maintainer's): 16
+    Yarn rewrites it, and rejects the maintainer's own file too: 1
+    Yarn rewrites it, accepts the maintainer's: 0
+    not judged (no Yarn version to run): 26
+  declined: 157
+    58  the merge would break a dependency
+    42  a package changed differently on both sides
+    30  the two sides use different yarn.lock formats
+    20  a descriptor resolves two ways
+    4  a side changed a workspace's version, so a range's resolution is Yarn's call
+    2  the merge would leave a package nothing needs
+    1  a side's file is not one Yarn wrote (conflict markers, duplicates)
+Yarn 1: 327
+  merged: 235
+    same entries as the maintainer: 5; same bytes: 2
+    every range the merged package.json files ask for is in it: 210
+    a range is missing, but git can't merge a package.json there either: 16
+    a range is missing, and a parent's own file lacks it too: 9
+    a range is missing, and missing from the maintainer's file too: 0
+    a range is missing, and the maintainer's file has it: 0
+    a range is missing, and the maintainer's file isn't a yarn.lock: 0
+  declined: 92
+    59  a descriptor resolves two ways
+    19  a side's file is not one Yarn wrote (conflict markers, duplicates)
+    11  a package changed differently on both sides
+    3  the two sides use different yarn.lock formats

@@ -50,6 +50,8 @@ def _report(path: str, outcome: Declined) -> None:
         print(f"  - ... and {len(outcome.reasons) - 20} more", file=sys.stderr)
     if Path(path).name == "composer.lock":
         print("  Resolve composer.json, then `composer update --lock`.", file=sys.stderr)
+    elif Path(path).name == "yarn.lock":
+        print("  Resolve package.json, then `yarn install` to regenerate it.", file=sys.stderr)
     else:
         print("  Resolve package.json, then `npm install` to regenerate it.", file=sys.stderr)
 
@@ -178,6 +180,9 @@ def regenerate(path: str, stages: list[str], top: Path) -> bool:
     as npm and Composer document for conflicts a merge cannot settle. Needs the merged
     manifest in the working tree and the package manager on PATH; reaches its registry."""
     lock = top / path
+    if lock.name == "yarn.lock":
+        _say(f"cannot regenerate {path} yet: run `yarn install` on your side's file")
+        return False
     manifest = lock.with_name("composer.json" if lock.name == "composer.lock" else "package.json")
     try:
         text = manifest.read_text(encoding="utf-8")
