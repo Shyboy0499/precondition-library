@@ -1,6 +1,6 @@
 # lockmerge
 
-**Stop hand-fixing `package-lock.json` and `composer.lock` merge conflicts, safely.**
+**Stop hand-fixing `package-lock.json`, `composer.lock` and `Cargo.lock` merge conflicts, safely.**
 
 `lockmerge` is a git merge driver. When two branches both change a lock file, it merges the file
 **package by package**: whatever both sides kept, plus each side's additions, upgrades and
@@ -19,7 +19,7 @@ lockmerge: left package-lock.json conflicted:
 ```
 
 Zero dependencies, Python 3.10+. Supports `package-lock.json` / `npm-shrinkwrap.json` (lockfile
-formats 1–3) and `composer.lock`.
+formats 1–3), `composer.lock`, and `Cargo.lock` (formats 3 and 4, Cargo 1.53 and later).
 
 ## Install
 
@@ -40,12 +40,13 @@ lockmerge install            # this repository: git config + .gitattributes
 lockmerge install --global   # or every repository on this machine
 ```
 
-`install` registers the driver in git's config and adds three lines to `.gitattributes`:
+`install` registers the driver in git's config and adds four lines to `.gitattributes`:
 
 ```text
 package-lock.json merge=lockmerge
 npm-shrinkwrap.json merge=lockmerge
 composer.lock merge=lockmerge
+Cargo.lock merge=lockmerge
 ```
 
 Commit `.gitattributes` so your team gets it. Each person runs `lockmerge install` once, because
@@ -61,7 +62,7 @@ when they safely can. Nothing else to do.
 
 ```bash
 lockmerge resolve                # merge every conflicted lock file that is safe to merge, and stage it
-lockmerge resolve --regenerate   # ...and hand the unsafe ones to npm or Composer (see below)
+lockmerge resolve --regenerate   # ...and hand the unsafe ones to npm, Composer or cargo (see below)
 ```
 
 **Try it without git:**
@@ -89,6 +90,12 @@ lockmerge check base.json ours.json theirs.json --name package-lock.json
    a fingerprint of `composer.json`, so it can only come from the merged one. Merge
    `composer.json`, then run `lockmerge resolve`, which reads it and computes the hash exactly
    as Composer does.
+6. **For `Cargo.lock`: one package would be locked at two versions** that neither side locked
+   together, for example `itoa` upgraded to 1.0.11 on one branch and 1.0.12 on the other. Cargo
+   never locks two semver-compatible versions from one source.
+
+`Cargo.lock` records no version requirements (those are in `Cargo.toml`), so for it rule 2 means
+that every dependency still names a package the file locks, and rule 3 is not checked.
 
 Rule 3 is not checked for npm lockfile format 1 (npm 6 and earlier), which records nothing
 about the project itself. Rule 2 is: lockmerge reads format 1's nested `dependencies` tree.
@@ -107,6 +114,8 @@ guides recommend:
   `npm install --package-lock-only --ignore-scripts` against the merged `package.json`.
 - **Composer:** start from your side's `composer.lock` and run `composer update <the packages
   the other branch changed> --no-install`.
+- **Cargo:** start from your side's `Cargo.lock` and run `cargo update --workspace` against the
+  merged `Cargo.toml`.
 
 These reach the registry and may pick newer versions than either branch had, which is why they
 are opt-in.
@@ -153,6 +162,13 @@ invalid too.
 
 **Caveat:** the `resolve` fix was made after both sets had been seen, so neither tests it. A set
 from repositories neither used would.
+
+**`Cargo.lock` is not in this table.** On 53 real conflicts from 11 Rust repositories it
+merged 8, and cargo accepts 6 of them unchanged (`cargo metadata --locked`), each with the
+same packages as the maintainer. Of the other two, one maintainer moved a git dependency in
+the merge commit itself, and in the other cargo rejects the maintainer's own file too. Those
+conflicts were also used to fix three bugs, so they are a development set
+([measurements](https://github.com/Shyboy0499/precondition-library/blob/main/results/lockmerge-cargo-2026-12-31/README.md)).
 
 ## How it differs from the alternatives
 

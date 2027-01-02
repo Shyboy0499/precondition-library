@@ -5,12 +5,12 @@ build-backend = "hatchling.build"
 [project]
 name = "lockmerge"
 dynamic = ["version"]
-description = "A git merge driver for package-lock.json and composer.lock that merges by package, and refuses when the merge is not safe"
+description = "A git merge driver for package-lock.json, composer.lock and Cargo.lock that merges by package, and refuses when the merge is not safe"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
 dependencies = []
-keywords = ["git", "merge-driver", "lockfile", "npm", "composer", "package-lock"]
+keywords = ["git", "merge-driver", "lockfile", "npm", "composer", "package-lock", "cargo"]
 classifiers = [
     "Environment :: Console",
     "Intended Audience :: Developers",
